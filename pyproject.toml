@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eegc"
+version = "0.1.0"
+description = "EEGC — an agent-assisted, reproducibility-first workbench for EEG/BCI decoding"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "EEGC contributors" }]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-learn>=1.3",
+  "joblib>=1.3",
+  "mne>=1.6",
+  "edfio>=0.4",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+# Desktop shell. On Windows pywebview uses the EdgeChromium backend via pythonnet;
+# the installer additionally checks the WebView2 runtime (R95).
+desktop = [
+  "pywebview>=5.0",
+  "pythonnet>=3.0; sys_platform == 'win32'",
+]
+# Live provider smoke / manual checks (not required by the test scripts).
+live = [
+  "httpx>=0.27",
+]
+
+[project.scripts]
+asa = "asa.cli:main"
+asa-studio = "asa.ui.app:main"
+
+[project.gui-scripts]
+# Windows: pythonw-style entry (no console). Same entry point as asa-studio.
+asa-studio-gui = "asa.ui.app:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+zip-safe = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["asa*"]
+
+[tool.setuptools.package-data]
+asa = ["ui/web/*", "schemas/*.json"]
+
+[tool.setuptools.exclude-package-data]
+asa = ["**/__pycache__/*", "**/*.pyc", "**/*.pyo"]

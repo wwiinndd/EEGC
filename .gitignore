@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+packaging/.cache/
+*.egg-info/
+
+# local environments and generated data
+.venv/
+*.npz
+*.edf
+*.bdf
+*.set
+data/
+assets/
+runs/
+demo/
+config.json
+.env

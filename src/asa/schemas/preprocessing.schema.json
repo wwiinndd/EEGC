@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "asa.preprocessing/v1",
+  "title": "ASA preprocessing spec (R68)",
+  "type": "object",
+  "properties": {
+    "schema": {"type": "string"},
+    "bandpass": {
+      "type": ["array", "null"], "minItems": 2, "maxItems": 2,
+      "items": {"type": "number"}
+    },
+    "notch": {"type": ["number", "null"]},
+    "resample_hz": {"type": ["number", "null"]},
+    "window_s": {"type": ["number", "null"]},
+    "step_s": {"type": ["number", "null"]},
+    "unit_mapping": {
+      "type": ["object", "null"],
+      "properties": {
+        "unit": {"type": "string", "enum": ["auto", "recording", "file", "trial", "epoch", "window", "segment"]},
+        "array": {"type": "string", "enum": ["passthrough", "single"]},
+        "label_column": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "channels": {"type": ["array", "null"], "items": {"type": "string"}},
+    "derive": {
+      "type": ["array", "null"],
+      "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}
+    }
+  },
+  "additionalProperties": true
+}

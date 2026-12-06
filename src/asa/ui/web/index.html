@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASA Studio</title>
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <link rel="stylesheet" href="styles.css?v=20261203-ui19">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">ASA <span>Studio</span></div>
+  <nav class="nav">
+    <button class="tab active" data-tab="build">构建</button>
+    <button class="tab" data-tab="apply">应用</button>
+    <button class="tab" data-tab="assets">资产</button>
+  </nav>
+  <div class="top-actions">
+    <button type="button" class="ghost" data-modal="help" id="btn-help" aria-haspopup="dialog">帮助</button>
+    <button type="button" class="ghost" data-modal="settings" id="btn-settings" aria-haspopup="dialog">设置</button>
+  </div>
+</header>
+
+<main>
+  <section id="tab-build" class="panel active">
+    <h2>构建资产</h2>
+    <p class="muted">先选评估协议，再按协议选择数据；任务卡与预处理由 Supervisor 生成，自动优化可选。</p>
+
+    <div class="card split-card">
+      <div class="row-between">
+        <strong>1. 评估协议</strong>
+        <span class="muted" id="split-hint">manual：用户手动 train/val；kfold/LOSO：单数据根 + 受试者分组交叉验证</span>
+      </div>
+      <div class="grid split-grid">
+        <label>协议
+          <select id="split-mode">
+            <option value="manual">manual（train + val）</option>
+            <option value="kfold">kfold（受试者分组 K 折）</option>
+            <option value="loso">LOSO（留一受试者）</option>
+          </select>
+        </label>
+        <label>输入类型
+          <select id="build-input-type">
+            <option value="raw">原始 / 统一读取（EDF/BDF/SET/NPZ/NPY/BIDS）</option>
+          </select>
+        </label>
+        <label id="split-k-row" class="hidden">K（折数）
+          <input id="split-k" type="number" min="2" step="1" value="2" placeholder="k ≤ 受试者数">
+        </label>
+        <label id="split-seed-row" class="hidden">随机种子
+          <input id="split-seed" type="number" step="1" value="0">
+        </label>
+      </div>
+      <p class="muted" id="build-input-hint">原始输入会在读取后交给 Supervisor 决定预处理；预处理产物直接进入冷构建。</p>
+    </div>
+
+    <div class="card profile-card">
+      <div class="row-between">
+        <strong>2. 读取：标签与 Profile</strong>
+        <span class="muted">读取阶段只负责把数据读进来；split 由上面的协议决定</span>
+      </div>
+      <div class="grid">
+        <label>标签表 CSV/TSV（可选，unit_id/file_name + label/true_label）
+          <span class="path-row"><input id="build-labels" placeholder="labels.csv（unit_id 或文件名 + label/true_label[,subject]）">
+          <button class="ghost small" id="btn-browse-build-labels" data-pick-into="build-labels" data-pick-kind="file" data-pick-purpose="labels">浏览</button></span>
+        </label>
+        <label>数据集名称（Profile）
+          <input id="profile-dataset" placeholder="例如 TUAB / SEED">
+        </label>
+        <label>任务族（Profile）
+          <input id="profile-task-family" placeholder="例如 tuab-abnormal">
+        </label>
+        <label>单位类型（Profile）
+          <select id="profile-unit">
+            <option value="auto">自动（按格式）</option>
+            <option value="recording">recording</option>
+            <option value="trial">trial</option>
+            <option value="epoch">epoch</option>
+          </select>
+        </label>
+        <label>数组处理（Profile）
+          <select id="profile-array">
+            <option value="passthrough">每行一个单元（passthrough）</option>
+            <option value="single">整个数组一个单元（single）</option>
+          </select>
+        </label>
+        <label>Profile 备注（可选）
+          <input id="profile-notes" placeholder="给 Supervisor 的补充说明">
+        </label>
+        <div class="actions">
+          <button id="btn-inspect-data" class="ghost" type="button">检查数据（inspect）</button>
+          <button id="btn-open-import-wizard" class="ghost" type="button">导入引导</button>
+        </div>
+      </div>
+      <div id="build-inspect-summary" class="list-block muted">尚未检查数据；点“检查数据”查看类别/受试者/通道/划分检测。检查只需要数据路径：manual 填 train 或 val 任一即可，kfold/LOSO 填数据根；资产名、Profile、任务族、API Key 都不影响检查。</div>
+    </div>
+
+    <div class="grid">
+      <label id="train-path-row">训练数据路径（manual）
+        <span class="path-row"><input id="train-path" placeholder="train.npz / 目录 / EDF">
+        <button class="ghost small" id="btn-browse-train" data-pick-into="train-path" data-pick-kind="file">浏览</button></span>
+      </label>
+      <label id="val-path-row">验证数据路径（manual）
+        <span class="path-row"><input id="val-path" placeholder="val.npz / 目录 / EDF">
+        <button class="ghost small" id="btn-browse-val" data-pick-into="val-path" data-pick-kind="file">浏览</button></span>
+      </label>
+      <label id="data-path-row" class="hidden">数据集路径（kfold / LOSO）
+        <span class="path-row"><input id="data-path" placeholder="单数据根 / 目录 / npz">
+        <button class="ghost small" id="btn-browse-data-file" data-pick-into="data-path" data-pick-kind="file">文件</button>
+        <button class="ghost small" id="btn-browse-data-dir" data-pick-into="data-path" data-pick-kind="dir">目录</button></span>
+      </label>
+      <label>资产名称<input id="asset-name" placeholder="例如 tuab-hgb-v1"></label>
+      <label>优化轮数
+        <select id="auto-rounds">
+          <option value="0">不优化</option>
+          <option value="4">4 轮</option>
+          <option value="16">16 轮</option>
+          <option value="64">64 轮</option>
+        </select>
+      </label>
+      <label>提升阈值<input id="improvement" type="number" step="0.001" value="0.01"></label>
+      <div class="actions">
+        <button id="btn-build" class="primary" type="button">开始构建</button>
+        <button id="btn-cancel-build" class="ghost danger" type="button" disabled>取消任务</button>
+        <button id="btn-reset-current-flow" class="ghost danger" type="button" disabled title="重置当前/最近一次 flow：先归档，再删除产物">重置任务</button>
+        <button id="btn-goto-settings" class="ghost small hidden" type="button">去设置填写 API Key</button>
+      </div>
+      <p class="muted" id="build-action-hint"></p>
+    </div>
+
+    <div class="card topology-card">
+      <div class="row-between">
+        <strong>Agent 拓扑</strong>
+        <span class="muted" id="topo-active">空闲</span>
+      </div>
+      <div class="topo-flow">
+        <div class="topo-stage">
+          <div class="node" data-agent="supervisor">
+            <div class="node-head"><b>Supervisor</b><span class="node-state">idle</span></div>
+            <small class="node-activity">—</small>
+          </div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="topo-stage">
+          <div class="node" data-agent="coordinator">
+            <div class="node-head"><b>Coordinator</b><span class="node-state">idle</span></div>
+            <small class="node-activity">—</small>
+          </div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="lane lane-analysis">
+          <div class="lane-head">分析 lane</div>
+          <div class="node" data-agent="analyst">
+            <div class="node-head"><b>Analyst</b><span class="node-state">idle</span></div>
+            <small class="node-activity">—</small>
+          </div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="lane lane-verify">
+          <div class="lane-head">核验 lane</div>
+          <div class="lane-body">
+            <div class="node" data-agent="evidence">
+              <div class="node-head"><b>Evidence Auditor</b><span class="node-state">idle</span></div>
+              <small class="node-activity">—</small>
+            </div>
+            <div class="node" data-agent="method">
+              <div class="node-head"><b>Method Auditor</b><span class="node-state">idle</span></div>
+              <small class="node-activity">—</small>
+            </div>
+          </div>
+          <div class="lane-votes" id="topo-votes">投票：—</div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="topo-stage">
+          <div class="node node-build" data-node="build">
+            <div class="node-head"><b>Build</b><span class="node-state">idle</span></div>
+            <small class="node-activity">—</small>
+          </div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="topo-stage">
+          <div class="node node-result" data-node="result">
+            <div class="node-head"><b>Result</b><span class="node-state">idle</span></div>
+            <small class="node-result-asset">—</small>
+            <small class="node-result-ba">BA —</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="build-progress" class="card progress hidden">
+      <div class="progress-head">
+        <strong id="phase-label">准备中</strong>
+        <span id="round-label" class="pill">优化轮次：0 / 0，剩余 0</span>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <div class="muted" id="progress-message"></div>
+      <div class="metrics" id="build-metrics"></div>
+      <div class="card-sub"><strong>日志流</strong>
+        <pre id="build-log" class="code-block log-block"></pre>
+      </div>
+    </div>
+    <div id="build-result" class="card hidden"></div>
+  </section>
+
+  <section id="tab-apply" class="panel">
+    <h2>应用资产</h2>
+    <p class="muted">选择资产与分析模式：可做预测（分析），也可只执行预处理并导出预处理产物。</p>
+    <div class="grid">
+      <label>资产<select id="apply-asset"></select></label>
+      <label>操作
+        <select id="apply-op">
+          <option value="analysis">分析（预测）</option>
+          <option value="preprocess">仅预处理（不预测）</option>
+        </select>
+      </label>
+      <label>模式
+        <select id="apply-mode">
+          <option value="batch">批量</option>
+          <option value="single">单文件</option>
+          <option value="segment">单段</option>
+        </select>
+      </label>
+      <label>输入路径
+        <span class="path-row"><input id="apply-input" placeholder="数据文件或目录">
+        <button class="ghost small" id="btn-browse-input-file" data-pick-into="apply-input" data-pick-kind="file">文件</button>
+        <button class="ghost small" id="btn-browse-input-dir" data-pick-into="apply-input" data-pick-kind="dir">目录</button></span>
+      </label>
+      <label>输出目录（留空自动）
+        <span class="path-row"><input id="apply-out" placeholder="留空写到数据根 runs/">
+        <button class="ghost small" id="btn-browse-out" data-pick-into="apply-out" data-pick-kind="dir">浏览</button></span>
+      </label>
+      <label id="labels-row">参考标签表（可选，用于外部评估）
+        <span class="path-row"><input id="apply-labels" placeholder="labels.csv（unit_id 或文件名 + label/true_label）">
+        <button class="ghost small" id="btn-browse-labels" data-pick-into="apply-labels" data-pick-kind="file" data-pick-purpose="labels">浏览</button></span>
+      </label>
+      <label>单元 ID（可选）<input id="apply-unit" placeholder="单文件/单段时指定"></label>
+      <label>窗口序号（单段）
+        <span class="path-row"><input id="apply-window" type="number" min="0"></span>
+      </label>
+      <label id="export-row">导出预处理产物到（可选）
+        <span class="path-row"><input id="apply-export-dir" placeholder="留空不导出；仅预处理时复制到用户位置">
+        <button class="ghost small" id="btn-browse-export" data-pick-into="apply-export-dir" data-pick-kind="dir">浏览</button></span>
+      </label>
+      <div class="actions">
+        <button id="btn-apply" class="primary" type="button">开始应用</button>
+        <button id="btn-inspect-windows" class="ghost" type="button">检查窗口</button>
+      </div>
+    </div>
+    <p class="muted" id="apply-hint"></p>
+    <div id="apply-progress" class="card progress hidden">
+      <div class="progress-head">
+        <strong>应用进度</strong>
+        <span class="pill" id="apply-progress-label">准备中</span>
+      </div>
+      <div class="bar"><div id="apply-progress-fill"></div></div>
+      <div class="muted" id="apply-progress-message">等待开始…</div>
+    </div>
+    <p class="muted" id="apply-action-hint"></p>
+    <div id="apply-result" class="card hidden"></div>
+  </section>
+
+  <section id="tab-assets" class="panel">
+    <div class="row-between"><h2>资产</h2>
+      <div class="asset-toolbar">
+        <button id="btn-import-asset" class="ghost" type="button">导入资产</button>
+        <button id="btn-export-all" class="ghost" type="button">导出全部</button>
+        <button id="btn-refresh-assets" class="ghost" type="button">刷新</button>
+      </div>
+    </div>
+    <p class="muted" id="assets-action-hint"></p>
+    <table class="table">
+      <thead><tr><th>名称</th><th>版本</th><th>类型</th><th>BA</th><th>AUC</th><th>n</th><th>大小</th><th>操作</th></tr></thead>
+      <tbody id="assets-body"></tbody>
+    </table>
+
+    <div class="card knowledge-card">
+      <div class="row-between">
+        <div>
+          <strong>知识包</strong>
+          <span class="muted">base / overlay 版本导出与导入（MANIFEST + sha256；不覆盖已有版本）</span>
+        </div>
+        <div class="asset-toolbar">
+          <button id="btn-import-knowledge" class="ghost" type="button">导入知识包</button>
+          <button id="btn-refresh-knowledge" class="ghost" type="button">刷新</button>
+        </div>
+      </div>
+      <p class="muted" id="knowledge-action-hint"></p>
+      <table class="table">
+        <thead><tr><th>层</th><th>pack id</th><th>版本</th><th>license</th><th>entries</th><th>操作</th></tr></thead>
+        <tbody id="knowledge-body"></tbody>
+      </table>
+      <p class="muted" id="knowledge-msg"></p>
+    </div>
+
+    <div class="card storage-card">
+      <div class="row-between">
+        <strong>存储</strong>
+        <button id="btn-refresh-storage" class="ghost small">刷新</button>
+      </div>
+      <div class="storage-head">
+        <div id="storage-summary" class="muted">正在读取…</div>
+        <div class="bar-row">
+          <span class="bar-label">已用 / 最大上限</span>
+          <div class="bar storage-bar"><div id="storage-fill"></div></div>
+          <span class="bar-value" id="storage-pct">—</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">磁盘占用</span>
+          <div class="bar storage-bar"><div id="disk-fill" class="disk-fill"></div></div>
+          <span class="bar-value" id="disk-pct">—</span>
+        </div>
+      </div>
+      <div class="metrics storage-metrics">
+        <div class="metric"><span class="muted">已用</span><b id="storage-used">—</b></div>
+        <div class="metric"><span class="muted">最大上限</span><b id="storage-limit">—</b></div>
+        <div class="metric"><span class="muted">生效上限</span><b id="storage-effective">—</b></div>
+        <div class="metric"><span class="muted">磁盘总容量</span><b id="disk-total">—</b></div>
+        <div class="metric"><span class="muted">磁盘剩余</span><b id="disk-free">—</b></div>
+        <div class="metric"><span class="muted">最大上限规则（剩余 90%）</span><b id="storage-recommended">—</b></div>
+      </div>
+      <div id="storage-limit-warning" class="warn"></div>
+      <div id="storage-categories" class="metrics"></div>
+      <div class="grid storage-grid">
+        <label>存储上限（GB）
+          <span class="path-row"><input id="storage-limit-input" type="number" min="0.1" step="0.5" placeholder="留空=使用当前最大上限">
+          <button type="button" id="btn-use-recommended-storage" class="ghost small">填入最大上限</button>
+          <button type="button" id="btn-adopt-max-storage" class="ghost small hidden">采用最大上限</button></span>
+          <span class="muted small-hint" id="storage-limit-hint">最大上限读取中…</span>
+        </label>
+        <div class="actions"><button id="btn-save-storage" class="ghost" type="button">保存上限</button></div>
+        <div class="actions"><button id="btn-clear-storage" class="primary danger" type="button">一键清空所选</button></div>
+      </div>
+      <p class="muted" id="storage-action-hint"></p>
+      <div class="storage-parts">
+        <label class="checkline"><input type="checkbox" class="storage-part" value="runs" checked> 运行产物 runs</label>
+        <label class="checkline"><input type="checkbox" class="storage-part" value="preprocess"> 预处理产物 preprocess（可单独清理，不影响 split/模型）</label>
+        <label class="checkline"><input type="checkbox" class="storage-part" value="cache" checked> 缓存 cache</label>
+        <label class="checkline"><input type="checkbox" class="storage-part" value="history" checked> 历史归档 history</label>
+        <label class="checkline"><input type="checkbox" class="storage-part" value="imports" checked> 导入指针 imports</label>
+        <label class="checkline"><input type="checkbox" class="storage-part" value="assets"> 资产 assets</label>
+      </div>
+      <p class="muted">清空只删除数据根内由工具生成的产物；用户提供的源文件不会被删除。资产默认不勾选，避免误删。</p>
+      <p class="muted" id="storage-msg"></p>
+
+      <div class="card-sub">
+        <div class="row-between"><strong>任务 flow 与重置</strong>
+          <button id="btn-refresh-flows" class="ghost small">刷新</button></div>
+        <p class="muted">重置前会先显示归档 zip 与删除/保留清单，需要勾选确认后再次点击。</p>
+        <div id="flow-list" class="list-block muted">加载中…</div>
+      </div>
+      <div class="card-sub">
+        <div class="row-between"><strong>导出台账</strong>
+          <span id="export-status-summary" class="muted"></span></div>
+        <div id="export-status" class="list-block muted">加载中…</div>
+      </div>
+      <div class="card-sub">
+        <div class="row-between"><strong>可清理项</strong>
+          <button id="btn-cleanup-apply" class="ghost small">清理未完成应用输出</button></div>
+        <div id="cleanable" class="list-block muted">加载中…</div>
+      </div>
+      <div class="card-sub">
+        <strong>最近一次清理</strong>
+        <div id="last-finalize" class="muted">—</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Help modal -->
+<div id="modal-help" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="help">
+  <div class="modal-box">
+    <div class="modal-head"><h2>帮助</h2><button class="ghost modal-close" data-close="help">关闭</button></div>
+    <div class="subnav">
+      <button class="subtab active" data-sub="start">开始</button>
+      <button class="subtab" data-sub="build">构建</button>
+      <button class="subtab" data-sub="apply">应用/仅预处理</button>
+      <button class="subtab" data-sub="assets">资产/存储</button>
+    </div>
+    <div id="help-start" class="help-block">
+      <h3>首次使用</h3>
+      <ol>
+        <li>在「设置」填写 API Key、Base URL/模型；数据根目录决定运行产物放哪里。
+          存储上限留空时按数据根所在磁盘剩余空间的 90% 作为动态最大上限；配置超过最大上限会
+          被夹紧生效但不会静默改写配置，设置页可查看警告并点“采用最大上限”。</li>
+        <li>「构建」选训练/验证数据与资产名；Supervisor 提案后需要你批准（或开启自动批准）。</li>
+        <li>「应用」选资产后做分析预测，或选“仅预处理”只导出预处理产物（不预测）。</li>
+        <li>「资产」页可查看详情、导出、删除；存储占用/上限/清理也在该页。</li>
+      </ol>
+      <p>错误提示统一为“错误码 + 一句描述”，详细内容在数据根下的运行目录/日志中。</p>
+    </div>
+    <div id="help-build" class="help-block hidden">
+      <h3>构建流程</h3>
+      <ol>
+        <li>填写训练/验证路径（数组、EDF、预处理产物均可，走统一读取）。路径可手填，也可点「浏览」用系统对话框选择。</li>
+        <li>Supervisor 生成任务卡与预处理方案；弹窗显示全文，可批准或拒绝。关闭自动批准后每次都需要确认。</li>
+        <li>Analyst 设计候选空间，Evidence/Method 双审计（否决制）；拓扑图显示谁在工作/空闲。</li>
+        <li>冷构建并计算指标；开启优化时按轮次迭代，只保留 best。</li>
+      </ol>
+      <p>优化轮次：总轮次 = 1 次初始构建 + N 次优化；界面显示“已完成/剩余”，N=0 显示未开启。</p>
+    </div>
+    <div id="help-apply" class="help-block hidden">
+      <h3>应用流程</h3>
+      <ul>
+        <li><b>分析</b>：批量/单文件/单段预测；受试者自适应资产只能批量。</li>
+        <li><b>仅预处理</b>：只接受原生 EDF/BDF/SET（单文件或目录），用资产冻结的预处理方案输出
+          manifest/report/单元 npz；可选导出副本到你的目录。</li>
+        <li>部分文件失败会继续并报告；全部失败会给出报告并报错。</li>
+        <li>可选参考标签表（unit_id 或文件名 + label/true_label）用于应用后的外部评估；不会把参考数据叫作 val/dev/test。</li>
+        <li>单段模式先「检查窗口」看单元窗口数，再填窗口序号。</li>
+      </ul>
+    </div>
+    <div id="help-assets" class="help-block hidden">
+      <h3>资产与存储</h3>
+      <ul>
+        <li>资产页列出名称/版本/类型/BA/AUC/大小；详情显示任务标签、预处理、自适应、provenance 与文件清单。</li>
+        <li>导出使用 MANIFEST + sha256 + license，支持 zip 或目录；导入同名自动 -v2，不覆盖。</li>
+        <li>删除只删数据根 assets/ 下的资产目录，不影响已导出的副本。</li>
+        <li>存储显示占用/上限/分类；超限会阻止新的构建/预处理，先清理。</li>
+        <li>一键清空只删数据根内工具生成的产物（runs/cache/history/imports/assets 可选）；
+          用户源文件、已导出的文件不会被删除。</li>
+        <li>关闭窗口时若任务仍在运行，会询问“取消任务并退出 / 继续等待”；
+          取消走 R96 正常关闭：标记 interrupted、清理未导出产物（已导出保留）。</li>
+        <li>崩溃/异常后启动会运行 reaper，并弹出恢复摘要（删除了什么、保留了什​么、
+          应用半成品是否清理）。</li>
+        <li>重置 flow 前显示将写入 history 的归档 zip、删除清单和保留清单，
+          需勾选“已了解”后再次确认。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Settings modal -->
+<div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="settings">
+  <div class="modal-box">
+    <div class="modal-head"><h2>设置</h2><button class="ghost modal-close" data-close="settings">关闭</button></div>
+    <div class="grid">
+      <label>API Key<input id="set-key" type="password" placeholder="留空表示不修改"></label>
+      <label>Base URL<input id="set-base" placeholder="https://api.deepseek.com 或 https://api.openai.com/v1"></label>
+      <label>模型<input id="set-model" placeholder="deepseek-chat / gpt-4o-mini"></label>
+      <label>单次输出 token 上限
+        <input id="set-agent-max-output" type="number" min="1000" step="1000" value="80000"
+               placeholder="80000（默认；运行中锁定）">
+      </label>
+      <label>审计轮数上限
+        <input id="set-agent-max-versions" type="number" min="1" max="10" step="1" value="4"
+               placeholder="4（默认；最后一轮允许一次 repair-only）">
+      </label>
+      <label>数据根目录
+        <span class="path-row"><input id="set-root"><button class="ghost small" id="btn-browse-root" data-pick-into="set-root" data-pick-kind="dir">浏览</button></span>
+      </label>
+      <label>存储上限（GB）
+        <span class="path-row"><input id="set-storage" type="number" min="0.1" step="0.5" placeholder="留空=使用当前最大上限（磁盘剩余 90%）">
+        <button type="button" id="btn-use-recommended-settings" class="ghost small">填入最大上限</button>
+        <button type="button" id="btn-adopt-max-settings" class="ghost small hidden">采用最大上限</button></span>
+        <span class="muted small-hint" id="set-storage-recommended">最大上限读取中…</span>
+      </label>
+      <label>语言
+        <select id="set-language">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label class="checkline"><input id="set-auto-approve" type="checkbox"> 自动批准任务卡/预处理</label>
+      <div class="actions"><button id="btn-save-settings" class="primary">保存</button></div>
+    </div>
+    <p class="muted" id="settings-msg"></p>
+    <p class="muted">兼容 OpenAI 格式：Base URL 填到 /v1 前缀；DeepSeek 默认填 https://api.deepseek.com。</p>
+  </div>
+</div>
+
+<!-- Import data wizard (R59/R60) -->
+<div id="modal-import-wizard" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="import-wizard">
+  <div class="modal-box">
+    <div class="modal-head"><h2>导入数据向导</h2><button class="ghost modal-close" data-close="import-wizard">关闭</button></div>
+    <p class="muted" id="wizard-step-label">第 1 步 / 4：选择数据源</p>
+
+    <div id="import-step-1" class="wizard-step">
+      <div class="grid">
+        <label>数据源类型
+          <select id="import-src-type">
+            <option value="auto">自动检测（npz/npy/set/BIDS 目录）</option>
+            <option value="array_npz">npz 数组</option>
+            <option value="array_npy">npy 数组</option>
+            <option value="eeglab">SET</option>
+            <option value="bids">BIDS 目录</option>
+            <option value="raw">EDF/BDF</option>
+          </select>
+        </label>
+        <label>数据源路径
+          <span class="path-row"><input id="import-data-src" placeholder="外部文件或目录（不会被复制）">
+          <button class="ghost small" id="btn-import-browse-file" data-pick-into="import-data-src" data-pick-kind="file" data-pick-purpose="data">文件</button>
+          <button class="ghost small" id="btn-import-browse-dir" data-pick-into="import-data-src" data-pick-kind="dir" data-pick-purpose="data">目录</button></span>
+        </label>
+        <div class="actions"><button id="btn-import-scan" class="ghost" type="button">检查数据（inspect）</button></div>
+      </div>
+      <div id="import-scan-summary" class="list-block muted">选择数据源后点“检查数据”。</div>
+      <p class="muted" id="import-step-1-hint">检查数据只需要数据源路径；标签、资产名和 Profile 在第 2/4 步再填。</p>
+    </div>
+
+    <div id="import-step-2" class="wizard-step hidden">
+      <div class="grid">
+        <label>标签表 CSV/TSV（可选）
+          <span class="path-row"><input id="import-labels" placeholder="labels.csv（unit_id 或文件名 + label/true_label[,subject]）">
+          <button class="ghost small" id="btn-import-browse-labels" data-pick-into="import-labels" data-pick-kind="file" data-pick-purpose="labels">浏览</button></span>
+        </label>
+        <label class="checkline"><input id="import-has-labels" type="checkbox"> 数据已含标签（npz labels 列 / BIDS participants.tsv）</label>
+      </div>
+      <p class="muted" id="import-step-2-hint">标签来源必须由你指定：标签表或“数据已含标签”。</p>
+    </div>
+
+    <div id="import-step-3" class="wizard-step hidden">
+      <div class="grid">
+        <label>任务目标（交给 Supervisor）
+          <textarea id="import-task-brief" rows="3" placeholder="例如：TUAB abnormal/normal 二分类；可解释基线；运行时间 < 10 分钟"></textarea>
+        </label>
+        <label>带通硬约束（Hz，可选）<input id="import-req-bandpass" placeholder="0.1-40；留空由 Supervisor 决定"></label>
+        <label>陷波硬约束（Hz，可选）<input id="import-req-notch" type="number" step="0.5" placeholder="50"></label>
+        <label>重采样硬约束（Hz，可选）<input id="import-req-resample" type="number" step="1" placeholder="200"></label>
+        <label>窗长上限（秒，可选）<input id="import-req-window-max" type="number" step="0.1" placeholder="10"></label>
+        <label>必需通道（逗号分隔，可选）<input id="import-req-channels" placeholder="FP1, F3, C3"></label>
+        <label>禁用项（逗号分隔，可选）<input id="import-req-forbidden" placeholder="deep_learning, test_label_peeking"></label>
+        <label>偏好（自由文本，可选）<input id="import-req-preferences" placeholder="例如：优先简单特征、短运行时间"></label>
+      </div>
+      <p class="muted" id="import-step-3-hint">这些是交给 Supervisor 的需求：结构化硬约束优先于自由文本；冲突时以结构化字段为准。本步不执行预处理。</p>
+    </div>
+
+    <div id="import-step-4" class="wizard-step hidden">
+      <div class="grid">
+        <label id="import-agent-rounds-row">自动优化轮数
+          <select id="import-agent-rounds">
+            <option value="0">0（只构建一轮）</option>
+            <option value="4" selected>4 轮</option>
+            <option value="16">16 轮</option>
+            <option value="64">64 轮</option>
+          </select>
+        </label>
+        <label>资产名称<input id="import-asset-name" placeholder="例如 imported-tuab-v1"></label>
+        <label>评估协议
+          <select id="import-split-mode">
+            <option value="manual">manual（train + val 两个三件套）</option>
+            <option value="kfold">kfold（受试者分组 K 折）</option>
+            <option value="loso">LOSO（留一受试者）</option>
+          </select>
+        </label>
+        <label id="import-k-row" class="hidden">K（折数）<input id="import-k" type="number" min="2" step="1" value="2"></label>
+        <label id="import-seed-row" class="hidden">随机种子<input id="import-seed" type="number" step="1" value="0"></label>
+        <label id="import-agent-val-row" class="hidden">验证数据路径（Agent manual，原始数据）
+          <span class="path-row"><input id="import-agent-val-src" placeholder="原始 EDF/BDF/SET 或数组目录">
+          <button class="ghost small" id="btn-import-agent-val" data-pick-into="import-agent-val-src" data-pick-kind="dir">目录</button>
+          <button class="ghost small" id="btn-import-agent-val-file" data-pick-into="import-agent-val-src" data-pick-kind="file" data-pick-purpose="data">文件</button></span>
+        </label>
+      </div>
+      <div id="import-wizard-summary" class="list-block muted">先生成并校验三件套。</div>
+      <p class="muted" id="import-step-4-hint">Agent 全流程：Supervisor 读取数据事实 + 第 3 步需求，提出预处理方案并执行；随后 Analyst/审计/Build。</p>
+    </div>
+
+    <div class="actions">
+      <button id="btn-import-back" class="ghost" type="button" disabled>上一步</button>
+      <button id="btn-import-next" class="primary" type="button">下一步</button>
+      <button id="btn-import-build" class="primary" type="button" disabled>开始构建</button>
+    </div>
+    <p class="muted" id="import-wizard-msg"></p>
+    <pre id="import-wizard-result" class="code-block hidden"></pre>
+  </div>
+</div>
+
+<!-- Approval modal -->
+<div id="modal-approval" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="approval">
+  <div class="modal-box">
+    <div class="modal-head"><h2>等待批准</h2><span class="pill">后端已阻塞，等待你的决定</span></div>
+    <p class="muted">Supervisor 已生成任务卡与预处理方案。批准后开始分析；拒绝会在“重新检查问题”中说明原因，
+      Supervisor 用新会话重新提案（最多 3 次，用尽 F-091）；放弃则终止任务（F-092）。</p>
+    <div class="subnav"><span class="pill">任务卡</span><span class="pill">预处理方案</span></div>
+    <pre id="approval-task-card" class="code-block"></pre>
+    <pre id="approval-preprocessing" class="code-block"></pre>
+    <pre id="approval-json" class="code-block hidden"></pre>
+    <label>重新检查问题（拒绝时填写，作为 Supervisor 新会话的输入）
+      <textarea id="approval-question" rows="3" placeholder="例如：请增加 50Hz 陷波，并说明窗长与重叠；类别标签需要重新映射。"></textarea>
+    </label>
+    <div class="actions" style="gap:8px">
+      <button id="btn-approve" class="primary" type="button">批准</button>
+      <button id="btn-reject" class="ghost" type="button">拒绝并重检</button>
+      <button id="btn-abandon" class="ghost danger" type="button">放弃任务</button>
+    </div>
+    <p class="muted" id="approval-message"></p>
+  </div>
+</div>
+
+<!-- Asset detail modal -->
+<div id="modal-asset-detail" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="asset-detail">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="detail-title">资产详情</h2><button class="ghost modal-close" data-close="asset-detail">关闭</button></div>
+    <div id="detail-summary" class="metrics"></div>
+    <div class="subnav"><span class="pill">asset.json</span><span class="pill">文件清单</span></div>
+    <pre id="detail-files" class="code-block"></pre>
+    <pre id="detail-json" class="code-block"></pre>
+  </div>
+</div>
+
+<!-- Asset export modal -->
+<div id="modal-asset-export" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="asset-export">
+  <div class="modal-box">
+    <div class="modal-head"><h2>导出资产</h2><button class="ghost modal-close" data-close="asset-export">关闭</button></div>
+    <p class="muted" id="export-asset-name"></p>
+    <div class="grid">
+      <label>导出到
+        <span class="path-row"><input id="export-dest" placeholder="目录或 .zip 路径（留空写到数据根 exports/）">
+        <button class="ghost small" id="btn-browse-export-dest" data-pick-into="export-dest" data-pick-kind="dir">浏览</button></span>
+      </label>
+      <label>格式
+        <select id="export-format">
+          <option value="zip">zip（含 MANIFEST）</option>
+          <option value="dir">目录（含 MANIFEST）</option>
+        </select>
+      </label>
+      <label>许可证（可选）<input id="export-license" placeholder="例如 CC-BY-4.0"></label>
+    </div>
+    <div class="actions"><button id="btn-do-export" class="primary">导出</button></div>
+    <pre id="export-result" class="code-block hidden"></pre>
+    <p class="muted" id="export-msg"></p>
+  </div>
+</div>
+
+<!-- Asset import modal -->
+<div id="modal-asset-import" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="asset-import">
+  <div class="modal-box">
+    <div class="modal-head"><h2>导入资产</h2><button class="ghost modal-close" data-close="asset-import">关闭</button></div>
+    <p class="muted">选择导出的资产 zip 或目录（含 MANIFEST）；校验通过后复制进数据根 assets/，重名自动后缀。</p>
+    <div class="grid">
+      <label>来源路径
+        <span class="path-row"><input id="import-src" placeholder="资产 zip 或目录">
+        <button class="ghost small" id="btn-browse-import-src" data-pick-into="import-src" data-pick-kind="file" data-pick-purpose="asset">浏览</button></span>
+      </label>
+      <label>名称（可选）<input id="import-name" placeholder="留空使用 MANIFEST 名称"></label>
+      <label>许可证（可选）<input id="import-license" placeholder="例如 CC-BY-4.0"></label>
+    </div>
+    <div class="actions"><button id="btn-do-import" class="primary">导入</button></div>
+    <pre id="import-result" class="code-block hidden"></pre>
+    <p class="muted" id="import-msg"></p>
+  </div>
+</div>
+
+<!-- Export all assets modal -->
+<div id="modal-export-all" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="export-all">
+  <div class="modal-box">
+    <div class="modal-head"><h2>导出全部资产</h2><button class="ghost modal-close" data-close="export-all">关闭</button></div>
+    <p class="muted" id="export-all-summary">准备导出…</p>
+    <div class="grid">
+      <label>导出目录（留空写到数据根 exports/）
+        <span class="path-row"><input id="export-all-dest" placeholder="选择一个目录，或留空">
+        <button class="ghost small" id="btn-browse-export-all" data-pick-into="export-all-dest" data-pick-kind="dir">浏览</button></span>
+      </label>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">进度</span>
+      <div class="bar"><div id="export-all-fill"></div></div>
+      <span class="bar-value" id="export-all-status">0 / 0</span>
+    </div>
+    <div id="export-all-list" class="list-block"></div>
+    <div class="actions"><button id="btn-do-export-all" class="primary">开始导出全部</button></div>
+    <p class="muted" id="export-all-msg"></p>
+  </div>
+</div>
+
+<!-- Knowledge pack export modal (R25/R40) -->
+<div id="modal-knowledge-export" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="knowledge-export">
+  <div class="modal-box">
+    <div class="modal-head"><h2>导出知识包</h2><button class="ghost modal-close" data-close="knowledge-export">关闭</button></div>
+    <p class="muted" id="knowledge-export-label">选择一个 base/overlay 版本导出为 zip。</p>
+    <div class="grid">
+      <label>目标目录或 zip 路径（留空=数据根 knowledge/exports/；不覆盖已有文件）
+        <span class="path-row"><input id="knowledge-export-dest" placeholder="例如 ~/ASAStudio/knowledge/exports">
+        <button class="ghost small" id="btn-browse-knowledge-export" data-pick-into="knowledge-export-dest" data-pick-kind="dir" data-pick-purpose="knowledge">浏览</button></span>
+      </label>
+      <label>许可证（可选，留空沿用包内 license）<input id="knowledge-export-license" placeholder="例如 CC-BY-4.0"></label>
+    </div>
+    <div class="actions"><button id="btn-do-knowledge-export" class="primary" type="button">导出 zip</button></div>
+    <pre id="knowledge-export-result" class="code-block hidden"></pre>
+    <p class="muted" id="knowledge-export-msg"></p>
+  </div>
+</div>
+
+<!-- Knowledge pack import modal (R25/R40) -->
+<div id="modal-knowledge-import" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="knowledge-import">
+  <div class="modal-box">
+    <div class="modal-head"><h2>导入知识包</h2><button class="ghost modal-close" data-close="knowledge-import">关闭</button></div>
+    <p class="muted">选择导出的知识包 zip 或目录（含 MANIFEST）；校验逐文件 sha256/content_hash 后原子写入数据根 knowledge/，不覆盖已有版本。</p>
+    <div class="grid">
+      <label>来源路径
+        <span class="path-row"><input id="knowledge-import-src" placeholder="知识包 zip 或目录">
+        <button class="ghost small" id="btn-browse-knowledge-import-file" data-pick-into="knowledge-import-src" data-pick-kind="file" data-pick-purpose="knowledge">文件</button>
+        <button class="ghost small" id="btn-browse-knowledge-import-dir" data-pick-into="knowledge-import-src" data-pick-kind="dir" data-pick-purpose="knowledge">目录</button></span>
+      </label>
+      <label>重名冲突策略
+        <select id="knowledge-import-conflict">
+          <option value="rename">自动后缀 -v2（默认，不覆盖已有包）</option>
+          <option value="reject">拒绝并返回 F-042</option>
+        </select>
+      </label>
+      <label>许可证（可选，留空沿用 MANIFEST license）<input id="knowledge-import-license" placeholder="例如 CC-BY-4.0"></label>
+    </div>
+    <div class="actions"><button id="btn-do-knowledge-import" class="primary" type="button">导入</button></div>
+    <pre id="knowledge-import-result" class="code-block hidden"></pre>
+    <p class="muted" id="knowledge-import-msg"></p>
+  </div>
+</div>
+
+<!-- Startup recovery modal -->
+<div id="modal-recovery" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="recovery">
+  <div class="modal-box">
+    <div class="modal-head"><h2>启动恢复 / 清理摘要</h2>
+      <button class="ghost modal-close" data-close="recovery">关闭</button></div>
+    <p class="muted" id="recovery-summary">正在读取…</p>
+    <div id="recovery-finalized" class="list-block"></div>
+    <pre id="recovery-detail" class="code-block"></pre>
+    <div class="actions"><button id="btn-recovery-ok" class="primary">已了解</button></div>
+  </div>
+</div>
+
+<!-- Reset flow confirmation modal (archive/delete manifest + second confirm) -->
+<div id="modal-reset" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="reset">
+  <div class="modal-box">
+    <div class="modal-head"><h2>重置任务 flow</h2>
+      <button class="ghost modal-close" data-close="reset">关闭</button></div>
+    <p class="muted" id="reset-flow-label"></p>
+    <div id="reset-archive" class="reset-block"></div>
+    <div id="reset-delete" class="reset-block"></div>
+    <div id="reset-keep" class="reset-block"></div>
+    <p class="muted warn" id="reset-warning"></p>
+    <label class="checkline"><input id="reset-confirm" type="checkbox"> 我已了解：先归档，再删除上述任务产物（不可撤销）</label>
+    <div class="grid">
+      <label>预处理产物导出目录（「导出并重置」用；留空则不导出）
+        <span class="path-row"><input id="reset-export-dest" placeholder="选择一个目录，预处理产物会先复制到这里再重置">
+        <button class="ghost small" type="button" data-pick-into="reset-export-dest" data-pick-kind="dir">浏览</button></span>
+      </label>
+    </div>
+    <div class="actions"><button id="btn-confirm-reset" class="primary danger" disabled>确认重置</button>
+      <button id="btn-export-reset-preprocess" class="ghost danger" disabled title="先导出预处理产物（剪切），再重置本 flow">导出预处理产物并重置</button></div>
+    <p class="muted" id="reset-msg"></p>
+    <pre id="reset-result" class="code-block hidden"></pre>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js?v=20261203-ui16"></script>
+</body>
+</html>

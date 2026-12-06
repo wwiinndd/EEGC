@@ -1,0 +1,13 @@
+# Windows runtime dependencies for the embedded-CPython package (R95).
+# Installed into runtime/Lib/site-packages by packaging/build_windows.py.
+# pywebview uses the EdgeChromium backend via pythonnet on Windows; the
+# WebView2 runtime itself is a Windows component checked by the installer.
+numpy>=2.0,<3
+scipy>=1.13,<2
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+mne>=1.6,<2
+edfio>=0.4,<1
+pywebview>=5.0,<6
+pythonnet>=3.0,<4
+pyyaml>=6,<7
