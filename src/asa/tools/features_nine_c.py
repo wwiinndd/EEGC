@@ -1,57 +1,31 @@
-"""B-plan feature ports for the nine tasks: Workload 1,995-d, ADFTD 190-d,
-TDBrain 1,885-d (t10).
+"""Feature ports for the nine tasks: Workload 1,995-d, ADFTD 190-d and
+TDBrain 1,885-d.
 
-This module is a *port* of the research feature definitions into the v2
-``feature_fn(X, sfreq, **params) -> (n, dim)`` convention.  It is deliberately
-self-contained: nothing is registered in ``tools/features.py`` and no GPU /
-deep-learning module is imported.  Only numpy/scipy are used for the feature
-maths (no pyriemann dependency: the two tangent maps are implemented directly,
-as in the research code).
+Self-contained task-specific feature sets written for the
+``feature_fn(X, sfreq, **params) -> (n, dim)`` convention.  Nothing here is
+registered in ``features.py``; only numpy/scipy are used, and the two
+tangent maps are implemented directly (no pyriemann dependency).
 
 The three functions accept ``X`` of shape ``(n_windows, n_channels, n_times)``
-and return ``(n_windows, dim)`` float64.  Research references:
+and return ``(n_windows, dim)`` float64.
 
 ``workload1995``
-    Workload/Zyma multi-scale tangent (t7/t3 paper method):
-    4 s tangent 5 bands x 19 ch = 950, 2 s tangent 950, relative bandpower 95.
-    Research: ``tools/zyma_optimize.py:53`` (``feats_from_seg``),
-    ``tools/zyma_neurolm_protocol.py:91`` (``welch_bandpower``), ``:100``
-    (``tangent``), ``:113`` (``block_cov``).  The research code filters the
-    whole 60 s record and then slices 4 s / 2 s windows; this port filters each
-    supplied 4 s window (window-only API), so edge samples can differ from the
-    full-record cache by a few 1e-6 relative -- the exact per-window formulas
-    are identical.  The 2 s tangent uses the first 2 s of the 4 s window, which
-    is the same 2 s window (start = 2 i) used by the research 4 s/2 s grid.
+    Multi-scale tangent features: a 4 s tangent block (5 bands x 19 channels =
+    950) and a 2 s tangent block (950), plus 95 relative band-power features.
+    The 2 s tangent uses the first 2 s of each 4 s window.
 
 ``adftd190``
-    ADFTD 5-band log bandpower, ``zsubj (95) (+) mean (95)`` in that order.
-    Research: ``tools/adftd_1s_dev.py:62`` (``bandpower``; Welch ``nperseg=256``,
-    no overlap, band **mean** power), and ``tools/adftd_ftrbank_dev.py:162``
-    (``subject_blocks``) with ``:184`` the ``zsubj`` line:
-    ``(A - A.mean(axis=(0, 2))) / (A.std(axis=(0, 2)) + 1e-9)`` then
-    ``.mean(axis=0)``; ``mean`` is ``A.mean(axis=0)``.  The feature layer only
-    builds those two 95-d blocks; the z statistics are batch/subject statistics.
-    Pass ``stats={"mean": ..., "std": ...}`` (per-band, shape ``(5,)`` or
-    ``(5, 1)``) to freeze train-side statistics; otherwise they are estimated
-    from the supplied ``X`` batch (the research code's per-subject transductive
-    ``zsubj``).  A one-row batch therefore z-scores across channels, not across
-    segments; for apply, pass frozen stats to avoid that degenerate case.
+    5-band log band power: a per-subject z-scored block (95) followed by the
+    band-mean block (95).  Batch statistics are used unless ``stats`` is passed;
+    pass frozen train-side statistics when applying.
 
 ``tdbrain1885``
-    TDBrain 5-band tangent 1,755-d + bandpower 130-d (26 channels):
-    Research: ``tools/tdbrain_riemann.py:44`` (``riemann_mean``), ``:62``
-    (``tangent_feats``) and ``:81`` (``subject_covs``: per-band covariance of
-    the 1-45 Hz record); ``tools/tdbrain_rf.py:24`` (``feats``: Welch
-    ``nperseg=1024`` / ``noverlap=512``, log10 band **mean** power, 5 x ch);
-    ``tools/tdbrain_tangent_cache.py:52`` (``tan5_bp`` = 5 tangent blocks +
-    ``bp130``).  The tangent reference is the Riemannian mean of the band
-    covariances.  If ``reference`` is omitted it is estimated from the supplied
-    ``X`` batch; pass ``reference`` (``(5, ch, ch)`` array or list of 5
-    ``(ch, ch)`` matrices) containing training-side references to avoid
-    test-time drift -- the research code always fits references on train folds
-    only (``tools/tdbrain_tangent_cache.py:30-39``).  The bandpower block uses
-    ``nperseg=min(1024, n_times)`` and ``noverlap=nperseg // 2``.
+    5-band tangent features (1,755) plus band power (130) over 26 channels.
+    The tangent reference is the Riemannian mean of the band covariances; pass
+    ``reference`` to freeze train-side references, otherwise it is estimated
+    from the supplied batch.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -126,7 +100,7 @@ def _sym_expm(T: np.ndarray) -> np.ndarray:
 
 
 def _riemann_mean(covs: np.ndarray, tol: float = 1e-7, maxiter: int = 40) -> np.ndarray:
-    """Karcher/Riemannian mean (copied from ``tools/tdbrain_riemann.py:44``)."""
+    """Karcher/Riemannian mean."""
     M = covs.mean(axis=0)
     for _ in range(maxiter):
         Mis = _sym_sqrtm(M, inverse=True)
@@ -139,10 +113,9 @@ def _riemann_mean(covs: np.ndarray, tol: float = 1e-7, maxiter: int = 40) -> np.
 
 
 def _tangent_feats(covs: np.ndarray, ref: np.ndarray) -> np.ndarray:
-    """White by ``ref`` then vectorise logm (``tdbrain_riemann.py:62``).
+    """Whiten by ``ref`` then vectorise logm.
 
-    Off-diagonal upper-triangle entries are multiplied by sqrt(2), exactly like
-    the research code (and like the Zyma tangent helper).
+    Off-diagonal upper-triangle entries are multiplied by sqrt(2).
     """
     Ris = _sym_sqrtm(ref, inverse=True)
     ch = ref.shape[0]
@@ -158,7 +131,7 @@ def _tangent_feats(covs: np.ndarray, ref: np.ndarray) -> np.ndarray:
 
 
 def _zy_tangent(covs: np.ndarray) -> np.ndarray:
-    """Zyma tangent helper (``tools/zyma_neurolm_protocol.py:100``).
+    """Tangent helper that uses ``eigh`` directly (no reference whitening).
 
     Differs from :func:`_tangent_feats`: it uses ``eigh`` directly on the
     covariance (no reference whitening) and weights both diagonal and
@@ -187,7 +160,7 @@ def _zy_block_cov(x: np.ndarray) -> np.ndarray:
 
 
 def _band_covariances(X: np.ndarray, sfreq: float) -> np.ndarray:
-    """Per-band covariance (5, n, ch, ch); ``np.cov`` ddof=1 as in research."""
+    """Per-band covariance (5, n, ch, ch); ``np.cov`` with ddof=1."""
     covs = []
     for lo, hi in BANDS:
         sos = butter(4, [lo, hi], btype="bandpass", fs=sfreq, output="sos")
@@ -205,7 +178,7 @@ def workload1995(X: np.ndarray, sfreq: float, **_) -> np.ndarray:
 
     ``X`` is ``(n_windows, n_channels, n_times)`` with 4 s windows; for 19
     channels at 200 Hz that is ``(n, 19, 800)`` and the output is
-    ``(n, 1995)``.  Blocks, in research/cache order:
+    ``(n, 1995)``.  Blocks, in reference order:
 
     1. 4 s tangent: for each of the 5 bands, band-pass the 4 s window, compute
        the regularised block covariance and map it to the tangent space
@@ -215,8 +188,8 @@ def workload1995(X: np.ndarray, sfreq: float, **_) -> np.ndarray:
        the 4 s window, 5 bands x 19 channels, normalised by total band power
        and ``log10`` (95).
 
-    The 2 s half-window matches the research 4 s/hop-2 s grid (window ``i``
-    starts at ``2 i``; its first 2 s is the 2 s window ``i``).  The research
+    The 2 s half-window matches the 4 s/hop-2 s grid (window ``i``
+    starts at ``2 i``; its first 2 s is the 2 s window ``i``).  The
     code filters the whole 60 s record before slicing; here each supplied
     window is filtered (window-only API), a documented edge-effect deviation.
     """
@@ -270,25 +243,25 @@ def _parse_stats(stats) -> tuple[np.ndarray, np.ndarray]:
 def adftd190(X: np.ndarray, sfreq: float, stats=None, **_) -> np.ndarray:
     """ADFTD 190-d log bandpower: ``zsubj (95) (+) mean (95)``.
 
-    ``X`` is ``(n_segments, n_channels, n_times)``; the research protocol uses
+    ``X`` is ``(n_segments, n_channels, n_times)``; the reference protocol uses
     non-overlapping 1 s / 256 Hz segments, so for 19 channels the output is
-    ``(n, 190)``.  Per segment the five-band log10 bandpower ``A`` is computed
-    exactly like ``tools/adftd_1s_dev.py:62`` (single Welch with
+    ``(n, 190)``.  Per segment the five-band log10 bandpower ``A`` is computed with
+    a single Welch (
     ``nperseg=min(sfreq, n_times)``, no overlap, band **mean** power + 1e-20).
-    Then, in ``tools/adftd_ftrbank_dev.py:184`` order:
+    Then, in this order:
 
     - ``zsubj`` = (A - mean(A over segments and channels)) /
       (std(A over segments and channels) + 1e-9) for each window
       (5 x ch = 95 per row);
     - ``mean`` = A for each window (5 x ch = 95 per row).
 
-    The research ``subject_blocks`` averages the z values over segments to one
-    95-d subject vector (``:184-186``); that subject-level aggregation is left
+    A subject-level variant averages the z values over segments to one
+    95-d subject vector; that aggregation is left
     to the caller/adaptation, so this function returns one 190-d row per input
     window.  ``stats`` may freeze the per-band mean/std used by ``zsubj``
-    (research fits these per subject; for apply pass train-side stats).  When
+    (the reference fits these per subject; for apply pass train-side stats).  When
     omitted they are estimated from ``X`` (batch-transductive), matching the
-    research per-subject ``zsubj`` when ``X`` is that subject's segment batch.
+    per-subject ``zsubj`` when ``X`` is that subject's segment batch.
     """
     sfreq = _check_sfreq(sfreq, "adftd190")
     X = _as_windows(X, name="adftd190", min_times=4)
@@ -308,9 +281,8 @@ def adftd190(X: np.ndarray, sfreq: float, stats=None, **_) -> np.ndarray:
         mu = mu.reshape(1, len(BANDS), 1)
         sd = sd.reshape(1, len(BANDS), 1)
     # One row per input window: zsubj block (95) + raw-mean block (95).
-    # The research code additionally averages the z block over segments
-    # (tools/adftd_ftrbank_dev.py:184-186); that subject-level aggregation is
-    # left to the caller/adaptation, as the task specifies.
+    # A subject-level variant additionally averages the z block over segments;
+    # that subject-level aggregation is left to the caller/adaptation.
     z = ((A - mu) / (sd + 1e-9)).reshape(n, -1)
     mean = A.reshape(n, -1)
     return np.concatenate([z, mean], axis=1)
@@ -340,24 +312,22 @@ def _parse_reference(reference, ch: int) -> list[np.ndarray]:
 def tdbrain1885(X: np.ndarray, sfreq: float, reference=None, **_) -> np.ndarray:
     """TDBrain 1,885-d: 5-band tangent 1,755 + bandpower 130 (26 channels).
 
-    ``X`` is ``(n_windows, n_channels, n_times)``.  For the paper's 26 channels
-    (``tools/tdbrain_riemann.py:30``) and 5 bands the output is
+    ``X`` is ``(n_windows, n_channels, n_times)``.  For 26 channels
+    and 5 bands the output is
     ``(n, 1755 + 130) = (n, 1885)``.  Per band:
 
     - band-pass 1-45 Hz into the 5 bands (4th-order Butterworth, zero phase),
-      centre each window, covariance with ``ddof=1`` (``np.cov`` as in
-      ``tools/tdbrain_riemann.py:81``);
+      centre each window, covariance with ``ddof=1`` (``np.cov``);
     - whiten with the Riemannian mean ``reference`` and vectorise ``logm``
       (upper triangle, off-diagonal x sqrt(2)): 26*27/2 = 351 per band;
     - bandpower: Welch with ``nperseg=min(1024, n_times)`` /
-      ``noverlap=nperseg // 2``, ``log10`` of the band **mean** power
-      (``tools/tdbrain_rf.py:24``), 5 x 26 = 130.
+      ``noverlap=nperseg // 2``, ``log10`` of the band **mean** power, 5 x 26 = 130.
 
     ``reference`` is ``(5, ch, ch)`` or a list/dict of 5 band covariance
     matrices.  If omitted, the Riemannian mean is estimated from ``X``
     (batch-transductive); pass train-side references for a frozen apply model,
-    because the research tangent cache fits references on training folds only
-    (``tools/tdbrain_tangent_cache.py:30-39``).
+    because the reference tangent cache fits references on training folds
+    only.
     """
     sfreq = _check_sfreq(sfreq, "tdbrain1885")
     X = _as_windows(X, name="tdbrain1885")
@@ -381,7 +351,7 @@ def tdbrain1885(X: np.ndarray, sfreq: float, reference=None, **_) -> np.ndarray:
 
 
 #: Convenience map for callers that want the B-plan functions without touching
-#: the default registry in ``tools/features.py``.
+#: the default registry in ``features.py``.
 FEATURES_NINE_C = {
     "workload1995": workload1995,
     "adftd190": adftd190,

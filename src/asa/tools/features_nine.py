@@ -12,14 +12,14 @@ and return a 2-D ``(n_windows, dim)`` float array.
   used by the reference caches: Welch PSD (``nperseg=1 s``, 50 % overlap),
   band-power sum -> log10, 90 % spectral edge, log-log slope over all PSD
   frequencies, and log total power.  Block sizes: 80 + 16 + 16 + 16 = 128.
-  This differs deliberately from the generic helpers in ``tools/features.py``
+  This differs deliberately from the generic helpers in ``features.py``
   (Hanning FFT, band *mean*, 95 % edge, 1-40 Hz slope) because the cached
   reference features must be reproduced exactly.
 - ``tusl40``: 8 derived bipolar channels x 5 bands = 40.  Band power follows
   the TUSL preprocessing pipeline: Welch PSD (``nperseg=min(512, n_times)``,
   50 % overlap), mean PSD per band, log10.  Output order is channel-major
   (ch0 bands 0..4, ch1 bands 0..4, ...),
-  matching ``tools/features.py::bandpower5``.
+  matching ``features.py::bandpower5``.
 """
 from __future__ import annotations
 

@@ -12,9 +12,9 @@ packaging/.cache/
 *.edf
 *.bdf
 *.set
-data/
-assets/
-runs/
-demo/
+/data/
+/assets/
+/runs/
+/demo/
 config.json
 .env

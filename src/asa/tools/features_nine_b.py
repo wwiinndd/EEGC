@@ -1,31 +1,24 @@
-"""B-plan feature ports for the nine tasks: TUEV 390-d and HMC 180-d (t9).
+"""Feature ports for the nine tasks: TUEV 390-d and HMC 180-d.
 
-This module is a *port* of the research feature definitions into the v2
-``feature_fn(X, sfreq, **params) -> (n, dim)`` convention.  It is deliberately
-self-contained: nothing here is registered in ``tools/features.py`` yet (the
-task keeps B-plan ports separate from the default feature registry), and no
-GPU / deep-learning module is imported.
-
-Two functions:
+Self-contained task-specific feature sets written for the
+``feature_fn(X, sfreq, **params) -> (n, dim)`` convention.  Nothing here is
+registered in ``features.py``, so these extractors stay outside the
+default registry; only numpy/scipy are used.
 
 ``tuev390(X, sfreq, event_channels=None)``
-    16 bipolar TUEV channels, 5 s windows at 200 Hz -> 390 features:
-    morphology 224-d (``tools/tuev_morph5s.py::morph_block``) concatenated with
-    morph2 166-d (``tools/tuev_morph2.py::process_one`` feature block): 5 bands
-    x 16 channels x (line length, log energy) = 160, cross-channel correlation
-    mean/std = 2, offending-event-channel features = 4.
+    16 bipolar channels, 5 s windows at 200 Hz -> 390 features: a 224-d
+    morphology block concatenated with a 166-d block -- 5 bands x 16 channels
+    x (line length, log energy) = 160, cross-channel correlation mean/std = 2,
+    and 4 offending-event-channel features.
 
 ``hmc180(X, sfreq, subjects=None, epochs=None)``
-    4 EEG channels, 30 s epochs -> 180 features from
-    ``tools/hmc_test_oneshot.py``: 24-d band/total power block + 12-d ratios
-    (theta/alpha, alpha/beta, (delta+theta)/(alpha+beta)) + 6 neighbours
-    (+/-1, +/-2, +/-3 epochs) x 24-d = 180.  Context neighbours are looked up by
-    ``(subject, epoch)``; missing neighbours fall back to the current epoch,
-    exactly like the research code.
-
-Research reference and parity evidence: ``tests/test_features_nine_b.py`` and
-``docs/evidence/features-nine-b/README.md``.
+    4 channels, 30 s epochs -> 180 features: a 24-d band/total power block, a
+    12-d ratio block (theta/alpha, alpha/beta, (delta+theta)/(alpha+beta)),
+    and 6 neighbouring epochs (+/-1, +/-2, +/-3) x 24-d = 180.  Neighbours are
+    looked up by ``(subject, epoch)``; missing neighbours fall back to the
+    current epoch.
 """
+
 from __future__ import annotations
 
 from fractions import Fraction
@@ -42,8 +35,8 @@ TUEV_BANDS = [(1.0, 4.0), (4.0, 8.0), (8.0, 13.0), (13.0, 30.0), (30.0, 45.0)]
 HMC_FS = 256.0
 HMC_EPOCH_S = 30.0
 HMC_N_CHANNELS = 4
-#: (delta, theta, alpha, sigma, beta) — note alpha/sigma overlap, as in
-#: ``tools/hmc_rf.py::BANDS`` (12-15 Hz sigma) and ``hmc_test_oneshot.py``.
+#: (delta, theta, alpha, sigma, beta) — note alpha/sigma overlap
+#: (sigma is 12-15 Hz).
 HMC_BANDS = [(0.5, 4.0), (4.0, 8.0), (8.0, 13.0), (12.0, 15.0), (15.0, 30.0)]
 HMC_CONTEXT = (-3, -2, -1, 1, 2, 3)
 
@@ -62,9 +55,9 @@ def _as_windows(X, *, name: str) -> np.ndarray:
 
 
 def _morph224(w: np.ndarray) -> np.ndarray:
-    """224-d morphology block, copied from ``tools/tuev_morph5s.py:50-71``.
+    """224-d morphology block (line length and log energy per band).
 
-    ``w`` is ``(n, 16, 1000)`` (float32 in the research cache); the two regions
+    ``w`` is ``(n, 16, 1000)`` (float32 in the reference cache); the two regions
     are the full 5 s window and its central 1 s (450:650).
     """
     single = w.ndim == 2
@@ -90,12 +83,12 @@ def _morph224(w: np.ndarray) -> np.ndarray:
 
 
 def _morph2_166(w: np.ndarray, event_channels: np.ndarray) -> np.ndarray:
-    """166-d morph2 block, copied from ``tools/tuev_morph2.py:123-154``.
+    """166-d morph2 block (band statistics and cross-channel correlation).
 
-    ``w`` is ``(n, 16, 1000)`` at 200 Hz.  The research code filters the whole
-    continuous recording before cutting windows; here the supplied 5 s window is
-    filtered (this is the only possible behaviour for a window-only API; it is
-    recorded as a known edge-effect difference in the evidence README).
+    ``w`` is ``(n, 16, 1000)`` at 200 Hz.  The reference implementation filters the whole continuous recording before
+    cutting windows; here the supplied 5 s window is filtered instead (the only
+    possible behaviour for a window-only API), which can cause a small edge
+    effect.
     """
     n = len(w)
     cols = []
@@ -179,16 +172,14 @@ def tuev390(X: np.ndarray, sfreq: float, **params) -> np.ndarray:
 def _hmc_24d(X: np.ndarray, sfreq: float) -> np.ndarray:
     """24-d HMC block: 4 channels x 5 band log power + 4 log total power.
 
-    Mirrors ``tools/hmc_rf.py:56-57`` / ``tools/hmc_feat_cache.py:54-57``:
+    Reference layout:
     ``welch(..., nperseg=256, noverlap=128)`` and per-band mean PSD in the five
     native bands; total power is ``log10(var(channel))``.
     """
     f, psd = welch(X, fs=float(sfreq), nperseg=256, noverlap=128, axis=-1)
-    # Flatten band-major, exactly like the research cache:
-    # ``tools/hmc_feat_cache.py`` builds bp as (5 bands, 4 channels) and
-    # ``reshape(-1)`` -> columns 0:4 delta, 4:8 theta, 8:12 alpha, 12:16
-    # sigma, 16:20 beta, 20:24 total power.  ``hmc_test_oneshot.py`` then
-    # slices ``X[:, 0:4]``/``4:8``/``8:12``/``12:16`` as de/th/al/be.
+    # Flatten band-major, as in the reference cache: bp is built as
+    # (5 bands, 4 channels) and ``reshape(-1)`` gives columns 0:4 delta,
+    # 4:8 theta, 8:12 alpha, 12:16 sigma, 16:20 beta, 20:24 total power.
     bp = np.stack([
         np.log10(psd[:, :, (f >= lo) & (f < hi)].mean(axis=-1) + 1e-12)
         for lo, hi in HMC_BANDS
@@ -216,14 +207,14 @@ def hmc180(X: np.ndarray, sfreq: float, **params) -> np.ndarray:
     Parameters
     ----------
     X : (n_epochs, 4, n_times)
-        30 s EEG epochs (F4-M1, C4-M1, O2-M1, C3-M2).  The research cache is
+        30 s EEG epochs (F4-M1, C4-M1, O2-M1, C3-M2).  The reference cache stores
         256 Hz x 30 s (``n_times=7680``); other rates are accepted as long as
         the epoch lasts 30 s.
     sfreq : float
         Sampling rate of ``X``.
     subjects, epochs : array-like, optional
         Subject id and within-subject epoch number per row, used to build the
-        +/-1..3 context exactly like ``tools/hmc_test_oneshot.py:78-87``.
+        +/-1..3 context.
         If omitted, all rows are treated as one subject with epochs
         ``0..n-1``.  Missing neighbours fall back to the current epoch.
     """
