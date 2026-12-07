@@ -9,6 +9,12 @@
 > configurations, result records and reproduction notes — will be added in a
 > future update.
 
+> **Platform.** This release is built for **Windows 10/11 (x64)**. The packaged
+> desktop shell (WebView2 + pywebview), the Inno Setup installer and the
+> end-to-end verification are Windows-specific. The core Python pipeline is
+> platform-independent and runs on Linux/macOS at the library level, but those
+> platforms are outside the support scope of this release.
+
 EEGC turns raw or preprocessed EEG into a portable, content-addressed decoding
 asset. Preprocessing, features, classifiers and data splits are explicit,
 versioned specifications rather than hidden notebook state; a deterministic
