@@ -4,8 +4,7 @@ Design references: R37 (train/val only, kfold/LOSO are cross-validation),
 R14 (S0 validates, S1 materializes and freezes; explicit modes only),
 R15 (error code + short message), R17 (``split_plan.json`` frozen with sha256).
 
-Error codes follow the existing ``F-0xx`` table (see ``docs/technical-design.md``
-§19). The semantic reason from R15 is attached as ``detail["reason"]``.
+Error codes follow the existing ``F-0xx`` table. The semantic reason from R15 is attached as ``detail["reason"]``.
 """
 from __future__ import annotations
 

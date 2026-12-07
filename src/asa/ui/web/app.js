@@ -129,7 +129,7 @@ function widenImportWizardButton() {
   return target;
 }
 
-/* ---------------- UI state machine (docs/design/ui-state-machine.md v1.0) ----------------
+/* ---------------- UI state machine (v1.0) ----------------
  *
  * Single source of truth: refreshActionState() derives the global mode from the
  * backend job + local in-flight write flags + poll health, validates every form,

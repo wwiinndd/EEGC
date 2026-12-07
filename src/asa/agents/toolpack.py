@@ -7,7 +7,7 @@ Two registration paths share one registry:
   missing preprocessing tool (R2.3/R32);
 * **authored package** — ``tools/<tool_id>/`` with
   ``tool.yaml/tool.py/schema.json/test_tool.py/README.md``
-  (``docs/tool-requirements.md``, R72).  ``submit()`` runs the Method Auditor
+  (R72).  ``submit()`` runs the Method Auditor
   (max 3 rounds), executes ``test_tool.py`` twice in the sandbox and only
   registers a passing package.  Registration is immutable: re-submitting the
   same package is a no-op, changed content registers a new version and the
@@ -182,7 +182,7 @@ class MethodAuditor:
             if name not in files:
                 findings.append(self._finding("T-002", "blocker",
                                               f"required file missing: {name}",
-                                              f"add {name} per docs/tool-requirements.md", name))
+                                              f"add {name} to the tool package", name))
         if meta:
             tool_id = str(meta.get("id") or "").strip()
             if not tool_id:

@@ -1,6 +1,6 @@
 """Append-only knowledge overlays.
 
-Design refs: R24/R25/R26/R69/R74 (see ``docs/business-logic.md``).
+Design refs: R24/R25/R26/R69/R74.
 
 Key rules
 ---------

@@ -7,7 +7,7 @@ clients — ``initialize``, ``tools/list``, ``tools/call`` (plus ``ping``) — w
 ``knowledge_search`` / ``knowledge_get`` / ``knowledge_list`` / ``list_assets`` /
 ``state``.
 
-Design rules (see ``docs/mcp-scope.md``):
+Design rules:
 
 * stdout carries protocol JSON only; every diagnostic goes to stderr;
 * nothing is ever written under the data root (the server opens read-only files);
