@@ -1,0 +1,61 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag name for the release (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          python packaging/build_windows.py --clean --download-python `
+            --python-sha256 7d2650fd9d1b9d002d4a315d5f354247fd6a44f30517c7ef577b08f57a0fb6d9 `
+            --install-deps --smoke --iss --iscc --output-dir dist
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem dist/*.exe | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+          Get-Content dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+          name: EEGC ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+          body: |
+            EEGC v0.1.0 — Windows desktop installer (Windows 10/11 x64).
+
+            - `EEGC-0.1.0-setup.exe`: per-user installer, no Python installation required.
+            - `SHA256SUMS.txt`: SHA-256 checksum of the installer.
+
+            EEGC is a user-facing, limited edition implemented on top of the methods
+            described in the paper. It is not the original experimental environment
+            used to produce the paper's results. See the repository README for details.
+          files: |
+            dist/*.exe
+            dist/SHA256SUMS.txt
