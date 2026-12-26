@@ -77,13 +77,6 @@ It is a strict, paper-reported subset and contains:
 - the paper and figure-regeneration snapshot used at packaging time
   (`experiments/paper/`).
 
-It is **not** a raw-data release: original EEG recordings, pretrained weights,
-API keys and full agent transcripts are not included. Unreported development
-runs and variants are intentionally omitted. The archive's embedded
-`paper/paper1-2col/` is the paper snapshot from packaging time; later
-manuscript additions (such as the UBM baseline table and the channel-attribution
-heatmap) are outside this archive.
-
 Quick self-check from `experiments/`:
 
 ```bash
