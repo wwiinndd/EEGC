@@ -1,0 +1,38 @@
+schema: candidate_space/v1
+space_id: seed-3class-v2
+task_id: seed-emotion-3class
+derived_from: experiments/EXP-042-seed-task-card/items/task-card.yaml
+hypotheses: [H3]
+purpose: >
+  由任务假设导出的 SEED 候选空间：核心是加入多频带谱型表示（bandpower5 = 5 频带 × 62 导拼接），
+  并保留单频带 bandpower 与 broad 频带 covariance 作为对照。**只在 G-dev 上 exploratory**：
+  E-test 已被 v1 空间用过一次（v1 结果见 EXP-041），再用即测试集复用。
+enumerate: explicit
+bands:
+  raw: null
+  delta: [1.0, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  beta: [13.0, 30.0]
+  gamma: [30.0, 45.0]
+  broad: [7.0, 30.0]
+feature_families: [bandpower5, bandpower, covariance]
+classifiers: [lda, logreg]
+plans:
+  - {id: p00, band: raw,   family: bandpower5, classifier: lda}
+  - {id: p01, band: raw,   family: bandpower5, classifier: logreg}
+  - {id: p02, band: delta, family: bandpower,  classifier: lda}
+  - {id: p03, band: delta, family: bandpower,  classifier: logreg}
+  - {id: p04, band: theta, family: bandpower,  classifier: lda}
+  - {id: p05, band: theta, family: bandpower,  classifier: logreg}
+  - {id: p06, band: alpha, family: bandpower,  classifier: lda}
+  - {id: p07, band: alpha, family: bandpower,  classifier: logreg}
+  - {id: p08, band: beta,  family: bandpower,  classifier: lda}
+  - {id: p09, band: beta,  family: bandpower,  classifier: logreg}
+  - {id: p10, band: gamma, family: bandpower,  classifier: lda}
+  - {id: p11, band: gamma, family: bandpower,  classifier: logreg}
+  - {id: p12, band: broad, family: covariance, classifier: lda}
+  - {id: p13, band: broad, family: covariance, classifier: logreg}
+constraints:
+  csp_requires_k2: true
+  note: "csp 未列入：SEED 是 3 类，冻结原语的 csp 只支持 K=2"

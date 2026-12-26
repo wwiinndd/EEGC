@@ -1,0 +1,15 @@
+{
+ "schema": "audit_replay/v1",
+ "derived": true,
+ "original_run": "runs/exp174-hmc-test-oneshot-20261114",
+ "replay_dir": "runs/audit-replay-20261117/hmc",
+ "manifest": "runs/audit-replay-20261117/hmc/predictions/manifest.json",
+ "manifest_sha256": "65792467b6681cec68a49693682cb778a746b0e3955b05f1d3075897833136d6",
+ "aggregate_diff": "runs/audit-replay-20261117/hmc/aggregate_diff.json",
+ "aggregate_verdict": "identical",
+ "max_abs_diff": 0.0,
+ "n_numeric_fields": 73,
+ "why_derived": "事后确定性回放：不含 splits.json / split_digest / frozen_at 时间链，按 05 L21 不算原件；只作「指标可由逐 trial 预测重算」的证据层。",
+ "created_at": "2026-11-17",
+ "audit_note": "notes/predictions-gap-audit-2026-11-17.md"
+}

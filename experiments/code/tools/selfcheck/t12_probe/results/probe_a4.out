@@ -1,0 +1,10 @@
+VERDICT: pass exit: 0
+  A4.1     pass                                 scope=fewshot_RF（不要求 n_shot=0）
+  A4.2     pass                                 臂 L 零样本（n_shot=0、无 demo 块）
+  A4.3     pass                                 示范 4 个 trial 均在训练折（excluded=[1]）
+  A4.4     pass                                 2 组示范选择可重放（seed=12345）
+  A4.5     pass                                 n_shot ≤ 每类可用训练 trial 数
+  A4.7     pass                                 示范仅对 ['F'] 可见；臂 R 无 demo 块
+
+测试折 trial 被塞进 demo_pack 数据行: ds-x#sub-02/rec01/t0000 fold=1
+A4.3 只看头行 source_trial_ids 的 fold；A4.4 只重放 groups；数据行未被任何断言读取。

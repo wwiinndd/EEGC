@@ -1,0 +1,5 @@
+{
+  "schema": "run_arm/v1",
+  "experiment": "EXP-178",
+  "note": "ADFTD 第六轮：空间滤波（ref/CAR/Laplacian）+ 被试内 z（zsubj⊕mean，190 维）；3 类 ref .6601 / car .6595 / lap .5960（LOSO），嵌套 {ref,car} .7005 但配对 Δ +.0405 [−.025,+.118] 跨 0 → 3 类不采纳；**2 类 AD vs HC 副线 ref LOSO .8099 [.706,.905]**（65 人，单独成线，不与 3 类混表）；无 test 评分"
+}

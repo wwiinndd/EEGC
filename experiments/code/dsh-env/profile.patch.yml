@@ -1,0 +1,26 @@
+# dsh-env/profile.patch.yml — ANALAgent 固定覆盖层
+#
+# 用法：bootstrap.sh 把它复制为 $DSH_HOME/profiles/analagent/cordis.patch.yml
+# 只覆盖必要项：模型 + 权限默认。不写预算上限；不设额外上下文上限。
+# 注意：patch 可以执行 Host 代码，只使用受信任的插件/条目。
+
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+
+- id: permission
+  name: '@deepseek-ai/dsh-permission-presets'
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: workspace-write

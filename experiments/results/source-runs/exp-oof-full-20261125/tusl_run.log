@@ -1,0 +1,58 @@
+segments (299, 40) patients 38 classes [100, 99, 100] 12s
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+5fold BA 0.7100 ± 0.0969 12s
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn("y_pred contains classes not in y_true")
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn("y_pred contains classes not in y_true")
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn("y_pred contains classes not in y_true")
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn("y_pred contains classes not in y_true")
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn("y_pred contains classes not in y_true")
+  warnings.warn(
+  warnings.warn("y_pred contains classes not in y_true")
+  warnings.warn(
+  warnings.warn(
+loso BA 0.6804 ± 0.2769 14s
+{
+ "5fold": 0.7099649227048608,
+ "5fold_sd": 0.09685489328861856,
+ "loso": 0.6804414096197337,
+ "loso_sd": 0.2769297409613738
+}

@@ -1,0 +1,30 @@
+{
+  "duration_source": "fs",
+  "finished_at": "2026-11-13T07:03:51.374Z",
+  "fs_span_s": 616.243,
+  "n_files": 3,
+  "notes": [
+    "耗时由文件系统 birth/mtime 派生；写入粒度决定精度"
+  ],
+  "quality": "derived",
+  "recorded_at": "2026-11-19T08:30:40.961Z",
+  "recorded_by": "backfill",
+  "run_id": "exp109-tdbrain-models2-20261113",
+  "schema": "run_timing/v1",
+  "started_at": "2026-11-13T06:53:35.131Z",
+  "status": "completed",
+  "time_source": "fs",
+  "timeline": [
+    {
+      "at": "2026-11-13T06:53:35.131Z",
+      "event": "start",
+      "source": "fs"
+    },
+    {
+      "at": "2026-11-13T07:03:51.374Z",
+      "event": "finish",
+      "source": "fs"
+    }
+  ],
+  "wall_clock_s": 616.243
+}

@@ -1,0 +1,26 @@
+%% tab_f.tex — final plan per dataset: feature extraction, additional processing and classifier.
+\begin{table}[b]
+\centering
+\caption{Final plan per dataset: feature extraction, additional processing (steps applied
+after feature extraction) and classifier. The table reports the configuration actually used
+for the reported number. The TUEV 166-d block comprises 160 band-wise centre features, 2 cross-channel synchrony features, and 4 event-channel features.}
+\label{tab:f}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+Dataset & Feature extraction & Additional processing & Classifier \\
+\midrule
+TUAB~\cite{obeid2016tuh} & bandpower + spectral shape, 128-d & -- & HGB $300\times63$ \\
+TUEV~\cite{obeid2016tuh} & morphology 224-d + band/synchrony 166-d & per-block scaling; equal-weight probability average & logreg $C{=}0.5$ \\
+HMC~\cite{physionet2026hmc} & 4 EEG bandpower + context/ratios, 180-d & standard scaler & HGB $\oplus$ logreg, equal weight \\
+Workload~\cite{zyma2019mentalarithmetic} & multi-scale tangent, 1,995-d & per-subject centering & logreg $C{=}3$ \\
+BCIC-IV-2a~\cite{brunner2008bcic} & tangent 8--30\,Hz, 253-d & EA, CORAL, self-training & LDA \\
+SEED~\cite{zheng2017seed} & bandpower, 310-d & per-subject$\times$session z & LDA \\
+ADFTD~\cite{miltiadous2023adftd} & 5-band log bandpower, 190-d & per-subject z $\oplus$ mean & logreg \\
+TUSL~\cite{vonweltin2018slowing} & 8 bipolar pairs $\times$ 5 bands, 40-d & standard scaler & SVC $C{=}3$ \\
+TDBrain~\cite{vandijk2022tdbrain} & 5-band tangent 1,755-d + bandpower 130-d & -- & logreg $C{=}0.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}

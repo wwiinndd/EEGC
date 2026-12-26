@@ -1,0 +1,11 @@
+dataset,arm,plans,oof_ba,fold_ba,fold_sd,macro_f1,kappa,recall,auc,ece,oracle_gap,mean_rank,mean_rho
+SEED,K,7,0.7911,0.7911,0.0341,0.7921,0.6867,[0.76, 0.724, 0.889],0.9267,0.1411,0.0296,3.6,0.709
+SEED,G,27,0.7956,0.7956,0.035,0.7956,0.6933,[0.751, 0.72, 0.916],0.9337,0.0551,0.0252,2.8,0.709
+SEED,Fixed,1,0.6874,0.6874,0.0702,0.6885,0.5311,[0.627, 0.613, 0.822],0.859,0.2076,0.1333,None,None
+SEED,Random,20×5,None,0.7209,0.0388,None,None,None,None,None,None,None,None
+SEED,Oracle,27,None,0.8207,0.0572,None,None,None,None,None,None,None,None
+TUSL,K,18,0.7622,0.6833,0.2736,0.7519,0.6177,[0.64, 0.768, 0.879],None,None,0.252,14.21,0.096
+TUSL,G,60,0.7116,0.6733,0.2802,0.6908,0.5394,[0.65, 0.606, 0.879],0.8699,0.0993,0.262,15.14,0.096
+TUSL,Fixed,1,0.6965,0.657,0.2051,0.6893,0.52,[0.63, 0.657, 0.803],0.821,0.2972,0.2783,None,None
+TUSL,Random,20×5,None,0.5525,0.108,None,None,None,None,None,None,None,None
+TUSL,Oracle,60,None,0.9353,0.0932,None,None,None,None,None,None,None,None

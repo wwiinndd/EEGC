@@ -1,0 +1,45 @@
+{
+  "schema": "supply_ledger/v1",
+  "items": [
+    {
+      "id": "common/task_statement/v1",
+      "layer": "common",
+      "kind": "prompt_block",
+      "tokens": 240,
+      "visible_to_arms": [
+        "R",
+        "F",
+        "L"
+      ],
+      "injected": true,
+      "origin": "armory",
+      "sha256": "44ad63f60af0f6db6fdde6d5186ef78176367df261fa06be3079b6c80c8adba4"
+    },
+    {
+      "id": "common/output_format/v1",
+      "layer": "common",
+      "kind": "prompt_block",
+      "tokens": 130,
+      "visible_to_arms": [
+        "R",
+        "F",
+        "L"
+      ],
+      "injected": true,
+      "origin": "armory",
+      "sha256": "28391d3bc64ec15cbb090426b04aa6b7649c3cc85f11230bb0105e02d15e3624"
+    },
+    {
+      "id": "ref-rules",
+      "layer": "arm_specific",
+      "kind": "file",
+      "tokens": 812,
+      "visible_to_arms": [
+        "R"
+      ],
+      "injected": false,
+      "origin": "rule_library",
+      "sha256": "6c621d1a05138a7888d37d9269a9da8e2e11e4aced2f6cfd24b05ab1b9e61bb0"
+    }
+  ]
+}

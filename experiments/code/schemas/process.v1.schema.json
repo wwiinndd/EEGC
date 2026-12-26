@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "process.v1.schema.json",
+  "title": "Arm process index（每个臂 run 的过程索引）",
+  "$comment": "权威：docs/analagent/03-trace.md §4.12（2026-11-10 登记）。指向该臂的过程记录文件与解析后的参数/计划；SUPV 先读本文件再按 records 指针取数。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "arm",
+    "run_dir",
+    "created_at",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "process/v1"
+    },
+    "arm": {
+      "enum": [
+        "L",
+        "R",
+        "F",
+        "F-adapt",
+        "F-adapt-fixedN",
+        "Floor-random",
+        "Floor-noknowledge"
+      ]
+    },
+    "run_dir": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "deterministic": {
+      "type": "boolean"
+    },
+    "fold": {
+      "type": "integer"
+    },
+    "model": {
+      "type": "object"
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "plan": {
+      "type": "object"
+    },
+    "params_resolved": {
+      "type": "object"
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "minProperties": 1
+    },
+    "n_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "per_trial_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "used_source",
+        "used_target",
+        "used_target_unit",
+        "selection_used_target"
+      ],
+      "properties": {
+        "used_source": {
+          "type": "boolean",
+          "description": "是否使用源域/训练被试的类标签"
+        },
+        "used_target": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "目标/测试被试被用于更新或校准的类标签数量（0=E2；N=E4）"
+        },
+        "used_target_unit": {
+          "enum": [
+            "none",
+            "segment",
+            "trial",
+            "clip"
+          ],
+          "description": "used_target 的计数单位"
+        },
+        "selection_used_target": {
+          "type": "boolean",
+          "description": "是否用目标标签做过选择/调参（必须 false）"
+        },
+        "test_used_for_selection": {
+          "type": "boolean",
+          "description": "是否用测试标签选过任何东西（必须 false）"
+        },
+        "transductive_features": {
+          "type": "boolean",
+          "description": "是否使用目标被试的无标签特征（E3/F-adapt）"
+        },
+        "backfilled": {
+          "type": "boolean",
+          "description": "是否由 tools/check_label_budget.py 事后推断回填"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "evaluator": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "string"
+    }
+  }
+}

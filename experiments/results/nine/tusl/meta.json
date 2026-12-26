@@ -1,0 +1,25 @@
+{
+ "dataset": "tusl",
+ "n": 299,
+ "class_order": [
+  0,
+  1,
+  2
+ ],
+ "class_names": [
+  "bckg",
+  "slow",
+  "seiz"
+ ],
+ "generated_at": "2026-11-26T11:13:24+0800",
+ "probabilities_saved": false,
+ "decision_scores_saved": true,
+ "protocol": "full LOSO (leave-one-patient-out), pooled OOF; segment-level",
+ "report_value": 0.7625,
+ "pipeline": "longitudinal bipolar 8 pairs x 5 bands log10 bandpower (40-D) + StandardScaler + SVC(C=3, gamma='scale', class_weight='balanced')",
+ "n_segments": 299,
+ "splitter": "LeaveOneGroupOut() grouped by patient (38 folds)",
+ "note": "9/38 LOSO folds have a single-class test segment set (BA undefined); all 299 segments are still in the pooled OOF predictions, which is the reported .7625 value.",
+ "source": "re-run of runs/exp-oof-full-20261125/run_tusl.py (LOSO) with prediction dump",
+ "score_note": "SVC(probability=False) decision_function saved for rank-based AUC; no calibrated probabilities, so no ECE"
+}

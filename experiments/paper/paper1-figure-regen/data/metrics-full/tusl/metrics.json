@@ -1,0 +1,116 @@
+{
+ "dataset": "tusl",
+ "report_value": 0.7625,
+ "report_protocol": "全量 LOSO 合并 OOF",
+ "pipeline": "纵向双极 8 对 × 5 带 + StandardScaler + SVC(C=3, balanced)",
+ "n": 299,
+ "n_groups": 38,
+ "grouping_key": "patient (38 patients, LOSO)",
+ "evaluation_unit": "segment",
+ "class_order": [
+  0,
+  1,
+  2
+ ],
+ "class_names": [
+  "bckg",
+  "slow",
+  "seiz"
+ ],
+ "balanced_accuracy": 0.7625252525252525,
+ "balanced_accuracy_mode": "pooled",
+ "balanced_accuracy_pooled": 0.7625252525252525,
+ "balanced_accuracy_fold_mean": 0.6804414096197337,
+ "per_fold_ba": {
+  "0": 0.1,
+  "1": null,
+  "2": 0.3333333333333333,
+  "3": 0.5666666666666667,
+  "4": null,
+  "5": 0.5,
+  "6": 0.6666666666666666,
+  "7": 0.5,
+  "8": null,
+  "9": 1.0,
+  "10": null,
+  "11": 0.6,
+  "12": 0.8888888888888888,
+  "13": 0.6666666666666666,
+  "14": 0.5,
+  "15": 0.8705882352941177,
+  "16": 0.5,
+  "17": 1.0,
+  "18": 1.0,
+  "19": 0.6944444444444445,
+  "20": null,
+  "21": 0.75,
+  "22": 1.0,
+  "23": 0.3333333333333333,
+  "24": null,
+  "25": 1.0,
+  "26": 0.875,
+  "27": null,
+  "28": 0.8872126436781609,
+  "29": 0.5,
+  "30": null,
+  "31": 0.6666666666666667,
+  "32": 0.8888888888888888,
+  "33": 0.9444444444444445,
+  "34": 0.5,
+  "35": 0.0,
+  "36": null,
+  "37": 1.0
+ },
+ "balanced_accuracy_ci95": [
+  0.6755290967223878,
+  0.8260727151238911
+ ],
+ "balanced_accuracy_ci95_method": "group-clustered percentile bootstrap, 2000 reps, seed 20261126, 38 clusters (2000 valid)",
+ "cohen_kappa": 0.6438386041439477,
+ "macro_f1": 0.7593901086017588,
+ "weighted_f1": 0.7594585830246486,
+ "per_class_recall": {
+  "bckg": 0.64,
+  "slow": 0.7575757575757576,
+  "seiz": 0.89
+ },
+ "per_class_precision": {
+  "bckg": 0.7619047619047619,
+  "slow": 0.7211538461538461,
+  "seiz": 0.8018018018018018
+ },
+ "per_class_f1": {
+  "bckg": 0.6956521739130435,
+  "slow": 0.7389162561576355,
+  "seiz": 0.8436018957345972
+ },
+ "confusion_matrix": [
+  [
+   64,
+   22,
+   14
+  ],
+  [
+   16,
+   75,
+   8
+  ],
+  [
+   4,
+   7,
+   89
+  ]
+ ],
+ "majority_prediction_fraction": 0.33444816053511706,
+ "majority_class": "bckg",
+ "auc": 0.8713729421518366,
+ "auc_kind": "roc_auc_ovr_macro_from_decision_function (rank-based; not a probability)",
+ "ece": null,
+ "ece_kind": "not_available: only decision scores saved, not calibrated probabilities",
+ "score_kind": "decision_function",
+ "probabilities_saved": false,
+ "decision_scores_saved": true,
+ "ba_delta_vs_report": 2.5252525252539293e-05,
+ "ba_within_0.001": true,
+ "notes": "Reported .7625 is the pooled OOF over all 299 segments; 9/38 LOSO folds have a single-class test set and have no fold-level BA."
+}

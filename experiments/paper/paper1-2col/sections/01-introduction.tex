@@ -1,0 +1,25 @@
+\section{Introduction}
+\label{sec:intro}
+
+Brain--computer interfaces have developed rapidly in recent years, and EEG signals are now used in a wide range of applications. EEG is non-invasive, inexpensive to acquire, and has high temporal resolution, which makes it suitable for long-duration, large-sample recordings. It plays an important role in emotion recognition~\cite{zheng2017seed}, motor-imagery decoding~\cite{ang2008fbcsp}, and clinical abnormality reading~\cite{obeid2016tuh}, among other areas.
+
+EEG analysis commonly relies on classical tools such as band-power features derived from event-related desynchronization and synchronization (ERD/ERS)~\cite{pfurtscheller1999erd}, common spatial patterns (CSP)~\cite{blankertz2008optimizing}, filter-bank CSP (FBCSP)~\cite{ang2008fbcsp}, and covariance matrices combined with the Riemannian tangent space~\cite{congedo2017riemannian}. On the learning side, models such as BENDR~\cite{kostas2021bendr} and Neuro-GPT~\cite{cui2023neurogpt} depend on large-scale pretraining, whereas EEG-NeXt~\cite{demir2022eegnext} is a lightweight convolutional network that requires no pretraining. The classical tools depend on manual operation and human experience, whereas the pretraining route needs substantial compute and data before it performs well. In parallel, agent techniques are developing quickly and have shown the potential to complete many tasks on the basis of human experience, for example the automated research system AI Scientist~\cite{lu2024aiscientist}, the chemistry tool-using ChemCrow~\cite{bran2023chemcrow}, and the software-engineering agent SWE-agent~\cite{yang2024sweagent}. Consider a clinical or cognitive-neuroscience team facing several EEG batches: every new task requires redesigning features, retraining models, and redoing quality control; the cost is high, and the process often lacks step-level records, so the classification is hard to trace, review, or audit. Deep learning reduces manual feature engineering but needs large-scale pretraining and compute, still requires task-specific adaptation, and remains largely black-box. Existing agent pipelines automate orchestration but often delegate the final decision to a deep model, narrow the task, and break the audit chain. We therefore design an automated signal-analysis scheme in which agents supervise a team of agents that performs the concrete analysis, starting from human experience and human collaboration so that long-term automated work and evolution become possible. The method completes the full pipeline from data reading and preprocessing to classification, adapts across EEG tasks, and runs on a single CPU. We call it EEG-Council, an analysis council of agents; here \emph{all-in-one} means that the full pipeline from data reading and preprocessing to analysis is connected. Approval can be automatic by an authorized agent or performed by a human, with the human retaining final responsibility.
+
+Our contributions are as follows.
+
+\begin{enumerate}[leftmargin=*]
+  \item We design an automated signal-analysis method that completes data reading, preprocessing, and classification on its own.
+  \item The method is extensible: if an EEG task has sufficient human experience, it can adapt automatically.
+  \item We explore agents performing signal analysis without deep-learning classifiers; no large-scale pretraining is needed, the tools are lightweight, and the results are strong.
+  \item We design an agent-supervised topology and record agent behaviour, so the analysis process can be traced and reviewed.
+  \item On tasks from nine datasets we obtain strong results, with clear leads on some datasets and an overall advantage (Figure~\ref{fig:radar-pair}).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{05-results/fig-radar-pair.pdf}
+  \caption{Nine-task radars. Left: ours against single-task and fine-tuned models; right: ours against frozen multi-task pretrained models used as linear probes.}
+  \label{fig:radar-pair}
+\end{figure}
+
+The remainder of this paper is organised as follows. Section~\ref{sec:rw} reviews pretrained EEG foundation models, language-model agents for EEG analysis, and the debate between knowledge sources and data fitting. Section~\ref{sec:system} describes the structure of EEG-Council, its feature processing and analysis methods, and its evolution. Section~\ref{sec:setup} presents the data preprocessing and experimental environment, the evaluation metrics, the quantitative results and per-task analysis, the cost, qualitative observations, the ablation analysis, and the audit findings. Section~\ref{sec:conclusion} concludes. The appendix gives per-dataset details and preprocessing, metric figures, the execution environment, an end-to-end case, and observations on human--agent collaboration.

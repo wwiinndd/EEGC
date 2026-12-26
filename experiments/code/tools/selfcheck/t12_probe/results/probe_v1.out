@@ -1,0 +1,10 @@
+v2 baseline: exit 0 | first lines: ['check_token_gates: scope=three_arm_main arms=F,L,R', 'REGISTRATION: knowledge_supply/v2 及其子键为提案（15a F7 / t11 待 03 登记）；本结果仅作实现自检，不构成合规判定', 'INV034: REVIEWED_WITH_KNOWN_GAP by captain (2026-10-17)；未闭合: TODO-15a-10, TODO-15a-8, TODO-15a-9——结构合规 **不等于** 全面满足（15a §5.7.7）']
+
+v1 one arm: exit 2
+  stdout first lines: ['check_token_gates: scope=three_arm_main arms=F,L,R', 'REGISTRATION: knowledge_supply/v2 及其子键为提案（15a F7 / t11 待 03 登记）；本结果仅作实现自检，不构成合规判定', 'INV034: REVIEWED_WITH_KNOWN_GAP by captain (2026-10-17)；未闭合: TODO-15a-10, TODO-15a-8, TODO-15a-9——结构合规 **不等于** 全面满足（15a §5.7.7）', "A1         N/A  knowledge_supply 版本=['None', 'knowledge_supply/v2']；v1 下 A3/A3′ 不可判  [not_registered]"]
+  stderr: 
+
+v1 json: exit 2 | verdict in json: invalid
+v1 smoke single: exit 2 | stdout: check_token_gates: scope=smoke arms=R / REGISTRATION: knowledge_supply/v2 及其子键为提案（15a F7 / t11 待 03 登记）；本结果仅作实现自检，不构成合规判定 / INV034: REVIEWED_WITH_KNOWN_GAP by captain (2026-10-17)；未闭合: TODO-15a-10, TODO-15a-8, TODO-15a-9——结构合规 **不等于** 全面满足（15a §5.7.7）
+v1 strict: exit 2
+v1 batch-dir: exit 2

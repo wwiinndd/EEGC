@@ -1,0 +1,87 @@
+% ======================================================================
+%  English master file  --  paper/en/main.tex
+%  Build:  make en        (from paper/)   ->  paper/build/en/main.pdf
+%  Engine: pdflatex + bibtex (arXiv-friendly, no biber required)
+%
+%  This skeleton is deliberately neutral (single column, 11pt, 1in
+%  margins) so it can be submitted to arXiv as-is and later swapped for
+%  a venue class; see styles/README.md for the switch procedure.
+% ======================================================================
+\documentclass[10pt,twocolumn]{article}
+
+% ------------------------------ packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.72in]{geometry}
+
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,tabularx,array,makecell}
+\usepackage{caption,subcaption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{cleveref}
+
+\graphicspath{{img/}}
+\input{styles/macros.tex}
+
+% Preserve the single-column tables by letting every table span both columns.
+\makeatletter
+\renewenvironment{table}[1][t]{\begin{table*}[t]}{\end{table*}}
+\makeatother
+
+\setlength{\columnsep}{0.25in}
+\setlength{\parskip}{1.2pt}
+
+
+% ------------------------------ metadata ------------------------------
+\title{EEG-Council: A Traceable Agent Team for End-to-End, Low-Cost EEG Analysis}
+\author{Author One \and Author Two\\
+        Affiliation / Lab\\
+        \texttt{\{one,two\}@example.edu}}
+\date{\today}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+% float placement: three tables + two radars must coexist without overfull vboxes
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/00-abstract}
+\end{abstract}
+
+\noindent\textbf{Keywords:} artificial intelligence; agents; EEG signal analysis; knowledge-driven methods; traceable analysis; reproducible evaluation
+
+% ------------------------------ body ----------------------------------
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-method}
+\input{sections/04-experimental-setup}
+\input{sections/07-conclusion}
+
+% ---------------------------- references ------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{bib/refs}
+
+\clearpage
+\appendix
+\input{sections/08-appendix}
+
+\end{document}

@@ -1,0 +1,26 @@
+%% tab_datasets.tex — per-dataset details and preprocessing (tabularx version).
+\begin{table}[t]
+\centering
+\caption{Reported-pool scale, preprocessing, evaluation unit and protocol, split and chance
+level. Reported pool = all units actually used by the main-table number; ``incl.\ test''
+marks official or reserved test units included in that pool. Final features and classifiers are given in Table~\ref{tab:f}.
+``--'' means no additional step is taken.}
+\label{tab:datasets}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.5cm}c@{}}
+\toprule
+Dataset & Scale; channels; rate & Preprocessing (filter; window; normalisation) & Unit / protocol & Split & Chance \\
+\midrule
+TUAB~\cite{obeid2016tuh} & 2,990 records (incl.\ 276 test; 2,328 patients); 16 bipolar; 200\,Hz & 0.1--75, notch 50; 10\,s; bp + spectral shape, 128-d & recording; full 5-fold OOF & official train/eval & .500 \\
+TUEV~\cite{obeid2016tuh} & 112,237 windows (incl.\ 28,305 test; 370 groups); 16 bipolar; 200\,Hz & 0.1--75; 5\,s; morphology 224 + band/synchrony 166 & window; full 5-fold OOF & official train/val/eval & .167 \\
+SEED~\cite{zheng2017seed} & 675 clips (incl.\ 4 E-test subjects); 62 ch; 200\,Hz & 1--45; 1\,s; per-subject$\times$session z (transductive) & clip; full 5-fold OOF & G-dev 11 / E-test 4 & .333 \\
+TDBrain~\cite{vandijk2022tdbrain} & 490 subjects (147 test); 26 ch; 500\,Hz & 1--45; full record; -- & subject; 70/30 (dev, reused) & 70/30 & .500 \\
+ADFTD~\cite{miltiadous2023adftd} & 65 subjects (36 A / 29 C); 19 ch; 256\,Hz & none (resampled to 256\,Hz); 1\,s; per-subject z $\oplus$ mean & subject; LOSO (dev) & 65-subject LOSO (A/C) & .500 \\
+BCIC-IV-2a~\cite{brunner2008bcic} & 1,152 trials (A08--09); 22 ch; 200\,Hz & 0.3--40; 2--6\,s; EA + CORAL + self-training (transductive) & trial; test (prereg., transductive, reused) & A01--05 / A06--07 / A08--09 & .250 \\
+Workload~\cite{zyma2019mentalarithmetic} & 290 windows (10 test files); 19 ch; 200\,Hz & 0.1--75, notch 50; 4\,s/hop 2\,s; per-subject centering (transductive) & window; test (prereg., transductive, reused) & 26/5/5 subjects & .500 \\
+HMC~\cite{physionet2026hmc} & 23,871 epochs (26 patients); 4 ch; 256\,Hz & Welch; 30\,s; standard scaler & epoch; test once & CSBrain 100/25/26 & .200 \\
+TUSL~\cite{vonweltin2018slowing} & 299 segments (incl.\ 105 test); 19 ch; 256\,Hz & none (native 256\,Hz); 10\,s; standard scaler & segment; full LOSO pooled & 38-patient LOSO; 6:2:2 reserved & .333 \\
+\bottomrule
+\end{tabularx}
+\end{table}

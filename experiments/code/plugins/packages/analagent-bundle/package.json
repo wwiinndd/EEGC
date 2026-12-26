@@ -1,0 +1,17 @@
+{
+  "name": "@analagent/bundle",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@analagent/core": "workspace:*",
+    "@analagent/assets": "workspace:*",
+    "@analagent/corpus": "workspace:*",
+    "@analagent/eval": "workspace:*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

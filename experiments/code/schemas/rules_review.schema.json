@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rules_review.schema.json",
+  "title": "rules_review/v1",
+  "description": "Independent agent review of an AB-R candidate before freeze.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "rules_sha256", "reviewer", "round", "verdict", "criteria", "reviewed_at"],
+  "properties": {
+    "schema": {"const": "rules_review/v1"},
+    "rules_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reviewer": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "verdict": {"enum": ["pass", "needs_revision", "reject"]},
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"enum": ["pass", "fail"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "problem", "required_fix"],
+        "properties": {
+          "id": {"type": "string"},
+          "severity": {"enum": ["low", "medium", "high", "blocker"]},
+          "problem": {"type": "string"},
+          "required_fix": {"type": "string"}
+        }
+      }
+    },
+    "reviewed_at": {"type": "string"}
+  }
+}

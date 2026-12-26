@@ -1,0 +1,5 @@
+{
+  "schema": "run_arm/v1",
+  "experiment": "EXP-100",
+  "note": "TDBrain tan5_bp logreg; plan from train OOF; eval once (development)"
+}

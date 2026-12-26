@@ -1,0 +1,65 @@
+{
+ "dataset": "zyma",
+ "report_value": 0.769,
+ "report_protocol": "test 预注册（转导）",
+ "pipeline": "逐被试中心化 + logreg(C=3)（zyma-f-e3-calib-final）",
+ "n": 290,
+ "n_groups": 5,
+ "grouping_key": "subject (5 test subjects)",
+ "evaluation_unit": "window",
+ "class_order": [
+  0,
+  1
+ ],
+ "class_names": [
+  "rest",
+  "task"
+ ],
+ "balanced_accuracy": 0.7689655172413793,
+ "balanced_accuracy_mode": "pooled",
+ "balanced_accuracy_pooled": 0.7689655172413793,
+ "balanced_accuracy_fold_mean": 0.7689655172413793,
+ "per_fold_ba": {
+  "1": 0.7689655172413793
+ },
+ "balanced_accuracy_ci95": null,
+ "balanced_accuracy_ci95_method": "not_computed: n_groups<10",
+ "cohen_kappa": 0.5379310344827586,
+ "macro_f1": 0.7689407903342808,
+ "weighted_f1": 0.7689407903342809,
+ "per_class_recall": {
+  "rest": 0.7793103448275862,
+  "task": 0.7586206896551724
+ },
+ "per_class_precision": {
+  "rest": 0.7635135135135135,
+  "task": 0.7746478873239436
+ },
+ "per_class_f1": {
+  "rest": 0.7713310580204779,
+  "task": 0.7665505226480837
+ },
+ "confusion_matrix": [
+  [
+   113,
+   32
+  ],
+  [
+   35,
+   110
+  ]
+ ],
+ "majority_prediction_fraction": 0.5,
+ "majority_class": "rest",
+ "auc": 0.8521759809750297,
+ "auc_kind": "roc_auc_binary_positive_class",
+ "ece": 0.12051574349245334,
+ "ece_kind": "top_label_expected_calibration_error_15_bins",
+ "score_kind": "probability_positive_class",
+ "probabilities_saved": true,
+ "decision_scores_saved": false,
+ "ba_delta_vs_report": -3.448275862072414e-05,
+ "ba_within_0.001": true,
+ "notes": "Frozen one-shot test predictions from runs/audit-replay-20261117 (aggregate_diff verdict=identical); not re-fitted here. Window BA is the reported primary metric; file-level BA is not recomputed.",
+ "frozen": true
+}

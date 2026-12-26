@@ -1,0 +1,20 @@
+schema: candidate_space/v1
+space_id: hmc-sleep-5class-v2
+task_id: HMC
+purpose: "HMC sleep staging 5 类 v2；补全频带 bandpower5（跨频带）与单频带对照。"
+enumerate: explicit
+bands:
+  raw: null
+  delta: [0.5, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  sigma: [12.0, 15.0]
+  beta: [15.0, 30.0]
+feature_families: [bandpower, bandpower5]
+classifiers: [lda, logreg]
+plans:
+  - {id: p00, band: raw, family: bandpower5, classifier: lda}
+  - {id: p01, band: raw, family: bandpower5, classifier: logreg}
+  - {id: p02, band: delta, family: bandpower, classifier: lda}
+  - {id: p03, band: sigma, family: bandpower, classifier: lda}
+  - {id: p04, band: theta, family: bandpower, classifier: lda}

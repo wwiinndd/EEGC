@@ -1,0 +1,84 @@
+{
+ "dataset": "TUAB",
+ "protocol": "full-5fold-grouped",
+ "label": "full-data cross-validation; no held-out test; exploratory",
+ "n_samples": 409083,
+ "n_samples_unit": "window",
+ "n_recordings": 2990,
+ "n_groups": 2328,
+ "n_folds": 5,
+ "grouping_key": "patient = file_patients[file_idx] (all recordings of a patient in the same fold)",
+ "pipeline": "all128 (bp80+se16+slope16+tot16) + HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=63, class_weight=balanced, random_state=20261114), threshold 0.5",
+ "seed": 20261125,
+ "evaluation_unit": "recording (mean window probability), primary; window-level secondary",
+ "balanced_accuracy_mean": 0.8460637378063558,
+ "balanced_accuracy_sd": 0.018562028927394655,
+ "per_fold_ba": [
+  0.8519955654101996,
+  0.8157469173236305,
+  0.8430204780053112,
+  0.8641644081133065,
+  0.8553913201793314
+ ],
+ "per_fold": [
+  {
+   "fold": 0,
+   "n_train_windows": 327349,
+   "n_test_windows": 81734,
+   "n_test_recordings": 595,
+   "n_test_patients": 466,
+   "recording_ba": 0.8519955654101996,
+   "window_ba": 0.8041469926378297,
+   "recording_kappa": 0.7062562065541211
+  },
+  {
+   "fold": 1,
+   "n_train_windows": 327341,
+   "n_test_windows": 81742,
+   "n_test_recordings": 597,
+   "n_test_patients": 460,
+   "recording_ba": 0.8157469173236305,
+   "window_ba": 0.7892446329092739,
+   "recording_kappa": 0.6334679531590598
+  },
+  {
+   "fold": 2,
+   "n_train_windows": 327158,
+   "n_test_windows": 81925,
+   "n_test_recordings": 600,
+   "n_test_patients": 471,
+   "recording_ba": 0.8430204780053112,
+   "window_ba": 0.8115270783072527,
+   "recording_kappa": 0.6864680964610921
+  },
+  {
+   "fold": 3,
+   "n_train_windows": 327160,
+   "n_test_windows": 81923,
+   "n_test_recordings": 605,
+   "n_test_patients": 462,
+   "recording_ba": 0.8641644081133065,
+   "window_ba": 0.8144490838821996,
+   "recording_kappa": 0.7287588846364133
+  },
+  {
+   "fold": 4,
+   "n_train_windows": 327324,
+   "n_test_windows": 81759,
+   "n_test_recordings": 593,
+   "n_test_patients": 469,
+   "recording_ba": 0.8553913201793314,
+   "window_ba": 0.8135016294344335,
+   "recording_kappa": 0.7125217440898851
+  }
+ ],
+ "oof_recording_ba": 0.845976389543442,
+ "oof_window_ba": 0.8065816561556474,
+ "fold_ids": {
+  "splitter": "StratifiedGroupKFold(n_splits=5, shuffle=True)",
+  "random_state": 20261125
+ },
+ "data_source": "runs/exp154-tuab-rewindow-20261114/features_tuab.npz",
+ "notes": "Full-data CV over train+val+official eval (2990 recordings / 409,083 windows, 2328 patients). The cache was built with the same 16-bipolar/10 s/200 Hz protocol as the reported pipeline; no reselection or retuning. Per-fold BA is computed at the recording level (mean window probability > 0.5), matching the reported tuab-f-e2-final unit; window-level BA is also stored. The task book quotes '1,660 patients' for TUAB; the actual full-data cache has 2328 unique patient prefixes (1,660 is the official-train patient count). HGB fits are per fold on windows, groups=patient.",
+ "elapsed_s": 180.8
+}

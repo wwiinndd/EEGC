@@ -1,0 +1,30 @@
+{
+ "dataset": "tuev",
+ "n": 112237,
+ "class_order": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "class_names": [
+  "spsw",
+  "gped",
+  "pled",
+  "eyem",
+  "artf",
+  "bckg"
+ ],
+ "generated_at": "2026-11-26T10:57:39+0800",
+ "probabilities_saved": true,
+ "protocol": "full-5fold-grouped; window-level",
+ "report_value": 0.6737,
+ "pipeline": "morph224 (+) morph2 equal-weight probability average; each arm StandardScaler + LogisticRegression(C=.5, balanced); argmax",
+ "n_windows": 112237,
+ "n_files": 517,
+ "splitter": "StratifiedGroupKFold(5, shuffle=True, random_state=20261125)",
+ "grouping_key": "train/val: patient prefix; official test: recording index (no patient key in official TUEV eval)",
+ "source": "re-run of runs/exp-oof-full-20261125-opt/run_tuev_reported.py (reported_morph224_plus_morph2) with prediction dump"
+}

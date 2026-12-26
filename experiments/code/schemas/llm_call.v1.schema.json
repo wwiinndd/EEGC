@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "llm_call.v1.schema.json",
+  "title": "LLM call trace entry（含 prompt_manifest，**已登记**（03 §3.5 / §4.9，2026-10-17））",
+  "$comment": "权威：docs/analagent/03-trace.md §4.9（**已登记**，trace_version 4）+ 15a I-01…I-18 / §5.5。`usage.prompt_tokens` 是编排器自报的 meter（t12 B8：不是独立计量），`prompt_manifest.blocks[].tokens` 是渲染声明；两者闭合到 τ_closure 由 A3′.1 检查；`block_sha256` 是 A1.b 的输入。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seq",
+    "kind",
+    "role",
+    "call_class",
+    "prompt_manifest",
+    "usage"
+  ],
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "turn": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "at": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "llm_call"
+    },
+    "role": {
+      "enum": [
+        "ANALAgent",
+        "Captain",
+        "Carpenter",
+        "Sailor0",
+        "Sailor1",
+        "Sailor2"
+      ]
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "visible_to": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "call_class": {
+      "enum": [
+        "planning",
+        "plan_selection",
+        "decision",
+        "review",
+        "aggregate",
+        "rework",
+        "other"
+      ]
+    },
+    "prompt_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blocks"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "kind",
+              "source",
+              "tokens",
+              "block_sha256"
+            ],
+            "properties": {
+              "block_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "supply",
+                  "representation",
+                  "template",
+                  "tool_read",
+                  "demo"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^(ledger:.+|common:.+|item:representation|template:[A-Za-z0-9_.:/-]+|tool_read:[^#]+#[0-9a-f]{64})$",
+                "description": "ledger:<ref_id> / common:<entry_id> / item:representation / template:<id> / tool_read:<path>#<sha256>（工具读取必须绑定内容哈希，否则无法做 A3′.3 的内容级校验）"
+              },
+              "tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "block_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "该块**实际注入的文本**的 sha256：sha256(NFC(text).strip())。用于 A1.b——同一 common 源在三臂的哈希必须逐块相同（同 token 数、不同字节必须被发现）。缺该字段即 FAIL（15a §5.7.4：不可验证不得当作通过）"
+              }
+            }
+          }
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt_tokens",
+        "completion_tokens"
+      ],
+      "properties": {
+        "prompt_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completion_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

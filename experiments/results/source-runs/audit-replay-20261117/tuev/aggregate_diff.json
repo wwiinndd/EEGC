@@ -1,0 +1,10 @@
+{
+ "schema": "audit_replay_diff/v1",
+ "original": "runs/exp173-tuev-test-oneshot-20261114/tuev_test.json",
+ "replay": "runs/audit-replay-20261117/tuev/tuev_test.json",
+ "n_numeric_fields": 99,
+ "max_abs_diff": 0.0,
+ "tol": 1e-12,
+ "mismatches": [],
+ "verdict": "identical"
+}

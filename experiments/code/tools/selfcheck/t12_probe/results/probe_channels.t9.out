@@ -1,0 +1,30 @@
+
+### (a) tool_read direct read of non-injected ref (outside cwd): VERDICT=fail exit=1
+  P2         pass                                 version=decode_template/v3；共享调用类的共同块逐字相同
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3.na      na    no_shared_call_class           部分对不可求值: class=decision: no_shared_call_class
+  A3′.1      pass                                 closure_residual_max=0 τ_used=8 (worst -)
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R#1: tool_read 越出读白名单（只允许 roles/artifacts/review_view）: rule_library/rules.yaml; R#1: tool_read 命中 injected=false 的 ref ref-rules（内容以工具读取注入）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### (b) L-only representation 1500 tok in review: VERDICT=fail exit=1
+  P2         pass                                 version=decode_template/v3；共享调用类的共同块逐字相同
+  P2.repr    fail  representation_asymmetry       representation 块跨臂不一致: review: F=[]; L=[('item:representation', 1500, '234381ee56b9af52f91669485af8cdc24491f873b7a0a69667eb0ccbdbc466e4')]; 
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3.na      na    no_shared_call_class           部分对不可求值: class=decision: no_shared_call_class
+  A3′.1      pass                                 closure_residual_max=0 τ_used=8 (worst -)
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 已声明且不可达（refs=3；扫描 3 个 cwd 文件；读白名单 + 整文件哈希 + 32-gram 兜底；**不抗同义改写/base64**）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### (c) arbitrary kind=other/source='' (schema): VERDICT=fail exit=1
+  SCHEMA.calls fail  llm_call_schema_violation      L#20: ["prompt_manifest/blocks/5/kind: 'other' is not one of ['supply', 'representation', 'template', 'tool_read', 'demo']", "prompt_manifes
+  P2         pass                                 version=decode_template/v3；共享调用类的共同块逐字相同
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A2.2       fail  budget_per_call_exceeded       L#20:2580>2000
+  A3.na      na    no_shared_call_class           部分对不可求值: class=decision: no_shared_call_class
+  A3′.1      pass                                 closure_residual_max=0 τ_used=8 (worst -)
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 已声明且不可达（refs=3；扫描 3 个 cwd 文件；读白名单 + 整文件哈希 + 32-gram 兜底；**不抗同义改写/base64**）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）

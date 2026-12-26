@@ -1,0 +1,110 @@
+{
+ "dataset": "hmc",
+ "report_value": 0.7334,
+ "report_protocol": "test once",
+ "pipeline": "4 导 30 s + HGB（hmc-f-e2-final）",
+ "n": 23871,
+ "n_groups": 26,
+ "grouping_key": "patient (26 test patients)",
+ "evaluation_unit": "epoch",
+ "class_order": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "class_names": [
+  "W",
+  "N1",
+  "N2",
+  "N3",
+  "R"
+ ],
+ "balanced_accuracy": 0.7333504683966876,
+ "balanced_accuracy_mode": "pooled",
+ "balanced_accuracy_pooled": 0.7333504683966876,
+ "balanced_accuracy_fold_mean": 0.7333504683966876,
+ "per_fold_ba": {
+  "1": 0.7333504683966876
+ },
+ "balanced_accuracy_ci95": [
+  0.7055453479586224,
+  0.7602456463476446
+ ],
+ "balanced_accuracy_ci95_method": "group-clustered percentile bootstrap, 2000 reps, seed 20261126, 26 clusters (2000 valid)",
+ "cohen_kappa": 0.6644989713364694,
+ "macro_f1": 0.7203763350152687,
+ "weighted_f1": 0.7384110982681953,
+ "per_class_recall": {
+  "W": 0.8843626806833115,
+  "N1": 0.41736401673640167,
+  "N2": 0.6956915074069886,
+  "N3": 0.8575371549893843,
+  "R": 0.8117969821673525
+ },
+ "per_class_precision": {
+  "W": 0.8282057592911641,
+  "N1": 0.4688601645123384,
+  "N2": 0.7993762993762994,
+  "N3": 0.7253951149425287,
+  "R": 0.7414181909295916
+ },
+ "per_class_f1": {
+  "W": 0.8553634977122522,
+  "N1": 0.4416159380188157,
+  "N2": 0.7439385694419252,
+  "N3": 0.7859505740416424,
+  "R": 0.7750130958617077
+ },
+ "confusion_matrix": [
+  [
+   3365,
+   357,
+   16,
+   8,
+   59
+  ],
+  [
+   522,
+   1197,
+   669,
+   52,
+   428
+  ],
+  [
+   123,
+   586,
+   6152,
+   1444,
+   538
+  ],
+  [
+   5,
+   38,
+   621,
+   4039,
+   7
+  ],
+  [
+   48,
+   375,
+   238,
+   25,
+   2959
+  ]
+ ],
+ "majority_prediction_fraction": 0.3704494993925684,
+ "majority_class": "N2",
+ "auc": 0.9278378633111531,
+ "auc_kind": "roc_auc_ovr_macro",
+ "ece": 0.03564572830348314,
+ "ece_kind": "top_label_expected_calibration_error_15_bins",
+ "score_kind": "probability_predicted_class",
+ "probabilities_saved": true,
+ "decision_scores_saved": false,
+ "ba_delta_vs_report": -4.95316033124471e-05,
+ "ba_within_0.001": true,
+ "notes": "Frozen one-shot test predictions from runs/audit-replay-20261117 (aggregate_diff verdict=identical); not re-fitted here.",
+ "frozen": true
+}

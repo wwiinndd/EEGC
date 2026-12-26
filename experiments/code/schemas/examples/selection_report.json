@@ -1,0 +1,770 @@
+{
+  "candidate_space": {
+    "bands": {
+      "beta": [
+        13.0,
+        30.0
+      ],
+      "broad": [
+        7.0,
+        30.0
+      ],
+      "mu": [
+        7.0,
+        12.0
+      ]
+    },
+    "classifiers": [
+      "lda",
+      "logreg"
+    ],
+    "feature_families": [
+      "bandpower",
+      "covariance",
+      "csp"
+    ],
+    "hash": "e1fc0090d9ee28769ff3b314bd2a617d83b2ee203c793c2b041256704aa3cad0",
+    "n_plans": 18
+  },
+  "candidates": [
+    {
+      "band": "mu",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "csp",
+      "inner_scores": [
+        0.535,
+        0.54
+      ],
+      "mean_inner_balanced_accuracy": 0.5375000000000001,
+      "n_inner": 2,
+      "plan_id": "p05",
+      "plan_idx": 5,
+      "rank": 1,
+      "steps": [
+        {
+          "params": {
+            "band": "mu",
+            "range_hz": [
+              7.0,
+              12.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {
+            "n_components": 1
+          },
+          "primitive_id": "csp"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "mu",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "csp",
+      "inner_scores": [
+        0.535,
+        0.5375
+      ],
+      "mean_inner_balanced_accuracy": 0.53625,
+      "n_inner": 2,
+      "plan_id": "p04",
+      "plan_idx": 4,
+      "rank": 2,
+      "steps": [
+        {
+          "params": {
+            "band": "mu",
+            "range_hz": [
+              7.0,
+              12.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {
+            "n_components": 1
+          },
+          "primitive_id": "csp"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "mu",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "bandpower",
+      "inner_scores": [
+        0.5325,
+        0.5225
+      ],
+      "mean_inner_balanced_accuracy": 0.5275,
+      "n_inner": 2,
+      "plan_id": "p01",
+      "plan_idx": 1,
+      "rank": 3,
+      "steps": [
+        {
+          "params": {
+            "band": "mu",
+            "range_hz": [
+              7.0,
+              12.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "bandpower"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "mu",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "bandpower",
+      "inner_scores": [
+        0.5325,
+        0.52
+      ],
+      "mean_inner_balanced_accuracy": 0.52625,
+      "n_inner": 2,
+      "plan_id": "p00",
+      "plan_idx": 0,
+      "rank": 4,
+      "steps": [
+        {
+          "params": {
+            "band": "mu",
+            "range_hz": [
+              7.0,
+              12.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "bandpower"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "beta",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "covariance",
+      "inner_scores": [
+        0.5,
+        0.54
+      ],
+      "mean_inner_balanced_accuracy": 0.52,
+      "n_inner": 2,
+      "plan_id": "p08",
+      "plan_idx": 8,
+      "rank": 5,
+      "steps": [
+        {
+          "params": {
+            "band": "beta",
+            "range_hz": [
+              13.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "covariance"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "mu",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "covariance",
+      "inner_scores": [
+        0.515,
+        0.5175000000000001
+      ],
+      "mean_inner_balanced_accuracy": 0.5162500000000001,
+      "n_inner": 2,
+      "plan_id": "p02",
+      "plan_idx": 2,
+      "rank": 6,
+      "steps": [
+        {
+          "params": {
+            "band": "mu",
+            "range_hz": [
+              7.0,
+              12.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "covariance"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "mu",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "covariance",
+      "inner_scores": [
+        0.515,
+        0.5175
+      ],
+      "mean_inner_balanced_accuracy": 0.51625,
+      "n_inner": 2,
+      "plan_id": "p03",
+      "plan_idx": 3,
+      "rank": 7,
+      "steps": [
+        {
+          "params": {
+            "band": "mu",
+            "range_hz": [
+              7.0,
+              12.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "covariance"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "beta",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "covariance",
+      "inner_scores": [
+        0.5,
+        0.5175000000000001
+      ],
+      "mean_inner_balanced_accuracy": 0.50875,
+      "n_inner": 2,
+      "plan_id": "p09",
+      "plan_idx": 9,
+      "rank": 8,
+      "steps": [
+        {
+          "params": {
+            "band": "beta",
+            "range_hz": [
+              13.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "covariance"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "broad",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "covariance",
+      "inner_scores": [
+        0.5,
+        0.5175000000000001
+      ],
+      "mean_inner_balanced_accuracy": 0.50875,
+      "n_inner": 2,
+      "plan_id": "p14",
+      "plan_idx": 14,
+      "rank": 9,
+      "steps": [
+        {
+          "params": {
+            "band": "broad",
+            "range_hz": [
+              7.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "covariance"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "broad",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "covariance",
+      "inner_scores": [
+        0.495,
+        0.5125
+      ],
+      "mean_inner_balanced_accuracy": 0.5037499999999999,
+      "n_inner": 2,
+      "plan_id": "p15",
+      "plan_idx": 15,
+      "rank": 10,
+      "steps": [
+        {
+          "params": {
+            "band": "broad",
+            "range_hz": [
+              7.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "covariance"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "beta",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "csp",
+      "inner_scores": [
+        0.5,
+        0.4975
+      ],
+      "mean_inner_balanced_accuracy": 0.49875,
+      "n_inner": 2,
+      "plan_id": "p10",
+      "plan_idx": 10,
+      "rank": 11,
+      "steps": [
+        {
+          "params": {
+            "band": "beta",
+            "range_hz": [
+              13.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {
+            "n_components": 1
+          },
+          "primitive_id": "csp"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "beta",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "csp",
+      "inner_scores": [
+        0.5,
+        0.4975
+      ],
+      "mean_inner_balanced_accuracy": 0.49875,
+      "n_inner": 2,
+      "plan_id": "p11",
+      "plan_idx": 11,
+      "rank": 12,
+      "steps": [
+        {
+          "params": {
+            "band": "beta",
+            "range_hz": [
+              13.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {
+            "n_components": 1
+          },
+          "primitive_id": "csp"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "beta",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "bandpower",
+      "inner_scores": [
+        0.5,
+        0.495
+      ],
+      "mean_inner_balanced_accuracy": 0.4975,
+      "n_inner": 2,
+      "plan_id": "p06",
+      "plan_idx": 6,
+      "rank": 13,
+      "steps": [
+        {
+          "params": {
+            "band": "beta",
+            "range_hz": [
+              13.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "bandpower"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "broad",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "csp",
+      "inner_scores": [
+        0.4975,
+        0.4975
+      ],
+      "mean_inner_balanced_accuracy": 0.4975,
+      "n_inner": 2,
+      "plan_id": "p16",
+      "plan_idx": 16,
+      "rank": 14,
+      "steps": [
+        {
+          "params": {
+            "band": "broad",
+            "range_hz": [
+              7.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {
+            "n_components": 1
+          },
+          "primitive_id": "csp"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "broad",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "csp",
+      "inner_scores": [
+        0.4975,
+        0.4975
+      ],
+      "mean_inner_balanced_accuracy": 0.4975,
+      "n_inner": 2,
+      "plan_id": "p17",
+      "plan_idx": 17,
+      "rank": 15,
+      "steps": [
+        {
+          "params": {
+            "band": "broad",
+            "range_hz": [
+              7.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {
+            "n_components": 1
+          },
+          "primitive_id": "csp"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "beta",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "bandpower",
+      "inner_scores": [
+        0.5,
+        0.4925
+      ],
+      "mean_inner_balanced_accuracy": 0.49624999999999997,
+      "n_inner": 2,
+      "plan_id": "p07",
+      "plan_idx": 7,
+      "rank": 16,
+      "steps": [
+        {
+          "params": {
+            "band": "beta",
+            "range_hz": [
+              13.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "bandpower"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "broad",
+      "classifier": "lda",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "bandpower",
+      "inner_scores": [
+        0.5,
+        0.4925
+      ],
+      "mean_inner_balanced_accuracy": 0.49624999999999997,
+      "n_inner": 2,
+      "plan_id": "p12",
+      "plan_idx": 12,
+      "rank": 17,
+      "steps": [
+        {
+          "params": {
+            "band": "broad",
+            "range_hz": [
+              7.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "bandpower"
+        },
+        {
+          "params": {
+            "shrinkage": "auto"
+          },
+          "primitive_id": "lda"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "band": "broad",
+      "classifier": "logreg",
+      "coverage": 1.0,
+      "failures": [],
+      "feature_family": "bandpower",
+      "inner_scores": [
+        0.5,
+        0.4925
+      ],
+      "mean_inner_balanced_accuracy": 0.49624999999999997,
+      "n_inner": 2,
+      "plan_id": "p13",
+      "plan_idx": 13,
+      "rank": 18,
+      "steps": [
+        {
+          "params": {
+            "band": "broad",
+            "range_hz": [
+              7.0,
+              30.0
+            ]
+          },
+          "primitive_id": "bandpass"
+        },
+        {
+          "params": {},
+          "primitive_id": "bandpower"
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "primitive_id": "logreg"
+        }
+      ],
+      "valid": true
+    }
+  ],
+  "code": {
+    "primitives_sha256": "961f84c70295670defa4467c014d5287b6b2fe9c1f4421f6be84b137b55832a6",
+    "select_plan_sha256": "5f579db53c545206daf426a98bc5cfb7783b4f6d8976a2061b5cf6f7419a2dac"
+  },
+  "criterion": "mean_inner_balanced_accuracy",
+  "failures_total": 0,
+  "generated_at": "2026-11-04T11:42:51.101669+00:00",
+  "inner_scheme": "loso_subject",
+  "n_candidates": 18,
+  "n_failed": 0,
+  "n_inner_folds": 2,
+  "n_valid": 18,
+  "outer_fold": 1,
+  "schema": "selection_report/v1",
+  "scheme": "leave_one_group_out",
+  "seed": 20261029,
+  "split_manifest_hash": "176a18c5c4bc45403d14fddd14329f566b1379e925fac818aadc84e4a314af75",
+  "split_unit": [
+    "subject_id"
+  ],
+  "test_used": false,
+  "train_subjects": [
+    "sub-02",
+    "sub-03"
+  ]
+}

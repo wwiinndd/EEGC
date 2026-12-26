@@ -1,0 +1,235 @@
+{
+  "schema": "report.v2",
+  "goal_id": "EXP-005",
+  "task_type": "smoke",
+  "n_classes": 2,
+  "summary": "EXP-005 smoke: subset manifest self-consistency for smoke-bnci2014-004-s3; no decoding predictions or metrics.",
+  "sections": [
+    {
+      "id": "dataset",
+      "text": "{\"path\":\"data/subsets/smoke-bnci2014-004-s3.json\",\"subset_id\":\"smoke-bnci2014-004-s3\",\"n_subjects\":3,\"n_trials\":1200,\"class_balance\":{\"left_hand\":600,\"right_hand\":600}}"
+    },
+    {
+      "id": "method",
+      "text": "manifest-only recomputation"
+    },
+    {
+      "id": "result",
+      "text": "{\"path\":\"data/subsets/smoke-bnci2014-004-s3.json\",\"subset_id\":\"smoke-bnci2014-004-s3\",\"n_subjects\":3,\"n_trials\":1200,\"class_balance\":{\"left_hand\":600,\"right_hand\":600}}"
+    },
+    {
+      "id": "limitation",
+      "text": "smoke only: no predictions and no task-level metrics 3 subjects < 20: no significance or method-superiority claim not eligible for any aggregate, figure, or three-arm comparison"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "n_subjects = 3: selection.subjects 恰为 sub-01/sub-02/sub-03；records 中 subject_id 按 3 条一组出现（records[0..2]=sub-01、[3..5]=sub-02、[6..8]=sub-03），去重后 3 个，与 totals.n_subjects=3 一致。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C2",
+      "text": "records 条数 = 9: records 数组含 9 个对象（records[0..8]）；records 起止由 EV-REC-0-META 与 EV-REC-8-META 界定；与 totals.n_records=9 一致。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C3",
+      "text": "n_trials = 1200（records 重算）: 逐条 n_trials 为 120,120,160,120,120,160,120,120,160，求和 = 1200；与 totals.n_trials=1200 差值 0（verification.json#/totals_diffs/n_trials）。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C4",
+      "text": "每名被试 n_trials = 400: sub-01: 120+120+160=400；sub-02: 120+120+160=400；sub-03: 120+120+160=400。三被试合计 1200。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C5",
+      "text": "class_balance.left_hand = 600（records 重算）: 各条 left_hand 为 60,60,80,60,60,80,60,60,80，求和 = 600；每名被试 200。与 totals.per_class.left_hand=600 差值 0。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C6",
+      "text": "class_balance.right_hand = 600（records 重算）: 各条 right_hand 为 60,60,80,60,60,80,60,60,80，求和 = 600；每名被试 200。与 totals.per_class.right_hand=600 差值 0。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C7",
+      "text": "每条 record 的 row_end - row_start + 1 = n_trials = sum(class_counts)（9/9 通过）: 逐条检查（verification.json#/recomputed/row_checks）：records[i].row_end-row_start+1 与 n_trials、left_hand+right_hand 三者相等，9 条全部 ok=true。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C8",
+      "text": "records 的 row range 为 0–399、720–1119、1400–1799，两段空档分别为 320 行与 280 行（合计 600 行）: sub-01 覆盖 0–399（records[0..2]），sub-02 从 720 起覆盖 720–1119（records[3..5]），sub-03 从 1400 起覆盖 1400–1799（records[6..8]）。空档 400–719=320 行、1120–1399=280 行，合计 600 行。上一轮曾写作 720 行，本轮按行号重算更正为 600。manifest 未说明空档用途。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C9",
+      "text": "source.x.shape = [6520, 3, 1126], dtype=<f8（manifest 声明值）: manifest 声明 X.npy shape=[6520,3,1126]、dtype=<f8；本轮未加载 X.npy 独立核验（见 not_verified）。1200 条选中 trial <= 6520 行，无矛盾，但不能反推划分规则。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C10",
+      "text": "notes 要求 split 在 run 前冻结（INV-031），且 n_subjects<20 只能报 directional: notes[1] 声明 n_subjects<20 只能报 directional；notes[2] 要求 split 在 run 前冻结（INV-031）。因此本报告只做 manifest 层面核对，不产生任何解码性能或统计结论。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    },
+    {
+      "id": "C11",
+      "text": "本次读取的 manifest 文件 sha256: 由 tools/verify_subset.py 以 sha256.hl.sha256 对 data/subsets/smoke-bnci2014-004-s3.json 全文件实测，非 manifest 内声明值；同一哈希记录在 verification.json#/manifest/sha256。",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "data/subsets/smoke-bnci2014-004-s3.json"
+        }
+      ],
+      "confidence": "medium",
+      "correctness": "not_yet_judged"
+    }
+  ],
+  "dataset_ref": {
+    "registry_version": "r6",
+    "split": "OldData",
+    "data_ids": [
+      "ds-bnci2014-004#sub-01/0train",
+      "ds-bnci2014-004#sub-01/1train",
+      "ds-bnci2014-004#sub-01/2train",
+      "ds-bnci2014-004#sub-02/0train",
+      "ds-bnci2014-004#sub-02/1train",
+      "ds-bnci2014-004#sub-02/2train",
+      "ds-bnci2014-004#sub-03/0train",
+      "ds-bnci2014-004#sub-03/1train",
+      "ds-bnci2014-004#sub-03/2train"
+    ],
+    "files": [
+      {
+        "data_id": "ds-bnci2014-004#source/x",
+        "algo": "sha256",
+        "value": "b2cbd8759e8cb44da9096b9631025ec5708338d25caf36270c5584318a55e477"
+      },
+      {
+        "data_id": "ds-bnci2014-004#source/labels",
+        "algo": "sha256",
+        "value": "d406bcb5a144a4e17c80d1092cbef59f4f55d6832a4971c04abca9d6927b7ddb"
+      },
+      {
+        "data_id": "ds-bnci2014-004#source/meta",
+        "algo": "sha256",
+        "value": "86d6a24ccccc915c5e18cb722bdeb34486098cf3aae6bd78e46ff3bbb720d670"
+      }
+    ]
+  },
+  "evaluation": {
+    "split_unit": [
+      "subject_id"
+    ],
+    "scheme": "leave_one_group_out",
+    "n_folds": 3,
+    "cv_scheme": "none",
+    "inner_folds": 0,
+    "n_permutations": 0,
+    "permutation_method": null,
+    "chance_level": 0.5,
+    "seed": 20261029,
+    "score_kind": "probability",
+    "split_manifest_hash": "4a9e01ec34cd7e55e1dfa843919c89308a35af41e8abae861f52fc891e4f5aa4",
+    "split_ref": "runs/exp005-mini-team-20261103-141739/splits.json",
+    "calibration": null,
+    "contamination_probe": null
+  },
+  "predictions": [],
+  "metrics": [],
+  "chance_test": {
+    "metric_name": "balanced_accuracy",
+    "method": "not_run",
+    "n_permutations": 0,
+    "p_value": null,
+    "null_mean": null,
+    "null_p95": null,
+    "null_ref": null
+  },
+  "artifacts": [
+    "runs/exp005-mini-team-20261103-141739/plan.json",
+    "runs/exp005-mini-team-20261103-141739/splits.json",
+    "runs/exp005-mini-team-20261103-141739/roles/sailor0/candidate_report.json",
+    "data/subsets/smoke-bnci2014-004-s3.json"
+  ],
+  "limitations": [
+    "smoke only: no predictions and no task-level metrics",
+    "3 subjects < 20: no significance or method-superiority claim",
+    "not eligible for any aggregate, figure, or three-arm comparison"
+  ],
+  "open_questions": [
+    "manifest 未规定 session 级或 per-class 平衡的验收阈值；本报告按完全平衡（每类 600）核对，未自行放宽，若下游有阈值要求需补充。",
+    "row range 空档 400–719（320 行）、1120–1399（280 行）的用途未说明，是否需要在下游 split 冻结（INV-031）前澄清？"
+  ]
+}

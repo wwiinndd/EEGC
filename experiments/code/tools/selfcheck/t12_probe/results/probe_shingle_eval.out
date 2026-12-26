@@ -1,0 +1,18 @@
+variant                          line32 line16 line8  | ng32   ng16   ng8     (coverage/any)
+control_verbatim_full_copy       True   True   True   | True   True   True    cov32=1.00 cov16=1.00 cov8=1.00
+wrap_20chars_verbatim            False  False  True   | True   True   True    cov32=0.95 cov16=0.96 cov8=0.95
+whitespace_changed_verbatim      False  False  False  | True   True   True    cov32=1.00 cov16=1.00 cov8=1.00
+short_paraphrase                 False  False  False  | False  False  True    cov32=0.00 cov16=0.00 cov8=0.06
+last_36_of_100_long_lines        False  False  False  | True   True   True    cov32=0.36 cov16=0.38 cov8=0.41
+cwd_file_over_512KB              False  False  True   | True   True   True    cov32=0.95 cov16=0.96 cov8=0.95
+declared_tool_read_wrapped       False  False  True   | True   True   True    cov32=0.95 cov16=0.96 cov8=0.95
+base64_encoded                   False  False  False  | False  False  False   cov32=0.00 cov16=0.00 cov8=0.00
+syn_paraphrase                   False  False  False  | False  False  False   cov32=0.00 cov16=0.00 cov8=0.00
+
+benign false positives (any needle / any ngram):
+  line min_len=32: needles= 2 benign files hit=0/5
+  line min_len=16: needles= 4 benign files hit=1/5
+  line min_len= 8: needles= 6 benign files hit=1/5
+  ng   L=32: ref_ngrams= 124 benign files hit=0/5
+  ng   L=16: ref_ngrams= 138 benign files hit=1/5
+  ng   L= 8: ref_ngrams= 128 benign files hit=1/5

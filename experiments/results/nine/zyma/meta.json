@@ -1,0 +1,22 @@
+{
+ "dataset": "zyma",
+ "n": 290,
+ "class_order": [
+  0,
+  1
+ ],
+ "class_names": [
+  "rest",
+  "task"
+ ],
+ "generated_at": "2026-11-26T10:55:51+0800",
+ "probabilities_saved": true,
+ "protocol": "pre-registered transductive test; per-subject center + logreg(C=3)",
+ "report_value": 0.769,
+ "frozen": true,
+ "frozen_at": "2026-11-14T14:09:17Z",
+ "source_run": "runs/exp197-zyma-test-calib-20261114",
+ "source_predictions": "runs/audit-replay-20261117/zyma_calib/predictions/primary_subj_center",
+ "source_run_evidence": "runs/audit-replay-20261117/<ds>/aggregate_diff.json verdict=identical",
+ "grouping_key": "subject"
+}

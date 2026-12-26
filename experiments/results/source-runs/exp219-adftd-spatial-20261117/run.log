@@ -1,0 +1,11 @@
+feats ref (88, 190)
+feats car (88, 190)
+feats lap (88, 190)
+3class ref  70/30 0.6681 LOSO 0.6601
+3class car  70/30 0.6787 LOSO 0.6595
+3class lap  70/30 0.5532 LOSO 0.5960
+3class nested LOSO 0.7005 {'ref': 48, 'car': 40}
+2class ref  70/30 0.7879 LOSO 0.8099
+2class car  70/30 0.7323 LOSO 0.7716
+2class lap  70/30 0.6869 LOSO 0.7371
+wrote runs/exp219-adftd-spatial-20261117/adftd_spatial.json

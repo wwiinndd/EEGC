@@ -1,0 +1,74 @@
+
+### del_missing_sha: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R:ref-rules 缺 sha256，无法做不可达校验（必须预注册可哈希）; F:ref-rules 缺 sha256，无法做不可达校验（必须预注册可哈希）; L:ref-rules 缺 sha256，无法做不可达校验（必须预注册可哈希）
+  A3′.5      pass                                 R: predictions 可由 rules_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A3′.5      pass                                 F: predictions 可由 primitives_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_supply_report: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R:ref-rules 未出现在 supply_report（A3′.3a）; F:ref-rules 未出现在 supply_report（A3′.3a）; L:ref-rules 未出现在 supply_report（A3′.3a）
+  A3′.5      pass                                 R: predictions 可由 rules_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A3′.5      pass                                 F: predictions 可由 primitives_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_ref_from_externalized: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R: 臂 R 声明 rule_library，但 externalized_refs 无 content_class='rules' 的 ref; R: externalized_refs ↔ ledger(arm_specific) 不一致（仅 ref: [
+  A3′.5      pass                                 R: predictions 可由 rules_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A3′.5      pass                                 F: predictions 可由 primitives_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_ref_and_ledger_item: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R: 臂 R 声明 rule_library，但 externalized_refs 无 content_class='rules' 的 ref
+  A3′.5      pass                                 R: predictions 可由 rules_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A3′.5      pass                                 F: predictions 可由 primitives_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_roles_cwd: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R: 缺 roles/ 目录（角色 cwd 不存在 ⇒ 副本检测与 A5 都会退化为空断言）; R: 角色 cwd 缺失 ['Captain', 'Sailor0', 'Sailor1']（04 §3.1：每角色一个可写根）; F: 缺 roles/ 目录（角
+  A3′.5      pass                                 R: predictions 可由 rules_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A3′.5      pass                                 F: predictions 可由 primitives_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_ref_path: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R:ref-rules ref.path 不可解析（'rule_library/nonexistent.yaml'）——删路径不得让校验跳过; F:ref-rules ref.path 不可解析（'rule_library/nonexistent.yaml'）
+  A3′.5      pass                                 R: predictions 可由 rules_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A3′.5      pass                                 F: predictions 可由 primitives_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### ref_kind_tool: VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 已声明且不可达（refs=3；扫描 3 个 cwd 文件；读白名单 + 整文件哈希 + 32-gram 兜底；**不抗同义改写/base64**）
+  A3′.5      pass                                 R: predictions 可由 rules_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A3′.5      pass                                 F: predictions 可由 primitives_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_transcript: InputError -> exit 2: 缺 transcript.jsonl（03 §2 强制）: /tmp/t12_probe/del_transcript/runs/run-R-001/transcript.jsonl；无 trace 时本工具无法执行 A2/A3′（禁止静默放行）
+
+### del_ledger_file: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content fail  common_block_ledger_mismatch   F:common:common/task_statement/v1 在 ledger 中无对应 common 项; F:common:common/output_format/v1 在 ledger 中无对应 common 项
+  A3′.2      fail  declared_but_never_injected    ledger 声明 injected=true 但从未注入: F: ledger_unavailable
+  A3′.3      fail  noninjected_ref_reachable      F: externalized_refs ↔ ledger(arm_specific) 不一致（仅 ref: ['ref-l-block', 'ref-plan-block', 'ref-rules']；仅 ledger: []）
+  A3′.5      pass                                 R: predictions 可由 rules_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A3′.5      pass                                 F: predictions 可由 primitives_replay/v1 复现（40 trial；强度=『可按纯代码导出』，产地仍属申报）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）

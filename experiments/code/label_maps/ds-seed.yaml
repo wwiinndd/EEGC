@@ -1,0 +1,10 @@
+# label_maps/ds-seed.yaml — 类别集合（L23①：n_classes == len(classes)）
+# 来源：docs/analagent/05-data-leakage.md §3.6.1（SEED_EEG）
+# 注意：trial_type → class 的 `map` 尚未查证（map: {} 会让未映射行显式失败，符合 05 §11.1）
+label_map_version: "1"
+dataset_id: ds-seed
+classes:
+  - {class_id: 0, name: negative}
+  - {class_id: 1, name: neutral}
+  - {class_id: 2, name: positive}
+map: {}

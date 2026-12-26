@@ -1,0 +1,27 @@
+% ======================================================================
+%  styles/macros.tex  --  shared macro layer for the English manuscript.
+%  Loaded from en/main.tex via  \input{../styles/macros.tex}
+%  Keep this file free of layout decisions (those live in main.tex) so it
+%  survives a class change to IEEEtran / acmart / neurips.
+% ======================================================================
+\usepackage{xspace}
+
+% --- editorial shorthand -------------------------------------------------
+\newcommand{\eg}{e.g.,\xspace}
+\newcommand{\ie}{i.e.,\xspace}
+\newcommand{\etal}{et~al.\xspace}
+\newcommand{\wrt}{w.r.t.\xspace}
+
+% --- placeholders that must be resolved before submission ---------------
+% \method names the proposed method; change once, referenced everywhere.
+\newcommand{\method}{\textsc{MethodName}\xspace}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\needcite}{\textcolor{red}{[CITE]}}
+\newcommand{\needref}[1]{\textcolor{red}{[REF: #1]}}
+
+% --- math ---------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}

@@ -1,0 +1,22 @@
+{
+  "schema": "provenance_flow/v1",
+  "started_at": "2026-10-17",
+  "k_version": "K0",
+  "n_queries": 7,
+  "n_hits": 56,
+  "n_screened": 5,
+  "n_fulltext": 1,
+  "n_candidates": 7,
+  "n_admitted": 6,
+  "n_rejected": 1,
+  "rejection_reasons": {
+    "insufficient_grade": 1
+  },
+  "note": "七级漏斗（18 §4bis）：查到→浏览→查看→全文→查证→候选→固化。每级单调不增。",
+  "n_browsed": 13,
+  "n_examined": 2,
+  "n_verified": 2,
+  "n_links_seen": 27,
+  "n_links_opened": 6,
+  "n_links_downloaded": 4
+}

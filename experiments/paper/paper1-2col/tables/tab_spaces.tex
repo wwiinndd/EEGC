@@ -1,0 +1,27 @@
+%% tab_spaces.tex — frozen task-level candidate spaces.
+\begin{table}[t]
+\centering
+\caption{Frozen candidate spaces for the nine tasks (\texttt{spaces/<id>.yaml}). A space is
+frozen before the task starts; the final reported configuration is given in Table~\ref{tab:f}.
+The frozen spaces for ADFTD and Workload are 3-class, whereas the reported tasks are 2-class
+A/C and 2-class rest/task. CSP is absent for SEED because the frozen primitive only supports
+$K=2$.}
+\label{tab:spaces}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{0.8cm}@{}}
+\toprule
+Dataset & Space id & Bands (Hz) & Feature families & Classifiers & Plans \\
+\midrule
+TUAB & tuab-2class-v1 & $\delta$ 1--4, $\theta$ 4--8, $\alpha$ 8--13, $\beta$ 13--30 & bandpower, covariance & LDA, logreg & 6 \\
+TUEV & tuev-6class-v1 & raw, $\delta$ 1--4, $\theta$ 4--8, $\alpha$ 8--13, $\beta$ 13--30 & bandpower, bandpower5 & LDA, logreg & 5 \\
+SEED & seed-3class-v2 & raw, $\delta$ 1--4, $\theta$ 4--8, $\alpha$ 8--13, $\beta$ 13--30, $\gamma$ 30--45, broad 7--30 & bandpower5, bandpower, covariance & LDA, logreg & 14 \\
+TDBrain & tdbrain-2class-v1 & raw, $\delta$ 1--4, $\theta$ 4--8, $\alpha$ 8--13, $\beta$ 13--30 & bandpower, bandpower5 & LDA, logreg & 5 \\
+ADFTD & adftd-3class-v1 & $\delta$ 1--4, $\theta$ 4--8, $\alpha$ 8--13, $\beta$ 13--30 & bandpower, covariance & LDA, logreg & 6 \\
+BCIC-IV-2a & bcic2a-4class-v1 & $\mu$ 8--13, $\beta$ 13--30 & bandpower, csp & LDA, logreg & 5 \\
+Workload & workload-3class-v1 & $\delta$ 1--4, $\theta$ 4--8, $\alpha$ 8--13, $\beta$ 13--30, $\gamma$ 30--45, broad 7--30 & bandpower & LDA, logreg & 12 \\
+HMC & hmc-sleep-5class-v2 & raw, $\delta$ 0.5--4, $\theta$ 4--8, $\alpha$ 8--13, $\sigma$ 12--15, $\beta$ 15--30 & bandpower, bandpower5 & LDA, logreg & 5 \\
+TUSL & tusl-3class-v1 & $\delta$ 1--4, $\theta$ 4--8, $\alpha$ 8--13, $\beta$ 13--30 & bandpower, covariance & LDA, logreg & 6 \\
+\bottomrule
+\end{tabularx}
+\end{table}

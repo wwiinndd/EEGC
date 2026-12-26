@@ -1,0 +1,16 @@
+%% tab_scale.tex — data scale per dataset (horizontal, one column per dataset).
+\begin{table}[t]
+\centering
+\caption{Data scale per dataset; each value is in the dataset's evaluation unit
+(Table~\ref{tab:datasets}). The actual evaluation units of the reported pool are given in Table~\ref{tab:datasets}.}
+\label{tab:scale}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l*{9}{>{\centering\arraybackslash}p{1.38cm}}@{}}
+\toprule
+ & TUAB & TUEV & SEED & TDBr & ADFTD & BCIC & Work. & HMC & TUSL \\
+\midrule
+Scale & \makecell{2,990\\records} & \makecell{112,237\\windows} & \makecell{675\\clips} & \makecell{1,036\\records} & \makecell{65\\subjects} & \makecell{5,184\\trials} & \makecell{72\\files} & \makecell{151\\patients} & \makecell{299\\segments} \\
+\bottomrule
+\end{tabular}
+\end{table}

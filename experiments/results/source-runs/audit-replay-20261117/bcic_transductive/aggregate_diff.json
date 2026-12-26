@@ -1,0 +1,10 @@
+{
+ "schema": "audit_replay_diff/v1",
+ "original": "runs/exp193-bcic2a-test-transductive-v1fix-20261114/bcic_test.json",
+ "replay": "runs/audit-replay-20261117/bcic_transductive/bcic_test.json",
+ "n_numeric_fields": 57,
+ "max_abs_diff": 0.0,
+ "tol": 1e-12,
+ "mismatches": [],
+ "verdict": "identical"
+}

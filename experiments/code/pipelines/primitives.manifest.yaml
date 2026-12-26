@@ -1,0 +1,72 @@
+schema: primitives/v1
+frozen_at: '2026-11-04'
+purpose: 'Arm F method prior: closed set of 18 plans; no rule content, no test data.'
+independence:
+  built_before_ab_r: true
+  reads_ab_r: false
+  contains_rule_ids: false
+  note: P is a controlled method prior; AB-R is generated later in G. If a primitive
+    is added because an AB-R rule suggests it, P is contaminated and must be re-audited.
+enumeration_source: pipelines/primitives.py
+candidate_space:
+  bands:
+    mu:
+    - 7.0
+    - 12.0
+    beta:
+    - 13.0
+    - 30.0
+    broad:
+    - 7.0
+    - 30.0
+  feature_families:
+  - bandpower
+  - covariance
+  - csp
+  classifiers:
+  - lda
+  - logreg
+  n_plans: 18
+candidate_space_hash: e1fc0090d9ee28769ff3b314bd2a617d83b2ee203c793c2b041256704aa3cad0
+primitives:
+- id: bandpass
+  implementation: scipy.signal.butter + sosfiltfilt, order 4, zero-phase
+  provenance: standard DSP; method prior
+  preconditions: sfreq > 2*high; finite signal
+- id: bandpower
+  implementation: log variance per channel after bandpass
+  provenance: standard band-power proxy; method prior
+  preconditions: finite signal; C>=1
+- id: covariance
+  implementation: trace-normalized covariance; log diagonal + correlations
+  provenance: standard covariance feature; method prior
+  preconditions: T>=2; C>=1
+- id: bandpower5
+  implementation: 5 bands (delta 1-4, theta 4-8, alpha 8-13, beta 13-30, gamma 30-45) log variance per channel, concatenated; requires raw epochs + sfreq
+  provenance: "2026-11-11 任务级空间（26-task-design §4）：由 SEED task card 的 H3（多频带谱型）导出；只在显式空间里使用，全局 18-plan 空间不变"
+  preconditions: band=raw（本族自带带通）；signal finite; C>=1
+  added_at: '2026-11-11'
+  audit_note: "加入原因是任务级假设（H3），不是 AB-R 规则；若将来 R 引用同一文献，需在报告中说明共享来源（26 §1 纪律 5）"
+- id: csp
+  implementation: two-class CSP, n_components=1 each end
+  provenance: notes/three-arm-methods-primer-2026-10-29.md
+  preconditions: K==2; C>=2; enough trials per class
+- id: lda
+  implementation: sklearn LDA, solver=lsqr, shrinkage=auto
+  provenance: scikit-learn; method prior
+  preconditions: K>=2; finite features
+- id: logreg
+  implementation: sklearn LogisticRegression, L2, C=1.0, max_iter=2000
+  provenance: scikit-learn; method prior
+  preconditions: K>=2; finite features
+correctness_audit:
+  status: partial
+  checks:
+  - implementation shape/numerical checks
+  - inner-CV report reproducibility
+  - no test-fold access
+  - provenance review
+  known_limits:
+  - 18-plan space is narrow and human-chosen
+  - not validated against external method taxonomy
+  - CSP only supports K=2

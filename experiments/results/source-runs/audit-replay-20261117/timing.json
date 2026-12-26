@@ -1,0 +1,62 @@
+{
+  "duration_source": "artifact:tuev/tuev_test.json#elapsed_s",
+  "finished_at": "2026-11-17T08:29:13.813Z",
+  "fs_span_s": 952.838,
+  "n_files": 51,
+  "notes": [
+    "时间戳由 tuev/tuev_test.json 的 mtime 与 elapsed_s=366.9s 反推",
+    "elapsed_s=366.9s（tuev/tuev_test.json）与文件系统跨度 952.8s 差异 +585.9s；两者都保留",
+    "耗时来自脚本自报，时间戳来自文件系统"
+  ],
+  "quality": "mixed",
+  "recorded_at": "2026-11-19T08:30:31.245Z",
+  "recorded_by": "backfill",
+  "run_id": "audit-replay-20261117",
+  "schema": "run_timing/v1",
+  "started_at": "2026-11-17T08:23:06.913Z",
+  "status": "completed",
+  "time_source": "artifact",
+  "timeline": [
+    {
+      "at": "2026-11-17T08:23:06.913Z",
+      "event": "start",
+      "source": "artifact"
+    },
+    {
+      "at": "2026-11-17T08:23:14.669Z",
+      "event": "artifact:zyma/zyma_test.json（elapsed_s=22.3s）",
+      "offset_s": 7.8,
+      "source": "artifact"
+    },
+    {
+      "at": "2026-11-17T08:23:44.281Z",
+      "event": "artifact:bcic/bcic_test.json（elapsed_s=51.9s）",
+      "offset_s": 37.4,
+      "source": "artifact"
+    },
+    {
+      "at": "2026-11-17T08:25:05.520Z",
+      "event": "artifact:tuab/tuab_test.json（elapsed_s=73.2s）",
+      "offset_s": 118.6,
+      "source": "artifact"
+    },
+    {
+      "at": "2026-11-17T08:27:34.797Z",
+      "event": "artifact:hmc/hmc_test.json（elapsed_s=267.8s）",
+      "offset_s": 267.9,
+      "source": "artifact"
+    },
+    {
+      "at": "2026-11-17T08:29:13.813Z",
+      "event": "artifact:tuev/tuev_test.json（elapsed_s=366.9s）",
+      "offset_s": 366.9,
+      "source": "artifact"
+    },
+    {
+      "at": "2026-11-17T08:29:13.813Z",
+      "event": "finish",
+      "source": "artifact"
+    }
+  ],
+  "wall_clock_s": 366.9
+}

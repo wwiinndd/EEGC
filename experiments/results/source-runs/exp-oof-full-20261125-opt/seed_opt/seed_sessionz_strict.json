@@ -1,0 +1,42 @@
+{
+ "dataset": "SEED",
+ "variant": "v1_sessionz_train_side_stats",
+ "label": "full-data cross-validation; no held-out test; exploratory",
+ "grouping_key": "subject",
+ "seed": 20261125,
+ "note": "per-session z for training subjects; held-out subjects use the pooled mean of training subjects' session mean/std (no held-out-subject statistics). Strict counterpart of the transductive session z.",
+ "fivefold": {
+  "per_fold_ba": [
+   0.6074074074074074,
+   0.5407407407407407,
+   0.5259259259259259,
+   0.4518518518518519,
+   0.5777777777777778
+  ],
+  "mean": 0.5407407407407407,
+  "sd": 0.059027323890774905,
+  "oof_ba": 0.5407407407407407
+ },
+ "loso": {
+  "per_fold_ba": [
+   0.35555555555555557,
+   0.5777777777777778,
+   0.5333333333333333,
+   0.6444444444444444,
+   0.4222222222222222,
+   0.5555555555555555,
+   0.35555555555555557,
+   0.39999999999999997,
+   0.5777777777777778,
+   0.5111111111111111,
+   0.6000000000000001,
+   0.4666666666666666,
+   0.4222222222222222,
+   0.6888888888888888,
+   0.5555555555555555
+  ],
+  "mean": 0.5111111111111112,
+  "sd": 0.10321122671116734,
+  "oof_ba": 0.5111111111111111
+ }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "demo_pack.v1.schema.json",
+  "title": "Demo pack（few-shot 示范包，JSONL 头行）",
+  "$comment": "权威：docs/analagent/15a-protocol-spec.md §6.3 / §8.6。位置：runs/<run_id>/supply/demo_pack.jsonl，第一行是本 schema 的对象，其余行是示范 trial 的特征行（本文件不约束其内容）。本 schema 只校验头行。`groups[]` 是实现补充：为 A4.4 的『选择可重算』提供候选清单（仅来自训练折），不含任何测试折 trial。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "n_shot", "rule", "seed", "excluded_folds", "visible_to_arms", "source_trial_ids"],
+  "properties": {
+    "schema": { "const": "demo_pack/v1" },
+    "n_shot": { "type": "integer", "minimum": 1 },
+    "rule": { "const": "demo_pack/v1" },
+    "seed": { "type": "integer", "minimum": 0 },
+    "excluded_folds": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 0 },
+      "uniqueItems": true
+    },
+    "visible_to_arms": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["R", "F", "L"] },
+      "uniqueItems": true,
+      "not": { "contains": { "const": "R" } }
+    },
+    "source_trial_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "per_subject_per_class": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subject_id", "class", "candidates", "picked"],
+        "properties": {
+          "subject_id": { "type": "string", "minLength": 1 },
+          "class": { "type": ["string", "integer"] },
+          "candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true,
+            "description": "该 (subject, class) 在训练折内的全部候选 trial_uid（升序）"
+          },
+          "picked": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

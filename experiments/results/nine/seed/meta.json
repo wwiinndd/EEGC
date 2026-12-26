@@ -1,0 +1,23 @@
+{
+ "dataset": "seed",
+ "n": 675,
+ "class_order": [
+  0,
+  1,
+  2
+ ],
+ "class_names": [
+  "negative",
+  "neutral",
+  "positive"
+ ],
+ "generated_at": "2026-11-26T10:55:18+0800",
+ "probabilities_saved": true,
+ "protocol": "full-5fold-grouped; clip-level (feature_mean)",
+ "report_value": 0.7911,
+ "pipeline": "310-D log bandpower + per-subject x per-session transductive z (no target labels) + clip mean + LDA(lsqr, shrinkage=auto)",
+ "n_segments": 45000,
+ "n_clips": 675,
+ "splitter": "StratifiedGroupKFold(5, shuffle=True, random_state=20261125), groups=subject",
+ "source": "re-run of runs/exp-oof-full-20261125-opt/run_seed_opt.py v1_fm_sessionz with prediction dump"
+}

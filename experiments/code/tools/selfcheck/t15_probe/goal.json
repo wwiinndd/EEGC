@@ -1,0 +1,30 @@
+{
+  "goal_id": "eeg-goal-t15-k3",
+  "task_type": "eeg_decode",
+  "n_classes": 3,
+  "task": "在 OldData 的 ds-seed 上做 3 类（negative/neutral/positive）trial 级 EEG 解码；本 goal 是 t15 的端到端验证用例：证明任务族 + n_classes 口径下，新族 eeg_decode + K=3 的合法输入不会被 V1/契约拒绝",
+  "deliverable": "report.v2",
+  "acceptance": [
+    "报告包含 dataset/method/result/limitation 四节",
+    "每个 claim 都带 evidence 指针",
+    "K>=3 时 metrics[] 含 macro_f1 与 balanced_accuracy",
+    "chance_level == 1/n_classes（容差 1e-12）",
+    "predictions 非空，且 decided=false 的条数与 limitations 中的弃权计数一致"
+  ],
+  "budget": {
+    "max_revision_rounds": 3,
+    "max_tool_calls": 200,
+    "max_wall_clock_min": 60,
+    "max_llm_tokens_total": 900000,
+    "max_prompt_tokens_per_call": 32000
+  },
+  "vote": {
+    "rule": "quorum",
+    "quorum": 2,
+    "min_severity_to_block": "medium",
+    "on_disagreement": "escalate_to_captain",
+    "on_exhausted": "captain_arbitrate",
+    "invoke_all_reviewers": true
+  },
+  "data_scope": ["OldData"]
+}

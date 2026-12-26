@@ -1,0 +1,11 @@
+{
+  "schema": "run_arm/v1",
+  "experiment": "EXP-154",
+  "note": "BCIC 新协议 test 正式执行（预注册 v1，CORAL target→source）：EA+切空间+CORAL+自训练+LDA，BA .5851（逐被试 A08 .6458/A09 .5243；2 被试 ⇒ 不给 95% CI）/ CI 原 [.5574,.6131] 为 trial 级、已更正；第 3 次有效读取",
+  "evidence": {
+    "derived": true,
+    "predictions_manifest": "runs/audit-replay-20261117/bcic_transductive/predictions/manifest.json",
+    "aggregate_diff": "runs/audit-replay-20261117/bcic_transductive/aggregate_diff.json",
+    "audit_note": "notes/predictions-gap-audit-2026-11-17.md"
+  }
+}

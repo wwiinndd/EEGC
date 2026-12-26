@@ -1,0 +1,362 @@
+{
+  "schema": "assertion_registry/v1",
+  "invariant": "INV-034（提案）",
+  "statement": "任何『申报 + 一致性』型断言必须配一条内容级（content）或不可达级（unreachability）断言；『不可验证』不得被当作『通过』。",
+  "verified_by": [
+    "tools/check_token_gates.py::validate_assertion_registry（静态一致性）",
+    "tests/test_check_token_gates.py::test_inv034_registry_is_conformant（正例）",
+    "tests/test_check_token_gates.py::test_inv034_violating_registry_detected（反例注入：把某条 declaration 的 paired_with 清空必须报错）",
+    "tools/check_token_gates.py --check-assertion-registry（可独立运行的退出码检查）"
+  ],
+  "kinds": {
+    "declaration": "判据对象是申报的自洽性（申报↔申报/申报↔声明值）。**本类必须有 content 或 unreachability 配对。**",
+    "content": "判据对象是内容本身（块哈希、文件哈希、内容分片）。",
+    "unreachability": "判据对象是『某内容不可能被读到』（路径/哈希/不可达）。",
+    "meter": "判据对象是外部计量（token meter / 文件字节），不是申报。",
+    "replay": "判据对象是『可重放且结果相同』（执行级）。",
+    "external_credential": "判据对象是外部冻结凭据（splits.json 的 fold、registry 的预注册能力声明）。",
+    "structural": "判据对象是结构/模式/互斥约束（schema、枚举、开关），不含关于内容的真值声明。"
+  },
+  "assertions": [
+    {
+      "id": "SCHEMA",
+      "kind": "structural",
+      "codes": [
+        "knowledge_supply_schema_violation"
+      ],
+      "paired_with": [],
+      "object": "输入结构"
+    },
+    {
+      "id": "SCHEMA.calls",
+      "kind": "structural",
+      "codes": [
+        "llm_call_schema_violation"
+      ],
+      "paired_with": [],
+      "object": "输入结构"
+    },
+    {
+      "id": "P1",
+      "kind": "structural",
+      "codes": [
+        "tokenizer_mismatch"
+      ],
+      "paired_with": [],
+      "object": "测量可比性"
+    },
+    {
+      "id": "P2",
+      "kind": "declaration",
+      "codes": [
+        "template_mismatch"
+      ],
+      "paired_with": [
+        "A1.content"
+      ],
+      "object": "共同层供给"
+    },
+    {
+      "id": "P3",
+      "kind": "external_credential",
+      "codes": [
+        "raw_signals_in_prompt"
+      ],
+      "paired_with": [
+        "A2.1"
+      ],
+      "object": "数据集能力声明"
+    },
+    {
+      "id": "P4",
+      "kind": "structural",
+      "codes": [
+        "budget_missing"
+      ],
+      "paired_with": [],
+      "object": "预算预注册"
+    },
+    {
+      "id": "A1",
+      "kind": "declaration",
+      "codes": [
+        "common_supply_mismatch",
+        "supply_ledger_mismatch"
+      ],
+      "paired_with": [
+        "A1.content"
+      ],
+      "object": "共同层供给"
+    },
+    {
+      "id": "A1.content",
+      "kind": "content",
+      "codes": [
+        "common_block_hash_missing",
+        "common_block_hash_inconsistent",
+        "common_supply_content_mismatch",
+        "undeclared_common_block"
+      ],
+      "paired_with": [
+        "A1"
+      ],
+      "object": "共同层供给"
+    },
+    {
+      "id": "A2.1",
+      "kind": "declaration",
+      "codes": [
+        "budget_prompt_exceeded"
+      ],
+      "paired_with": [
+        "A3′.1"
+      ],
+      "object": "token 记账",
+      "pairing_gap": "TODO-15a-16",
+      "pairing_gap_note": "可行但**未实现**的同对象断言：用 provider 返回的 usage（response id + hash）独立计量；同一缺口已登记为 TODO-15a-16 的 meter 部分 / TODO-15a-18。"
+    },
+    {
+      "id": "A2.2",
+      "kind": "declaration",
+      "codes": [
+        "budget_per_call_exceeded"
+      ],
+      "paired_with": [],
+      "object": "token 记账",
+      "pairing_gap": "TODO-15a-16",
+      "pairing_gap_note": "可行但**未实现**的同对象断言：用 provider 返回的 usage（response id + hash）独立计量；同一缺口已登记为 TODO-15a-16 的 meter 部分 / TODO-15a-18。"
+    },
+    {
+      "id": "A2.3",
+      "kind": "declaration",
+      "codes": [
+        "budget_total_exceeded"
+      ],
+      "paired_with": [],
+      "object": "token 记账",
+      "pairing_gap": "TODO-15a-16",
+      "pairing_gap_note": "可行但**未实现**的同对象断言：用 provider 返回的 usage（response id + hash）独立计量；同一缺口已登记为 TODO-15a-16 的 meter 部分 / TODO-15a-18。"
+    },
+    {
+      "id": "A3",
+      "kind": "declaration",
+      "codes": [
+        "a3_inexplicable_delta",
+        "tolerance_above_cap"
+      ],
+      "paired_with": [
+        "A3′.3",
+        "A3′.5"
+      ],
+      "object": "供给差额",
+      "pairing_waiver": "配对为**因果**而非同对象：A3′.3 挡『把供给申报成 tool_read/representation 或读入 cwd』，A3′.5 挡『判定来源不可解释』。同对象的内容级断言不存在（差额本身只能由申报计算）。"
+    },
+    {
+      "id": "A3′.1",
+      "kind": "declaration",
+      "codes": [
+        "manifest_not_closed",
+        "tolerance_above_cap"
+      ],
+      "paired_with": [
+        "A3′.3"
+      ],
+      "object": "供给差额",
+      "pairing_gap": "TODO-15a-8",
+      "pairing_gap_note": "可行但**未实现**的同对象断言：用 supply_render + 独立 tokenizer 重算（TODO-15a-8）"
+    },
+    {
+      "id": "A3′.2",
+      "kind": "declaration",
+      "codes": [
+        "manifest_source_unresolved",
+        "declared_but_never_injected"
+      ],
+      "paired_with": [
+        "A3′.3"
+      ],
+      "object": "供给差额",
+      "pairing_gap": "TODO-15a-8",
+      "pairing_gap_note": "可行但**未实现**的同对象断言：用 supply_render + 独立 tokenizer 重算（TODO-15a-8）"
+    },
+    {
+      "id": "A3′.3",
+      "kind": "unreachability",
+      "codes": [
+        "noninjected_ref_reachable"
+      ],
+      "paired_with": [],
+      "object": "角色可读区"
+    },
+    {
+      "id": "A3′.4",
+      "kind": "declaration",
+      "codes": [
+        "arm_collapsed_into_llm"
+      ],
+      "paired_with": [
+        "A3′.5"
+      ],
+      "note": "判的是 transcript 里**申报**的 call_class 计数；单独使用可被『把 per-trial 调用申报成 planning』绕过（captain 2026-10-17 复核发现）。真正的判定来源由 A3′.5（重放）保证。",
+      "object": "判定来源",
+      "pairing_note": "与 A3′.5 同对象（都问『判定由谁做出』）：本断言数**申报的**决策调用，A3′.5 用**重放**验证判定可由冻结输入导出；两者对象相同、证据级不同——这正是应有的配对形态，不是 waiver。"
+    },
+    {
+      "id": "A3′.5",
+      "kind": "replay",
+      "codes": [
+        "replay_missing",
+        "replay_schema_violation",
+        "replay_provenance_mismatch",
+        "replay_self_inconsistent",
+        "replay_mismatch"
+      ],
+      "paired_with": [
+        "A3′.4",
+        "A3′.3"
+      ],
+      "note": "臂 F 的 predictions 必须能由 decode_plan + 冻结原语库纯代码重放逐 trial 复现。强于『数申报的调用类别』，但重放产物的产地仍属申报（TODO-15a-8 家族）。",
+      "object": "判定来源"
+    },
+    {
+      "id": "A4.1",
+      "kind": "structural",
+      "codes": [
+        "fewshot_in_three_arm"
+      ],
+      "paired_with": [],
+      "object": "few-shot 合法性"
+    },
+    {
+      "id": "A4.2",
+      "kind": "structural",
+      "codes": [
+        "arm_L_not_zero_shot"
+      ],
+      "paired_with": [],
+      "object": "few-shot 合法性"
+    },
+    {
+      "id": "A4.3",
+      "kind": "external_credential",
+      "codes": [
+        "demo_leak",
+        "demo_leak_unknown_trial",
+        "demo_pack_missing",
+        "demo_pack_schema_violation"
+      ],
+      "paired_with": [
+        "A4.4"
+      ],
+      "object": "示范来源"
+    },
+    {
+      "id": "A4.4",
+      "kind": "replay",
+      "codes": [
+        "demo_sampling_unreproducible"
+      ],
+      "paired_with": [
+        "A4.3"
+      ],
+      "object": "示范抽样"
+    },
+    {
+      "id": "A4.5",
+      "kind": "structural",
+      "codes": [
+        "fewshot_infeasible"
+      ],
+      "paired_with": [],
+      "object": "few-shot 合法性"
+    },
+    {
+      "id": "A4.6",
+      "kind": "structural",
+      "codes": [
+        "sensitivity_mixed_into_main"
+      ],
+      "paired_with": [],
+      "object": "few-shot 合法性"
+    },
+    {
+      "id": "A4.7",
+      "kind": "structural",
+      "codes": [
+        "demo_leaked_into_arm_R"
+      ],
+      "paired_with": [],
+      "object": "few-shot 合法性"
+    },
+    {
+      "id": "A5",
+      "kind": "declaration",
+      "codes": [
+        "predictions_reachable"
+      ],
+      "paired_with": [
+        "A3′.3"
+      ],
+      "object": "prompt 内容",
+      "pairing_gap": "TODO-15a-8",
+      "pairing_gap_note": "可行但**未实现**的同对象断言：用 supply_render + 独立 tokenizer 重算（TODO-15a-8）"
+    },
+    {
+      "id": "A6",
+      "kind": "replay",
+      "codes": [
+        "summary_missing",
+        "summary_schema_violation",
+        "summary_mismatch"
+      ],
+      "paired_with": [],
+      "object": "摘要可重算"
+    }
+  ],
+  "ownership": {
+    "kind_owner": "protocol-designer",
+    "kind_reviewed_by": "captain (2026-10-17, 第2轮复核)",
+    "rule": "kind 标注与断言实现应由不同责任方产出；若做不到，至少在 review 时由他人复核 kind 归类。否则 paired_with 配对表退化为自证（与 07 §3.3.3『R2 是自证循环』同类）。见 docs/analagent/15a-protocol-spec.md §5.7.7。",
+    "status": "reviewed_with_known_gap",
+    "note": "本字段是流程控制，不能机械化验证；工具只能把它记录下来并显示状态（不可验证 ⇒ 不得声称已闭合）。",
+    "review_note": "【captain 第2轮复核，2026-10-17。第1轮复核已被本人撤销，原因记于 review_revoked_reason。】本轮做了什么：(1) 抽 gate_a1_content / gate_a3_prime5 / gate_a5 三条读实现，确认 kind 与实现相符（A5 确实扫 prompt_manifest.blocks[].source；gate_a3_prime5 确实逐 trial 比对重放）；(2) 反例实测：清空 A1 的 paired_with → 校验器退出码 1 且报「申报型断言缺 content/unreachability 配对」——证明配对表不是空转；(3) 逐条核 waiver 理由，并按【是否存在可行的同对象断言】重新分类。本轮修正了 t14 的 waiver 异质问题：8 条 waiver 中只有 A3 是原理性不可能（供给差额只能由申报计算），A2.1/A2.2/A2.3（provider usage 可行）、A3′.1/A3′.2/A5（supply_render 可行）属\"未实现\"，已改挂 pairing_gap 并在 known_gaps 登记；A3′.4 与 A3′.5 实为同对象（都问\"谁做了判定\"），已撤 waiver。【我签的】26 条 kind 归类诚实；三类分列与合计实数正确（6 项缺口 + 1 条原理性 waiver + 6 条暂缺 = 13）；配对项真的存在且会失败。【我不签的，明确不构成闭合】(a) 臂 R/F 的 replay 与 block_sha256 的产地仍属申报（TODO-15a-8 家族）；(b) 内容级不抗同义改写/base64（TODO-15a-12/17，已声明）；(c) meter 独立性未实现（A2.x 暂缺）；(d) 责任分离本身不可机检，本字段只是记录。【本次复核不覆盖】各断言的实现正确性（那是 t9/t12/t7/t4 的职责），只覆盖 kind 归类与配对诚实性。 【第2轮复核后追加（t17 在写四档表时识别，captain 审核后入册）】新增两个暂缺型残留：TODO-15a-20（重命名/改写的 predictions 副本绕过 A5 的 source 字符串匹配）、TODO-15a-21（示范以 supply 块夹带绕过 A4.2 的 kind==demo 检查）。两者均已由 §5.6 如实标为『部分拦住』，非隐藏缺陷。因此合计由 13 项变为 15 项（6+2 缺口 + 1 waiver + 6 暂缺缺口的 pairing_gap 指向不变）。",
+    "known_gaps": [
+      {
+        "id": "TODO-15a-8",
+        "note": "replay 与 block_sha256 的产地仍属申报：A3′.5 强于申报自洽、弱于纯内容级。"
+      },
+      {
+        "id": "TODO-15a-9",
+        "note": "责任分离本身不可机械化验证；本字段只是记录，不能替代 review。"
+      },
+      {
+        "id": "TODO-15a-12",
+        "note": "内容级兜底仍不抗**同义改写/base64**（t12 W4/W8）。t14 已用读白名单+tool_read 绑定关掉 5/8（换行/空白/尾部行/大文件/已申报 tool_read），剩余属语义问题，见 TODO-15a-17。"
+      },
+      {
+        "id": "TODO-15a-15",
+        "note": "三臂**同时**改 manifest 与 ledger 的 common `sha256` 仍不拦（只改一边 → `common_block_ledger_mismatch`）。真相源问题见 TODO-15a-8。"
+      },
+      {
+        "id": "TODO-15a-16",
+        "note": "meter 独立性仍开：`usage.prompt_tokens` 是编排器自报；`tool_read` 的 `bytes/8` 下界只覆盖低估一种形态（TODO-15a-18）。"
+      },
+      {
+        "id": "TODO-15a-17",
+        "note": "内容级不抗同义改写/base64——**已声明的能力边界**，不得把 A3′.3 的 PASS 当作内容干净的证明。"
+      },
+      {
+        "id": "TODO-15a-20",
+        "note": "重命名/改写的 predictions 副本：A5 只匹配 prompt_manifest.blocks[].source 的字符串，把 predictions 复制进 roles/<r>/notes.md 即绕过（A3′.3 也抓不到，因为 predictions 不是注入 ref）。§5.6 已如实标『部分拦住』。"
+      },
+      {
+        "id": "TODO-15a-21",
+        "note": "示范以 supply 块夹带：A4.2 只查 kind==\"demo\"；把 few-shot 示范作为 supply 块（ledger 登记 demo_summary）会放行。§5.6 已标『部分拦住』。"
+      }
+    ],
+    "known_gaps_note": "status=reviewed_with_known_gap 时必须非空；status=reviewed 时必须为空（否则不得声称全面满足）。",
+    "review_revoked_by": "captain (2026-10-17)",
+    "review_revoked_reason": "【captain 主动撤销自己的复核认证，2026-10-17】我的复核是不充分的，t12 的独立攻击证明了两点：(1) 我只验证了 paired_with 中的 id 存在，【没有验证每条断言的实现是否与其声明的 kind 相符】——而 A5 标 content 却漏扫 prompt_manifest.blocks[].source（predictions 可经 tool_read 块进 reviewer prompt），A2.1/A2.2/A2.3 标 meter 但 meter 实为编排器写的 usage.prompt_tokens；(2) A1 的 paired_with 含 A3′.3，而 A3′.3 与 A1 的判据对象无关 —— 删掉 A1.content 只留 A3′.3，校验器仍 PASS（只因 unreachability 满足字面规则）。即：我的复核犯了我自己在批评的那个错 —— 【采信声明，而不检查被声明的东西】。在新一轮按实现逐条核验之前，本节不得被视为已复核。",
+    "known_gaps_updated_by": "protocol-designer (t14, 2026-10-17)：关闭 10/13/14/19 并移除；12/15/16 部分闭合；新增 17。status 与 kind_reviewed_by 未动（复核归 captain）。"
+  }
+}

@@ -1,0 +1,19 @@
+schema: asset_bundle/v1
+id: AB-EXAMPLE
+kind: mixed
+parent_bundles: []
+generated_by: human
+generation_phase: G
+source_refs: [C-000]
+data_scope: []
+assets:
+  - id: example-asset
+    type: knowledge
+    path: schemas/examples/asset.txt
+    sha256: 7bc70a5831c5711ee78ea1bea048a8b0d8f7ac861646cbd084f421d0b2e4065f
+    license: CC0-1.0
+review:
+  status: approved
+  reviewer: human
+  reviewed_at: "2026-11-03T10:00:00+08:00"
+notes: "schema/resolver 的最小示例，不是实验资产"

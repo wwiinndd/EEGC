@@ -1,0 +1,22 @@
+%% en/tables/tab_ablation.tex — knowledge-constrained selection ablation (OOF).
+\begin{table}[t]
+\centering
+\caption{Ablation of knowledge-constrained per-task selection (OOF). K is the knowledge space, G the generic space, and Fixed one fixed generic plan. The fold-mean results for Random and Oracle are given in the text.}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Arm & Plans & BA & macro-F1 & $\kappa$ \\
+\midrule
+SEED & K (knowledge) & 7 & .7911 & .7921 & .6867 \\
+SEED & G (generic) & 27 & .7956 & .7956 & .6933 \\
+SEED & Fixed (one plan) & 1 & .6874 & .6885 & .5311 \\
+\midrule
+TUSL & K (knowledge) & 18 & .7622 & .7519 & .6177 \\
+TUSL & G (generic) & 60 & .7116 & .6908 & .5394 \\
+TUSL & Fixed (one plan) & 1 & .6965 & .6893 & .5200 \\
+\bottomrule
+\end{tabular}
+\end{table}

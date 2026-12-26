@@ -1,0 +1,724 @@
+% ======================================================================
+%  引用分级（2026-11-25 审计，见 notes/reference-audit-2026-11-25.md）
+%    T1 期刊/顶会  → 正文优先引用
+%    T2 arXiv 经典 → 可用，正文标注 arXiv
+%    T3 待核实     → 先读全文、升台账等级后再引
+%  原则：每条被引文献台账须为【检索·全文】；arXiv-only 占比 ≤25%。
+% ======================================================================
+% ======================================================================
+%  bib/refs.bib  --  project bibliography.
+%
+%  House rule (docs/analagent/10-citation-ledger.md, 2026-11-15):
+%  every entry must carry
+%    r-id  = {R-NN}          ledger id in docs/analagent/10-citation-ledger.md
+%    file  = {refs/...pdf}   local copy, relative to the repo root
+%  and `python3 tools/check_refs.py` (make -C paper check-refs) must pass.
+%
+%  Never write an at-sign inside a comment: bibtex reads it as an entry.
+% ======================================================================
+
+% ---------------------------- foundation models -----------------------
+@inproceedings{chen2026unintfm,
+  title     = {{Uni-NTFM: A Unified Foundation Model for {EEG} Signal Representation Learning}},
+  author    = {Chen, Zhisheng and others},
+  author-full = {Chen, Zhisheng and Zhang, Yingwei and Lan, Qizhen and Liu, Tianyu and Wang, Huacan and Ding, Yi and Jia, Ziyu and Chen, Ronghao and Wang, Kun and Zhou, Xinliang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {arXiv:2509.24222},
+  r-id      = {R-48},
+  file      = {refs/neighbor/R-48__Chen__2026__Uni-NTFM-unified-EEG-foundation-model.pdf}
+}
+
+% ---------------------------- agentic EEG -----------------------------
+@misc{wang2026neuroweaver,
+  title  = {{NeuroWeaver: An Autonomous Evolutionary Agent for Exploring the Programmatic Space of {EEG} Analysis Pipelines}},
+  author = {Wang, Guoan and Yang, Shihao and Liu, Feng},
+  year   = {2026},
+  note   = {arXiv:2602.13473},
+  r-id   = {R-01},
+  file   = {refs/neighbor/R-01__Wang__2026__NeuroWeaver-evolutionary-EEG-pipeline.pdf}
+}
+
+@article{zhao2026automi,
+  title   = {{Hands-free motor imagery {EEG} classification via {LLM} multi-agents}},
+  author  = {Zhao, Ruiyu and others},
+  author-full = {Zhao, Ruiyu and Li, Shurui and He, Xinjie and Wang, Xingyu and Cichocki, Andrzej and Lu, Yunhe and Jin, Jing},
+  journal = {Journal of Neuroscience Methods},
+  volume  = {436},
+  pages   = {110871},
+  year    = {2026},
+  doi     = {10.1016/j.jneumeth.2026.110871},
+  note      = {doi: 10.1016/j.jneumeth.2026.110871},
+  r-id    = {R-03},
+  file    = {refs/neighbor/R-03__Zhao__2026__hands-free-MI-LLM-multi-agents.pdf}
+}
+
+@article{higashionna2026agentic,
+  title   = {{Agentic {EEG} Pipeline Synthesis Using Large Language Models and the Model Context Protocol}},
+  author  = {Higashionna, K. K. and Meissner, J. M. and Tarrit, K.},
+  journal = {Sensors},
+  volume  = {26},
+  number  = {20},
+  pages   = {6472},
+  year    = {2026},
+  doi     = {10.3390/s26206472},
+  note      = {doi: 10.3390/s26206472},
+  r-id    = {R-05},
+  file    = {refs/neighbor/R-05__Higashionna__2026__agentic-EEG-pipeline-MCP.pdf}
+}
+
+@inproceedings{zhao2026eegagent,
+  title     = {{{EEGAgent}: A Unified Framework for Automated {EEG} Analysis Using Large Language Models}},
+  author    = {Zhao, Sha and others},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {40},
+  number    = {21},
+  pages     = {18063--18071},
+  year      = {2026},
+  doi       = {10.1609/aaai.v40i21.38867},
+  note      = {doi: 10.1609/aaai.v40i21.38867},
+  r-id      = {R-08},
+  file      = {refs/neighbor/R-08__Zhao__2026__EEGAgent-AAAI26.pdf}
+}
+
+@article{abdou2026eegai,
+  title   = {{{EEG-AI}: An agentic system for {AI}-assisted semi-automated {EEG} preprocessing and artifact removal}},
+  author  = {Abdou, A. and Ivanov, M. and Shaya, S. and Rueda, A. and others},
+  journal = {Journal of Neuroscience Methods},
+  volume  = {432},
+  pages   = {110759},
+  year    = {2026},
+  doi     = {10.1016/j.jneumeth.2026.110759},
+  note      = {doi: 10.1016/j.jneumeth.2026.110759},
+  r-id    = {R-15},
+  file    = {refs/neighbor/R-15__Abdou__2026__EEG-AI-agentic-preprocessing.pdf}
+}
+
+% ----------------------- knowledge / priors ---------------------------
+@article{benaroch2022prior,
+  title   = {{When should {MI-BCI} feature optimization include prior knowledge, and which one?}},
+  author  = {Benaroch, C. and Yamamoto, M. and Roc, A. and Dreyer, P. and Jeunet, C. and Lotte, F.},
+  journal = {Brain-Computer Interfaces},
+  volume  = {9},
+  number  = {2},
+  pages   = {115--128},
+  year    = {2022},
+  doi     = {10.1080/2326263X.2022.2033073},
+  note      = {doi: 10.1080/2326263X.2022.2033073},
+  r-id    = {R-20},
+  file    = {refs/prior/R-20__Jeunet__2022__MI-BCI-prior-knowledge-when-to-include.pdf}
+}
+
+@inproceedings{ang2008fbcsp,
+  title     = {{Filter Bank Common Spatial Pattern ({FBCSP}) in Brain-Computer Interface}},
+  author    = {Ang, K. K. and Chin, Z. Y. and Zhang, H. and Guan, C.},
+  booktitle = {IEEE International Joint Conference on Neural Networks (IJCNN)},
+  pages     = {2390--2397},
+  year      = {2008},
+  doi       = {10.1109/IJCNN.2008.4634130},
+  note      = {doi: 10.1109/IJCNN.2008.4634130},
+  r-id      = {R-45},
+  file      = {refs/method/R-45__Ang__2008__FBCSP.pdf}
+}
+
+@article{blankertz2008optimizing,
+  title   = {{Optimizing Spatial Filters for Robust {EEG} Single-Trial Analysis}},
+  author  = {Blankertz, B. and Tomioka, R. and Lemm, S. and Kawanabe, M. and M{\"u}ller, K.-R.},
+  journal = {IEEE Signal Processing Magazine},
+  volume  = {25},
+  number  = {1},
+  pages   = {41--56},
+  year    = {2008},
+  doi     = {10.1109/MSP.2008.4408441},
+  note      = {doi: 10.1109/MSP.2008.4408441},
+  r-id    = {R-46},
+  file    = {refs/method/R-46__Blankertz__2008__optimizing-spatial-filters.pdf}
+}
+
+@inproceedings{guo2017calibration,
+  title     = {{On Calibration of Modern Neural Networks}},
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2017},
+  note      = {arXiv:1706.04599},
+  r-id      = {R-47},
+  file      = {refs/method/R-47__Guo__2017__calibration-of-modern-neural-networks.pdf}
+}
+
+% ------------------------- counter-evidence ---------------------------
+@article{kim2026capable,
+  title   = {{Capable language models can outgrow the benefits of collaboration}},
+  author  = {Kim, Y. B. and others},
+  journal = {Nature Machine Intelligence},
+  volume  = {8},
+  number  = {7},
+  pages   = {1157--1172},
+  year    = {2026},
+  doi     = {10.1038/s42256-026-01268-y},
+  note      = {doi: 10.1038/s42256-026-01268-y},
+  r-id    = {R-02},
+  file    = {refs/challenge/R-02__Kim__2026__capable-LMs-outgrow-collaboration.pdf}
+}
+
+
+% ------------------ EEG baselines: parameter-count sources (2026-11-17) ----
+@inproceedings{jiang2024labram,
+  title     = {{{LaBraM}: Large Brain Model for Learning Generic Representations with Tremendous {EEG} Data in {BCI}}},
+  author    = {Jiang, Wei-Bang and Zhao, Li-Ming and Lu, Bao-Liang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  note      = {arXiv:2405.18765},
+  r-id      = {R-49},
+  file      = {refs/neighbor/R-49__Jiang__2024__LaBraM.pdf}
+}
+
+@inproceedings{yang2023biot,
+  title     = {{{BIOT}: Cross-data Biosignal Learning in the Wild}},
+  author    = {Yang, Chaoqi and Westover, M. Brandon and Sun, Jimeng},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  note      = {arXiv:2305.10351},
+  r-id      = {R-50},
+  file      = {refs/neighbor/R-50__Yang__2023__BIOT.pdf}
+}
+
+@inproceedings{wang2024eegpt,
+  title     = {{{EEGPT}: Pretrained Transformer for Universal and Reliable Representation of {EEG} Signals}},
+  author    = {Wang, Guangyu and Liu, Wenchao and others},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  r-id      = {R-51},
+  file      = {refs/neighbor/R-51__Wang__2024__EEGPT.pdf}
+}
+
+@inproceedings{wang2025cbramod,
+  title     = {{{CBraMod}: A Criss-Cross Brain Foundation Model for {EEG} Decoding}},
+  author    = {Wang, Jiquan and others},
+  author-full = {Wang, Jiquan and Zhao, Sha and Luo, Zhiling and Zhou, Yangxuan and Jiang, Haiteng and Li, Shijian and Li, Tao and Pan, Gang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {arXiv:2412.07236},
+  r-id      = {R-52},
+  file      = {refs/neighbor/R-52__Wang__2025__CBraMod.pdf}
+}
+
+@misc{zhou2025csbrain,
+  title  = {{{CSBrain}: A Cross-scale Spatiotemporal Brain Foundation Model for {EEG} Decoding}},
+  author = {Zhou, Yuchen and others},
+  author-full = {Zhou, Yuchen and Wu, Jiamin and Ren, Zichen and Yao, Zhouheng and Lu, Weiheng and Peng, Kunyu and Zheng, Qihao and Song, Chunfeng and Ouyang, Wanli and Gou, Chao},
+  year   = {2025},
+  note   = {arXiv:2506.23075},
+  r-id   = {R-53},
+  file   = {refs/neighbor/R-53__Zhou__2025__CSBrain.pdf}
+}
+
+@misc{elouahidi2025reve,
+  title  = {{{REVE}: A Foundation Model for {EEG} Adapting to Any Setup with Large-Scale Pretraining on 25,000 Subjects}},
+  author = {El Ouahidi, Yassine and others},
+  author-full = {El Ouahidi, Yassine and Lys, Jonathan and Th{\"o}lke, Philipp and Farrugia, Nicolas and Pasdeloup, Bastien and Gripon, Vincent and Jerbi, Karim and Lioi, Giulia},
+  year   = {2025},
+  note   = {arXiv:2510.21585},
+  r-id   = {R-54},
+  file   = {refs/neighbor/R-54__ElOuahidi__2025__REVE.pdf}
+}
+
+@inproceedings{jiang2025neurolm,
+  title     = {{{NeuroLM}: A Universal Multi-task Foundation Model for Bridging the Gap
+               between Language and {EEG} Signals}},
+  author    = {Jiang, Wei-Bang and Wang, Yansen and Lu, Bao-Liang and Li, Dongsheng},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {arXiv:2409.00101},
+  r-id      = {R-16},
+  file      = {refs/neighbor/R-16__Jiang__2025__NeuroLM-universal-multi-task-foundation-model.pdf}
+}
+
+% ---------------------------- intro citations (2026-11-25) ------------
+@article{zheng2017seed,
+  title     = {{Identifying Stable Patterns over Time for Emotion Recognition from {EEG}}},
+  author    = {Zheng, Wei-Long and Zhu, Jia-Yi and Lu, Bao-Liang},
+  journal   = {IEEE Transactions on Affective Computing},
+  volume    = {10},
+  number    = {3},
+  pages     = {417--429},
+  year      = {2019},
+  note      = {doi: 10.1109/TAFFC.2017.2712143},
+  arxiv       = {arXiv:1601.02197},
+  doi       = {10.1109/TAFFC.2017.2712143},
+  r-id      = {R-55},
+  file      = {refs/prior/R-55__Zheng__2017__SEED-stable-patterns-emotion-EEG.pdf}
+}
+
+@article{obeid2016tuh,
+  title   = {{The Temple University Hospital {EEG} Data Corpus}},
+  author  = {Obeid, Iyad and Picone, Joseph},
+  journal = {Frontiers in Neuroscience},
+  volume  = {10},
+  pages   = {196},
+  year    = {2016},
+  doi     = {10.3389/fnins.2016.00196},
+  note      = {doi: 10.3389/fnins.2016.00196},
+  r-id    = {R-56},
+  file    = {refs/method/R-56__Obeid__2016__TUH-EEG-corpus.pdf}
+}
+
+@article{kostas2021bendr,
+  title   = {{{BENDR}: Using Transformers and a Contrastive Self-Supervised Learning Task
+             to Learn from Massive Amounts of {EEG} Data}},
+  author  = {Kostas, Demetres and Aroca-Ouellette, St{'e}phane and Rudzicz, Frank},
+  journal = {Frontiers in Human Neuroscience},
+  volume  = {15},
+  pages   = {684936},
+  year    = {2021},
+  note      = {doi: 10.3389/fnhum.2021.653659},
+  arxiv       = {arXiv:2101.12037},
+  doi       = {10.3389/fnhum.2021.653659},
+  r-id    = {R-57},
+  file    = {refs/neighbor/R-57__Kostas__2021__BENDR.pdf}
+}
+
+@article{demir2022eegnext,
+  title   = {{{EEG-NeXt}: A Modernized {ConvNet} for the Classification of Cognitive Activity
+             from {EEG}}},
+  author  = {Demir, Andac and Khalil, Iya and Kiziltan, Bulent},
+  journal = {arXiv preprint arXiv:2212.04951},
+  year    = {2022},
+  r-id    = {R-58},
+  file    = {refs/method/R-58__Demir__2022__EEG-NeXt.pdf}
+}
+
+@article{lu2024aiscientist,
+  title   = {{The {AI} Scientist: Towards Fully Automated Open-Ended Scientific Discovery}},
+  author  = {Lu, Chris and Lu, Cong and Lange, Robert Tjarko and Foerster, Jakob and
+             Clune, Jeff and Ha, David},
+  journal = {arXiv preprint arXiv:2408.06292},
+  year    = {2024},
+  r-id    = {R-59},
+  file    = {refs/neighbor/R-59__Lu__2024__AI-Scientist.pdf}
+}
+
+@article{bran2023chemcrow,
+  title   = {{Augmenting Large Language Models with Chemistry Tools}},
+  author  = {Bran, Andres M. and Cox, Sam and Schilter, Oliver and Baldassari, Carlo and
+             White, Andrew D. and Schwaller, Philippe},
+  journal = {Nature Machine Intelligence},
+  volume  = {6},
+  pages   = {525--535},
+  year    = {2024},
+  doi     = {10.1038/s42256-024-00832-8},
+  note      = {doi: 10.1038/s42256-024-00832-8},
+  arxiv       = {arXiv:2304.05376},
+  r-id    = {R-60},
+  file    = {refs/neighbor/R-60__Bran__2023__ChemCrow.pdf}
+}
+
+@inproceedings{yang2024sweagent,
+  title     = {{{SWE-agent}: Agent-Computer Interfaces Enable Automated Software Engineering}},
+  author    = {Yang, John and Jimenez, Carlos E. and others},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  note      = {arXiv:2405.15793},
+  r-id      = {R-61},
+  file      = {refs/neighbor/R-61__Yang__2024__SWE-agent.pdf}
+}
+
+@article{congedo2017riemannian,
+  title   = {{Riemannian Geometry for {EEG}-based Brain-Computer Interfaces; a Primer and a Review}},
+  author  = {Congedo, Marco and Barachant, Alexandre and Bhatia, Rajendra},
+  journal = {Brain-Computer Interfaces},
+  volume  = {4},
+  number  = {3},
+  pages   = {155--174},
+  year    = {2017},
+  note      = {doi: 10.1080/2326263X.2017.1297192},
+  hal       = {HAL:hal-01570120},
+  doi       = {10.1080/2326263X.2017.1297192},
+  r-id    = {R-62},
+  file    = {refs/method/R-62__Congedo__2017__Riemannian-geometry-BCI-primer-review.pdf}
+}
+
+@article{cui2023neurogpt,
+  title   = {{{Neuro-GPT}: Towards A Foundation Model for {EEG}}},
+  author  = {Cui, Wenhui and others},
+  author-full = {Cui, Wenhui and Jeong, Woojae and Th{\"o}lke, Philipp and Medani, Takfarinas and Jerbi, Karim and Joshi, Anand A. and Leahy, Richard M.},
+  journal = {arXiv preprint arXiv:2311.03764},
+  year    = {2023},
+  r-id    = {R-63},
+  file    = {refs/neighbor/R-63__Cui__2023__Neuro-GPT.pdf}
+}
+
+@article{pfurtscheller1999erd,
+  title   = {{Event-related {EEG/MEG} synchronization and desynchronization: basic principles}},
+  author  = {Pfurtscheller, Gert and Lopes da Silva, Fernando H.},
+  journal = {Clinical Neurophysiology},
+  volume  = {110},
+  number  = {11},
+  pages   = {1842--1857},
+  year    = {1999},
+  doi     = {10.1016/S1388-2457(99)00141-8},
+  note      = {doi: 10.1016/S1388-2457(99)00141-8},
+  r-id    = {R-43},
+  file    = {refs/prior/R-43__Pfurtscheller__1999__ERD-ERS-basic-principles.pdf}
+}
+
+@article{chevallier2024moabb,
+  title   = {{The Largest {EEG}-based {BCI} Reproducibility Study for Open Science: the {MOABB} Benchmark}},
+  author  = {Chevallier, Sylvain and others},
+  journal = {arXiv preprint arXiv:2404.15319},
+  year    = {2024},
+  r-id    = {R-19},
+  file    = {refs/method/R-19__Chevallier__2024__MOABB-benchmark.pdf}
+}
+
+@article{cemri2025mast,
+  title   = {{Why Do Multi-Agent {LLM} Systems Fail?}},
+  author  = {Cemri, Mert and others},
+  journal = {arXiv preprint arXiv:2503.13657},
+  year    = {2025},
+  r-id    = {R-11},
+  file    = {refs/behavior/R-11__Cemri__2025__MAST-multi-agent-failure-taxonomy.pdf}
+}
+
+@article{huang2024selfcorrect,
+  title   = {{Large Language Models Cannot Self-Correct Reasoning Yet}},
+  author  = {Huang, Jie and others},
+  author-full = {Huang, Jie and Chen, Xinyun and Mishra, Swaroop and Zheng, Huaixiu Steven and Yu, Adams Wei and Song, Xinying and Zhou, Denny},
+  journal = {arXiv preprint arXiv:2310.01798},
+  year    = {2024},
+  r-id    = {R-26},
+  file    = {refs/behavior/R-26__Huang__2024__LLMs-cannot-self-correct.pdf}
+}
+
+@article{gennatas2020eaml,
+  title   = {{Expert-Augmented Machine Learning}},
+  author  = {Gennatas, Efstathios D. and Friedman, Jerome H. and Ungar, Lyle H. and
+             Pirracchio, Romain and Eaton, Eric and Reichmann, Lara and Interian, Yannet and
+             Luna, Jos{\'e} Marcio and Simone, Charles B. and others},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {117},
+  number  = {9},
+  pages   = {4571--4577},
+  year    = {2020},
+  note      = {doi: 10.1073/pnas.1906831117},
+  arxiv       = {arXiv:1903.09731},
+  doi       = {10.1073/pnas.1906831117},
+  r-id    = {R-22},
+  file    = {refs/method/R-22__Gennatas__2020__Expert-augmented-machine-learning.pdf}
+}
+
+@article{barbaste2025rethinking,
+  title   = {{Rethinking Generalized {BCIs}: Benchmarking 340,000+ Unique Algorithmic
+             Configurations for {EEG} Mental Command Decoding}},
+  author  = {Barbaste, Paul and Oullier, Olivier and Vasques, Xavier},
+  journal = {arXiv preprint arXiv:2512.02978},
+  year    = {2025},
+  r-id    = {R-35},
+  file    = {refs/method/R-35__Barbaste__2025__Rethinking-generalized-BCI-340k-configurations.pdf}
+}
+
+@article{ghaffarzadeh2025llm,
+  title   = {{Large Language Models versus Classical Machine Learning Prediction
+             using High-dimensional Tabular Data}},
+  author  = {Ghaffarzadeh-Esfahani, Mohammadreza and others},
+  journal = {Scientific Reports},
+  year    = {2025},
+  doi     = {10.1038/s41598-025-26705-7},
+  note      = {doi: 10.1038/s41598-025-26705-7},
+  r-id    = {R-36},
+  file    = {refs/challenge/R-36__Ghaffarzadeh-Esfahani__2025__LLM-vs-classical-ML-COVID-mortality.pdf}
+}
+
+@article{he2020euclidean,
+  title   = {{Transfer Learning for Brain-Computer Interfaces: A {Euclidean} Space Data
+             Alignment Approach}},
+  author  = {He, He and Wu, Dongrui},
+  journal = {IEEE Transactions on Biomedical Engineering},
+  volume  = {67},
+  number  = {2},
+  pages   = {399--410},
+  year    = {2020},
+  note      = {doi: 10.1109/TBME.2019.2913914},
+  arxiv       = {arXiv:1808.05464},
+  doi       = {10.1109/TBME.2019.2913914},
+  r-id    = {R-64},
+  file    = {refs/method/R-64__He__2020__Euclidean-space-data-alignment.pdf}
+}
+
+@article{pedregosa2011sklearn,
+  title   = {{Scikit-learn: Machine Learning in {Python}}},
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and others},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011},
+  r-id    = {R-65},
+  file    = {refs/method/R-65__Pedregosa__2011__scikit-learn.pdf}
+}
+
+@article{chapman2025sleepbands,
+  title   = {{Sex Differences in Electrical Activity of the Brain during Sleep: a Systematic Review}},
+  author  = {Chapman, Julia and others},
+  journal = {BioMedical Engineering OnLine},
+  volume  = {24},
+  pages   = {33},
+  year    = {2025},
+  doi     = {10.1186/s12938-025-01354-z},
+  note      = {doi: 10.1186/s12938-025-01354-z},
+  r-id    = {R-66},
+  file    = {refs/prior/R-66__Chapman__2025__sleep-EEG-frequency-bands.pdf}
+}
+
+@article{pfurtscheller2006mu,
+  title   = {{Mu rhythm (de)synchronization and {EEG} single-trial classification of different
+             motor imagery tasks}},
+  author  = {Pfurtscheller, Gert and Brunner, Clemens and Schl{\"o}gl, Alois and
+             Lopes da Silva, Fernando H.},
+  journal = {NeuroImage},
+  volume  = {31},
+  number  = {1},
+  pages   = {153--159},
+  year    = {2006},
+  doi     = {10.1016/j.neuroimage.2005.12.003},
+  note      = {doi: 10.1016/j.neuroimage.2005.12.003},
+  r-id    = {R-44},
+  file    = {refs/prior/R-44__Pfurtscheller__2006__mu-rhythm-single-trial-MI.pdf}
+}
+
+@article{gramfort2013mne,
+  title   = {{{MEG} and {EEG} Data Analysis with {MNE-Python}}},
+  author  = {Gramfort, Alexandre and others},
+  author-full = {Gramfort, Alexandre and Luessi, Martin and Larson, Eric and Engemann, Denis A. and Strohmeier, Daniel and Brodbeck, Christian and Goj, Roman and Jas, Mainak and Brooks, Teon and Parkkonen, Lauri and H{\"a}m{\"a}l{\"a}inen, Matti},
+  journal = {Frontiers in Neuroscience},
+  volume  = {7},
+  pages   = {267},
+  year    = {2013},
+  doi     = {10.3389/fnins.2013.00267},
+  note      = {doi: 10.3389/fnins.2013.00267},
+  r-id    = {R-67},
+  file    = {refs/method/R-67__Gramfort__2013__MNE-Python.pdf}
+}
+
+@inproceedings{sun2016coral,
+  title     = {{Return of Frustratingly Easy Domain Adaptation}},
+  author    = {Sun, Baochen and Feng, Jiashi and Saenko, Kate},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  year      = {2016},
+  note      = {doi: 10.1609/aaai.v30i1.10306},
+  arxiv       = {arXiv:1511.05547},
+  doi       = {10.1609/aaai.v30i1.10306},
+  r-id      = {R-68},
+  file      = {refs/method/R-68__Sun__2016__CORAL-domain-adaptation.pdf}
+}
+
+@misc{brunner2008bcic,
+  title     = {{{BCI Competition 2008 -- Graz data set A}}},
+  author    = {Brunner, Clemens and Leeb, Robert and M{\"u}ller-Putz, Gernot and Schl{\"o}gl, Alois and Pfurtscheller, Gert},
+  year      = {2008},
+  note      = {{Graz University of Technology, dataset description}},
+  r-id      = {R-69},
+  file      = {refs/prior/R-69__Brunner__2008__BCI-competition-IV-Graz-A.pdf}
+}
+
+@article{vandijk2022tdbrain,
+  title   = {{The two decades brainclinics research archive for insights in neurophysiology (TDBRAIN) database}},
+  author  = {van Dijk, Hanneke and van Wingen, Guido and van Ruth, Rosalinde and Denys, Damiaan and Olbrich, Sebastian and Arns, Martijn},
+  journal = {Scientific Data},
+  volume  = {9},
+  pages   = {333},
+  year    = {2022},
+  doi     = {10.1038/s41597-022-01409-z},
+  note      = {doi: 10.1038/s41597-022-01409-z},
+  r-id    = {R-70},
+  file    = {refs/prior/R-70__vanDijk__2022__TDBRAIN-database.pdf}
+}
+
+@article{miltiadous2023adftd,
+  title   = {{A Dataset of Scalp {EEG} Recordings of {Alzheimer}'s Disease, Frontotemporal Dementia and Healthy Subjects from Routine {EEG}}},
+  author  = {Miltiadous, Andreas and Tzimourta, Katerina D. and Afrantou, Theodora and Ioannidis, Panagiotis and Grigoriadis, Nikolaos and others},
+  journal = {Data},
+  volume  = {8},
+  number  = {6},
+  pages   = {95},
+  year    = {2023},
+  doi     = {10.3390/data8060095},
+  note      = {doi: 10.3390/data8060095},
+  r-id    = {R-71},
+  file    = {refs/prior/R-71__Miltiadous__2023__ADFTD-dataset.pdf}
+}
+
+@article{zyma2019mentalarithmetic,
+  title   = {{Electroencephalograms during Mental Arithmetic Task Performance}},
+  author  = {Zyma, Igor and others},
+  author-full = {Zyma, Igor and Tukaev, Sergii and Seleznov, Ivan and Kiyono, Ken and Popov, Anton and Chernykh, Mariia and Shpenkov, Oleksii},
+  journal = {Data},
+  volume  = {4},
+  number  = {1},
+  pages   = {14},
+  year    = {2019},
+  doi     = {10.3390/data4010014},
+  note      = {doi: 10.3390/data4010014},
+  r-id    = {R-72},
+  file    = {refs/prior/R-72__Zyma__2019__mental-arithmetic-EEG.pdf}
+}
+
+@inproceedings{vonweltin2018slowing,
+  title     = {{Electroencephalographic Slowing: A Primary Source of Error in Automatic Seizure Detection}},
+  author    = {von Weltin, Eva and others},
+  author-full = {von Weltin, Eva and Ahsan, Tameem and Shah, Vinit and Jamshed, Delower and Golmohammadi, Meysam and Obeid, Iyad and Picone, Joseph},
+  booktitle = {IEEE Signal Processing in Medicine and Biology Symposium (SPMB)},
+  year      = {2018},
+  note      = {doi: 10.1109/SPMB.2017.8257018},
+  doi       = {10.1109/SPMB.2017.8257018},
+  r-id      = {R-73},
+  file      = {refs/prior/R-73__vonWeltin__2018__TUSL-EEG-slowing.pdf}
+}
+
+@article{lawhern2018eegnet,
+  title   = {{{EEGNet}: A Compact Convolutional Neural Network for {EEG}-based Brain-Computer Interfaces}},
+  author  = {Lawhern, Vernon J. and Solon, Amelia J. and Waytowich, Nicholas R. and Gordon, Stephen M. and Hung, Chou P. and Lance, Brent J.},
+  journal = {Journal of Neural Engineering},
+  volume  = {15},
+  number  = {5},
+  pages   = {056013},
+  year    = {2018},
+  doi     = {10.1088/1741-2552/aace8c},
+  note      = {doi: 10.1088/1741-2552/aace8c},
+  r-id    = {R-74},
+  file    = {refs/method/R-74__Lawhern__2018__EEGNet.pdf}
+}
+
+@article{schirrmeister2017eegcnn,
+  title   = {{Deep learning with convolutional neural networks for {EEG} decoding and visualization}},
+  author  = {Schirrmeister, Robin Tibor and others},
+  author-full = {Schirrmeister, Robin Tibor and Springenberg, Jost Tobias and Fiederer, Lukas Dominique Josef and Glasstetter, Martin and Eggensperger, Katharina and Tangermann, Michael and Hutter, Frank and Burgard, Wolfram and Ball, Tonio},
+  journal = {Human Brain Mapping},
+  volume  = {38},
+  number  = {11},
+  pages   = {5391--5420},
+  year    = {2017},
+  doi     = {10.1002/hbm.23730},
+  note      = {doi: 10.1002/hbm.23730},
+  r-id    = {R-75},
+  file    = {refs/method/R-75__Schirrmeister__2017__deep-CNN-EEG.pdf}
+}
+
+@article{yang2023contrawr,
+  title   = {{Self-supervised {EEG} Representation Learning for Automatic Sleep Staging}},
+  author  = {Yang, Chaoqi and Xiao, Danica and Westover, M. Brandon and Sun, Jimeng},
+  journal = {JMIR AI},
+  year    = {2023},
+  note      = {doi: 10.2196/46769},
+  arxiv       = {arXiv:2110.15278},
+  doi       = {10.2196/46769},
+  r-id    = {R-76},
+  file    = {refs/method/R-76__Yang__2023__ContraWR-sleep.pdf}
+}
+
+@article{efron1979bootstrap,
+  title   = {{Bootstrap Methods: Another Look at the Jackknife}},
+  author  = {Efron, Bradley},
+  journal = {The Annals of Statistics},
+  volume  = {7},
+  number  = {1},
+  pages   = {1--26},
+  year    = {1979},
+  note      = {doi: 10.1214/aos/1176344552},
+  doi       = {10.1214/aos/1176344552},
+  r-id    = {R-77},
+  file    = {refs/method/R-77__Efron__1979__bootstrap.pdf}
+}
+
+@article{grandini2020metrics,
+  title   = {{Metrics for Multi-Class Classification: an Overview}},
+  author  = {Grandini, Margherita and Bagli, Enrico and Visani, Giorgio},
+  journal = {arXiv preprint arXiv:2008.05756},
+  year    = {2020},
+  r-id    = {R-78},
+  file    = {refs/method/R-78__Grandini__2020__metrics-multi-class.pdf}
+}
+
+@article{viera2005kappa,
+  title   = {{Understanding Interobserver Agreement: The Kappa Statistic}},
+  author  = {Viera, Anthony J. and Garrett, Joanne M.},
+  journal = {Family Medicine},
+  volume  = {37},
+  number  = {5},
+  pages   = {360--363},
+  year    = {2005},
+  r-id    = {R-79},
+  file    = {refs/method/R-79__Viera__2005__kappa-interobserver.pdf}
+}
+
+@article{song2021sttransformer,
+  title   = {{Transformer-based Spatial-Temporal Feature Learning for {EEG} Decoding}},
+  author  = {Song, Yonghao and Jia, Xueyu and Yang, Lie and Xie, Longhan},
+  journal = {arXiv preprint arXiv:2106.11170},
+  year    = {2021},
+  r-id    = {R-80},
+  file    = {refs/method/R-80__Song__2021__ST-Transformer.pdf}
+}
+
+@article{song2023eegconformer,
+  title   = {{{EEG} Conformer: Convolutional Transformer for {EEG} Decoding and Visualization}},
+  author  = {Song, Yonghao and Zheng, Qingqing and Liu, Bingchuan and Gao, Xiaorong},
+  journal = {IEEE Transactions on Neural Systems and Rehabilitation Engineering},
+  volume  = {31},
+  pages   = {710--719},
+  year    = {2023},
+  doi     = {10.1109/TNSRE.2022.3230250},
+  note      = {doi: 10.1109/TNSRE.2022.3230250},
+  r-id    = {R-81},
+  file    = {refs/method/R-81__Song__2023__EEGConformer.pdf}
+}
+
+@article{hanley1982roc,
+  title   = {{The Meaning and Use of the Area under a Receiver Operating Characteristic ({ROC}) Curve}},
+  author  = {Hanley, James A. and McNeil, Barbara J.},
+  journal = {Radiology},
+  volume  = {143},
+  number  = {1},
+  pages   = {29--36},
+  year    = {1982},
+  doi     = {10.1148/radiology.143.1.7063747},
+  note      = {doi: 10.1148/radiology.143.1.7063747},
+  r-id    = {R-82},
+  file    = {refs/method/R-82__Hanley__1982__ROC-AUC.pdf}
+}
+
+@article{li2022ffcl,
+  title   = {{Motor imagery {EEG} classification algorithm based on {CNN-LSTM} feature fusion network}},
+  author  = {Li, Hongli and Ding, Man and Zhang, Rui and Xiu, Chunbo},
+  journal = {Biomedical Signal Processing and Control},
+  volume  = {72},
+  pages   = {103342},
+  year    = {2022},
+  doi     = {10.1016/j.bspc.2021.103342},
+  note      = {doi: 10.1016/j.bspc.2021.103342},
+  r-id    = {R-83},
+  file    = {refs/method/R-83__Li__2022__FFCL-CNN-LSTM.pdf}
+}
+
+@article{jing2023sparcnet,
+  title   = {{Development of Expert-Level Classification of Seizures and Rhythmic and Periodic Patterns During {EEG} Interpretation}},
+  author  = {Jing, Jin and Ge, Wendong and Hong, Shenda and Fernandes, Marta Bento and Lin, Zhen and Yang, Chaoqi and An, Sungtae and Struck, Aaron F. and Herlopian, Aline and Karakis, Ioannis and others},
+  journal = {Neurology},
+  volume  = {100},
+  pages   = {e1750--e1762},
+  year    = {2023},
+  doi     = {10.1212/WNL.0000000000207127},
+  note      = {doi: 10.1212/WNL.0000000000207127},
+  r-id    = {R-84},
+  file    = {refs/method/R-84__Jing__2023__SPaRCNet.pdf}
+}
+
+@misc{physionet2026hmc,
+  title     = {{The Haaglanden Medisch Centrum ({HMC}) sleep staging database}},
+  author    = {{PhysioNet}},
+  year      = {2021},
+  publisher = {PhysioNet},
+  doi       = {10.13026/t79q-fr32},
+  note      = {Accessed 2026-11-26; doi: 10.13026/t79q-fr32},
+  r-id      = {R-85},
+  file      = {refs/prior/R-85__PhysioNet__2026__HMC-sleep-staging-snapshot.pdf}
+}
+

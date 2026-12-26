@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "predictions_summary.v1.schema.json",
+  "title": "Predictions summary（评审员可见的逐 trial 预测摘要）",
+  "$comment": "权威：docs/analagent/15a-protocol-spec.md §3.2 / §3.4。铁律：本文件**不含任何真值键**（y_true/label/gt/correct…），由 propertyNames 在每层拒掉；additionalProperties:false 同时使 `predictions` 键无处可放（§3.3 L-a 结构锁）。采样必须可由 sampling.seed + rule 重算（§3.4 纪律 4 / 检查脚本 A6）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "arm_id",
+    "decision_rule_source",
+    "source",
+    "counts",
+    "pred_distribution",
+    "confidence",
+    "sample",
+    "sampling",
+    "metrics_ref",
+    "box_tokens",
+    "caveats"
+  ],
+  "properties": {
+    "schema": {
+      "const": "predictions_summary/v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "arm_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_rule_source": {
+      "enum": [
+        "rule_library",
+        "frozen_primitives",
+        "llm_direct",
+        "none"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "n_lines"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "predictions\\.jsonl$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "n_lines": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_total",
+        "n_decided",
+        "n_undecided",
+        "by_fold",
+        "by_subject"
+      ],
+      "properties": {
+        "n_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_decided": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_undecided": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_fold": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "n",
+              "n_decided"
+            ],
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_decided": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "by_subject": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "subject_id",
+              "n",
+              "n_decided"
+            ],
+            "properties": {
+              "subject_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n_decided": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "pred_distribution": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "required": [
+        "undecided"
+      ],
+      "properties": {
+        "undecided": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edges",
+        "counts",
+        "mean_by_bin",
+        "overall"
+      ],
+      "properties": {
+        "edges": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "mean_by_bin": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "overall": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mean",
+            "p50",
+            "p95"
+          ],
+          "properties": {
+            "mean": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "p50": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "p95": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "sample": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line_no",
+          "trial_uid",
+          "y_pred",
+          "confidence"
+        ],
+        "properties": {
+          "line_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "trial_uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "y_pred": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence_ref": {
+            "$ref": "#/$defs/evidencePointer"
+          }
+        }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "seed",
+        "k_target",
+        "k_achieved",
+        "strata",
+        "sample_sha256"
+      ],
+      "properties": {
+        "rule": {
+          "const": "stratified_deterministic/v1"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "k_target": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "k_achieved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strata": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stratum_id",
+              "n_stratum",
+              "k"
+            ],
+            "properties": {
+              "stratum_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "n_stratum": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "k": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "sample_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "metrics_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "const": "metrics.json",
+          "description": "只允许单 run 的 metrics.json（过程/成本/失败层）。跨 run 指标归 experiments/<exp>/analysis/（03 §5.1bis，B2）"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "box_tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "tokenizer_id",
+        "count_method"
+      ],
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1200
+        },
+        "tokenizer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count_method": {
+          "enum": [
+            "tokenizer",
+            "estimator"
+          ]
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "gt_withheld",
+          "sample_reduced_for_cap",
+          "confidence_bins_default"
+        ]
+      },
+      "contains": {
+        "const": "gt_withheld"
+      },
+      "minContains": 1
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/noTruthKeys"
+    }
+  ],
+  "$defs": {
+    "noTruthKeys": {
+      "propertyNames": {
+        "not": {
+          "pattern": "^(y_true|label|labels|gt|truth|correct|is_correct)$"
+        }
+      }
+    },
+    "evidencePointer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ptr_id",
+        "path",
+        "line_start",
+        "line_end",
+        "kind",
+        "tokens"
+      ],
+      "properties": {
+        "ptr_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "(^|/)(predictions\\.jsonl|splits\\.json)$"
+          },
+          "description": "仓库相对路径或 runs/<run_id>/ 相对路径；不得指向逐 trial 预测或划分文件"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "artifact",
+            "report",
+            "metrics",
+            "verdict",
+            "trace",
+            "calibration"
+          ]
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    }
+  }
+}

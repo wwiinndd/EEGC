@@ -1,0 +1,25 @@
+{
+  "name": "@analagent/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "analagent": "./bin/analagent.js"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./runner": "./lib/runner.js",
+    "./ndjson": "./lib/ndjson.js",
+    "./vote": "./lib/vote.js",
+    "./roles": "./lib/roles.js",
+    "./asset": "./lib/asset.js"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.5",
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.5 <0.3.0"
+  }
+}

@@ -1,0 +1,87 @@
+# K0 · 先验规则库（初始冻结版）
+# 冻结日期：2026-10-18　｜　状态：K0（未正式冻结，待用户确认）
+# 规范：docs/analagent/18-prior-knowledge.md
+# ⚠️ 本文件**不是**最终 rule_library；它是 K0 的候选稿，待审后移入独立 git 域。
+schema: prior_rules/v1
+k_version: K0
+frozen_at: null          # 待用户确认后填写
+provenance_flow: rules/sources/provenance_flow.json
+
+rules:
+  # ── 定义类（无争议，纯方向/量纲） ──
+  - id: PR-001
+    from_candidate: C-003
+    statement: "ERD 指某频段功率相对参考区间**下降**；ERS 指**上升**"
+    provenance: "R-43 Pfurtscheller & Lopes da Silva 1999, Fig.3 图注"
+    evidence_grade: "【检索·全文】"
+    params:
+      erd_direction: {value: decrease, source: prior, fixed: true}
+      ers_direction: {value: increase, source: prior, fixed: true}
+    applies_when: {task_family: eeg_decode}
+
+  - id: PR-002
+    from_candidate: C-004
+    statement: "ERD/ERS 的量以**参考（基线）区间功率的百分比**表示"
+    provenance: "R-43, §2 方法（p.1846 附近）"
+    evidence_grade: "【检索·全文】"
+    params:
+      erd_unit: {value: percent_of_reference_power, source: prior, fixed: true}
+    applies_when: {task_family: eeg_decode}
+    note: "这是 drop_ratio 的**量纲定义**——先验给'怎么算'，不给'阈值多少'"
+
+  # ── 频段类（区间化，避免与文献冲突） ──
+  - id: PR-003
+    from_candidate: C-001
+    statement: "mu 频段参考区间 7–12 Hz；beta 参考区间 13–35 Hz（可细分 low/high）"
+    provenance: "C-001 原始来源 PMC7077852（PLOS ONE 2024）；与 R-42 的 10–12/14–18 冲突见 CONFLICT-001"
+    evidence_grade: "【检索·全文】"
+    params:
+      band_mu:   {allowed_range: [7, 12],  source: prior_range,
+                  selection: {on: inner_fold, criterion: balanced_accuracy}}
+      band_beta: {value: [13, 35], source: prior, fixed: true}
+    applies_when: {task_family: eeg_decode, n_classes: 2}
+    note: "区间来自文献；**区间内的具体窄带**由训练折选。不得用数据决定'该频段是否有意义'"
+
+  - id: PR-004
+    from_candidate: C-005
+    statement: "beta（14–18 Hz）在运动/想象起始期短时 ERD，结束后转 ERS"
+    provenance: "R-42 Pfurtscheller & Neuper 2001, §II（p.1124 左栏）"
+    evidence_grade: "【检索·全文】"
+    params:
+      beta_band: {value: [14, 18], source: prior, fixed: true}
+      ers_phase: {value: post_movement, source: prior, fixed: true}
+    applies_when:
+      task_family: eeg_decode
+      n_classes: 2
+      window: "trial 窗口须含运动后段，否则 ERS 不可用"
+    note: "与 PR-003 的 beta 区间**独立存在**（band_source=R-42），见 CONFLICT-001"
+
+  # ── 现象关联类 ──
+  - id: PR-005
+    from_candidate: C-002
+    statement: "运动想象期间 mu 功率下降（ERD）；想象结束后 high beta 上升（ERS）"
+    provenance: "C-001 原始来源 PMC7077852, Results 节"
+    evidence_grade: "【检索·全文】"
+    params:
+      erd_band: {value: [7, 12], source: prior, fixed: true}
+      ers_band: {value: [25, 35], source: prior, fixed: true}
+    applies_when:
+      task_family: eeg_decode
+      n_classes: 2
+      task: "**足部**背屈想象（该文为足部；地形以 Cz 为主）"
+    note: "⚠️ **不得**用于手部 C3/C4 侧化判据"
+
+  - id: PR-006
+    from_candidate: C-006
+    statement: "手部运动想象在**对侧**感觉运动区产生相应活动（左手想象↔右半球，右手↔左半球）"
+    provenance: "R-42, §II（p.1124 右栏）"
+    evidence_grade: "【检索·全文】"
+    screen_status: admit_conditional    # ⚠️ 原则 7 无法判定
+    params:
+      lateralization: {value: contralateral, source: prior, fixed: true}
+      roi: {value: [C3, C4], source: prior, fixed: true}
+    applies_when:
+      task_family: eeg_decode
+      n_classes: 2
+      roi_verified: false     # ⚠️ 三数据集通道名单均为 null
+    note: "⚠️ **条件入库**：规则本身成立，但映射到 SEED/FACED/BNCI 需先核实通道名单；BNCI2014-004 为双极导联"

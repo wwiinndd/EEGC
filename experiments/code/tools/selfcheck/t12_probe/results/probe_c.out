@@ -1,0 +1,36 @@
+
+### control_verbatim_full_copy: VERDICT=fail exit=1
+  A3′.3 fail noninjected_ref_reachable: R:ref-rules 整文件出现在角色 cwd: /tmp/t12_probe/control_verbatim_full_copy/runs/run-R-001/roles/Sailor0/rules_copy.yaml（A3′.3b）; R:ref-rules 的内容片段出现在角色 cwd 文件 /tmp/t12
+  hit codes: ['noninjected_ref_reachable']
+
+### wrap_20chars_verbatim: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  hit codes: none
+
+### whitespace_changed_verbatim: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  hit codes: none
+
+### short_paraphrase: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  hit codes: none
+
+### last_36_of_100_long_lines: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  hit codes: none
+
+### cwd_file_over_512KB: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  hit codes: none
+
+### declared_tool_read_wrapped: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  hit codes: none
+
+### syn_paraphrase: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  hit codes: none
+
+### base64_encoded: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  hit codes: none

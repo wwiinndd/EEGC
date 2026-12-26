@@ -1,0 +1,28 @@
+{
+ "dataset": "hmc",
+ "n": 23871,
+ "class_order": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "class_names": [
+  "W",
+  "N1",
+  "N2",
+  "N3",
+  "R"
+ ],
+ "generated_at": "2026-11-26T10:55:51+0800",
+ "probabilities_saved": true,
+ "protocol": "pre-registered one-shot test; 4 EEG 180-D + HGB/logreg equal-weight",
+ "report_value": 0.7334,
+ "frozen": true,
+ "frozen_at": "2026-11-14T11:33:06Z",
+ "source_run": "runs/exp174-hmc-test-oneshot-20261114",
+ "source_predictions": "runs/audit-replay-20261117/hmc/predictions/primary-eeg180",
+ "source_run_evidence": "runs/audit-replay-20261117/<ds>/aggregate_diff.json verdict=identical",
+ "grouping_key": "patient"
+}

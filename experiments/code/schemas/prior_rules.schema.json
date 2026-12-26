@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "prior_rules.schema.json",
+  "title": "prior_rules/v1",
+  "description": "Arm R rule library (AB-R). Candidate or frozen; params may only be prior/prior_range, never derived.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema", "rules"],
+  "properties": {
+    "schema": {"const": "prior_rules/v1"},
+    "k_version": {"type": "string"},
+    "frozen_at": {"type": ["string", "null"]},
+    "provenance_flow": {"type": "string"},
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "statement", "provenance", "evidence_grade", "params", "applies_when"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^PR-[0-9]{3}$"},
+          "from_candidate": {"type": "string"},
+          "statement": {"type": "string", "minLength": 1},
+          "provenance": {"type": "string", "minLength": 1},
+          "evidence_grade": {"type": "string", "minLength": 1},
+          "params": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "required": ["source"],
+              "properties": {
+                "source": {"enum": ["prior", "prior_range"]},
+                "value": {},
+                "fixed": {"type": "boolean"},
+                "allowed_range": {"type": "array", "items": {"type": "number"}, "minItems": 2},
+                "selection": {"type": "object"}
+              }
+            }
+          },
+          "applies_when": {"type": "object", "minProperties": 1},
+          "note": {"type": "string"}
+        }
+      }
+    }
+  }
+}

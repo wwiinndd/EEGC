@@ -1,0 +1,16 @@
+schema: candidate_space/v1
+space_id: bcic2a-4class-v1
+task_id: BCIC-IV-2a
+purpose: "BCIC-IV-2a 4 类 MI 任务空间；mu/beta ERD/ERS 先验，不含 test 调参。"
+enumerate: explicit
+bands:
+  mu: [8.0, 13.0]
+  beta: [13.0, 30.0]
+feature_families: [bandpower, csp]
+classifiers: [lda, logreg]
+plans:
+  - {id: p00, band: mu, family: bandpower, classifier: lda}
+  - {id: p01, band: beta, family: bandpower, classifier: lda}
+  - {id: p02, band: mu, family: csp, classifier: lda}
+  - {id: p03, band: beta, family: csp, classifier: lda}
+  - {id: p04, band: mu, family: csp, classifier: logreg}

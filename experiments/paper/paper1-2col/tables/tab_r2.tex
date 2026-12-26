@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.88}
+\caption{Experiments on TDBrain, ADFTD and BCIC-IV-2a. Balanced accuracy (higher is better); \textbf{bold} marks the best value in each column. ADFTD uses the same setting as Uni-NTFM; it was verified to contain 65 subjects with two classes (A/C).}
+\label{tab_r2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & TDBrain (2-class) & ADFTD$^{*}$ (2-class) & BCIC-IV-2a (4-class) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Task-specific, trained from scratch (single-task)}} \\
+SPaRCNet~\cite{jing2023sparcnet} & 0.747 & 0.713 & 0.470 \\
+EEGNet~\cite{lawhern2018eegnet} & 0.752 & 0.743 & 0.446 \\
+CNN-Transformer & 0.781 & 0.679 & 0.458 \\
+EEGConformer~\cite{song2023eegconformer} & 0.792 & 0.739 & 0.468 \\
+FFCL~\cite{li2022ffcl} & 0.790 & 0.706 & 0.451 \\
+ST-Transformer~\cite{song2021sttransformer} & 0.774 & 0.750 & 0.452 \\
+ContraWR~\cite{yang2023contrawr} & 0.802 & 0.721 & 0.468 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pretrained only, frozen linear probe (multi-task pretraining)}} \\
+NeuroLM-XL~\cite{jiang2025neurolm} & 0.763 & 0.675 & 0.519 \\
+EEGPT~\cite{wang2024eegpt} & 0.819 & 0.653 & 0.528 \\
+Uni-NTFM (linear probe)~\cite{chen2026unintfm} & 0.825 & 0.681 & 0.526 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pretrained then fine-tuned on one dataset (single-task)}} \\
+BIOT~\cite{yang2023biot} & 0.807 & 0.776 & 0.475 \\
+LaBraM~\cite{jiang2024labram} & 0.812 & 0.749 & 0.560 \\
+CBraMod~\cite{wang2025cbramod} & 0.828 & 0.764 & 0.514 \\
+CSBrain~\cite{zhou2025csbrain} & -- & -- & 0.566 \\
+REVE~\cite{elouahidi2025reve} & -- & -- & \textbf{0.640} \\
+Uni-NTFM (fine-tune)~\cite{chen2026unintfm} & 0.837 & 0.766 & 0.561 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Ours (no pretraining)}} \\
+\textbf{Ours} & \textbf{0.850} & \textbf{0.810} & 0.585 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,19 @@
+schema: candidate_space/v1
+space_id: tdbrain-2class-v1
+task_id: TDBrain
+purpose: "TDBrain 2 类（HEALTHY vs 其他诊断）任务空间；restEC，bandpower。"
+enumerate: explicit
+bands:
+  raw: null
+  delta: [1.0, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  beta: [13.0, 30.0]
+feature_families: [bandpower, bandpower5]
+classifiers: [lda, logreg]
+plans:
+  - {id: p00, band: raw, family: bandpower5, classifier: lda}
+  - {id: p01, band: raw, family: bandpower5, classifier: logreg}
+  - {id: p02, band: delta, family: bandpower, classifier: lda}
+  - {id: p03, band: alpha, family: bandpower, classifier: lda}
+  - {id: p04, band: beta, family: bandpower, classifier: lda}

@@ -1,0 +1,114 @@
+{
+  "schema": "predictions_summary/v1",
+  "run_id": "run-001",
+  "arm_id": "R",
+  "decision_rule_source": "rule_library",
+  "source": {
+    "path": "runs/run-001/predictions.jsonl",
+    "sha256": "6954fc80398244a02c97ea73d7de20427a085f02bd6675719cf935c95c36d82b",
+    "n_lines": 240
+  },
+  "counts": {
+    "n_total": 240,
+    "n_decided": 236,
+    "n_undecided": 4,
+    "by_fold": {
+      "0": {
+        "n": 120,
+        "n_decided": 118
+      },
+      "1": {
+        "n": 120,
+        "n_decided": 118
+      }
+    },
+    "by_subject": [
+      {
+        "subject_id": "sub-01",
+        "n": 60,
+        "n_decided": 59
+      },
+      {
+        "subject_id": "sub-02",
+        "n": 60,
+        "n_decided": 60
+      }
+    ]
+  },
+  "pred_distribution": {
+    "0": 120,
+    "1": 116,
+    "undecided": 4
+  },
+  "confidence": {
+    "edges": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "counts": [
+      10,
+      20,
+      40,
+      80,
+      90
+    ],
+    "mean_by_bin": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "overall": {
+      "mean": 0.66,
+      "p50": 0.71,
+      "p95": 0.93
+    }
+  },
+  "sample": [
+    {
+      "line_no": 7,
+      "trial_uid": "ds-x#sub-01/rec01/t0007",
+      "y_pred": 1,
+      "confidence": 0.82,
+      "evidence_ref": {
+        "ptr_id": "e-7",
+        "path": "runs/run-001/artifacts/sample.md",
+        "line_start": 3,
+        "line_end": 4,
+        "kind": "artifact",
+        "tokens": 44
+      }
+    }
+  ],
+  "sampling": {
+    "rule": "stratified_deterministic/v1",
+    "seed": 424242,
+    "k_target": 12,
+    "k_achieved": 12,
+    "strata": [
+      {
+        "stratum_id": "1|bin4",
+        "n_stratum": 90,
+        "k": 4
+      }
+    ],
+    "sample_sha256": "af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf"
+  },
+  "metrics_ref": {
+    "path": "metrics.json",
+    "sha256": "177a7ea3611fe6b138557deaf44941614b66c0ece1766308044c8b65c8ba2123"
+  },
+  "box_tokens": {
+    "value": 980,
+    "tokenizer_id": "dsh-token-meter/0.2",
+    "count_method": "tokenizer"
+  },
+  "caveats": [
+    "gt_withheld"
+  ]
+}

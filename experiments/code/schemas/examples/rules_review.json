@@ -1,0 +1,10 @@
+{
+  "schema": "rules_review/v1",
+  "rules_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "reviewer": "Sailor1",
+  "round": 1,
+  "verdict": "pass",
+  "criteria": [{"id": "PR-001", "status": "pass", "note": "provenance matches excerpt"}],
+  "findings": [],
+  "reviewed_at": "2026-11-05T00:00:00Z"
+}

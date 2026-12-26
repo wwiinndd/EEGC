@@ -1,0 +1,68 @@
+{
+ "schema": "predictions_evidence/v1",
+ "created_at": "2026-11-17T16:27:33+0800",
+ "script": {
+  "path": "/home/argonaut/WeeklyRepo/tools/hmc_test_oneshot.py",
+  "sha256": "adb36c885fe27809c85d06cb2cc62ac69ee5ed2dee4fafea3a8d4fd4449628f3"
+ },
+ "inputs": [
+  {
+   "path": "runs/exp106-hmc-featcache-20261113/hmc_features.npz",
+   "sha256": "ec9bd0b26a22038a0efafd80a9a43dfa5496295f9b2d6863bc66e31481297281"
+  }
+ ],
+ "classes": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "n_classes": 5,
+ "fold_convention": "1 = one-shot test (holdout test fold)",
+ "confidence_definition": "max predicted-class probability — 分类器没有自报置信度；禁止与 claims[].confidence（五档序数）混算，见 02-core-contract §3.5 规则 1",
+ "l21_compliance": "NO — 缺 meta.json / splits.json / split_digest / frozen_at 链",
+ "note": {
+  "result": "hmc_test.json",
+  "arms": [
+   "primary-eeg180",
+   "secondary-all184"
+  ]
+ },
+ "arms": [
+  {
+   "name": "primary-eeg180",
+   "n": 23871,
+   "n_subjects": 26,
+   "score_kind": "probability_predicted_class",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/hmc/predictions/primary-eeg180/predictions.jsonl",
+     "sha256": "d22a3711e88032c62f8e9342a7234443d325e9183caec92614a476fd37df16e7"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/hmc/predictions/primary-eeg180/probabilities.npz",
+     "sha256": "0be678fb7a795d20c7ab57d5c202b42610123ffe1e29426583d48c5f2a6f7f45"
+    }
+   }
+  },
+  {
+   "name": "secondary-all184",
+   "n": 23871,
+   "n_subjects": 26,
+   "score_kind": "probability_predicted_class",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/hmc/predictions/secondary-all184/predictions.jsonl",
+     "sha256": "767b6d4d9120f0d0e56029fce8811b550a091aecd50a2984f05b29591f185761"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/hmc/predictions/secondary-all184/probabilities.npz",
+     "sha256": "1d05197fd31e9697ab84a9ab6721b645f041002fe53aa03834aea7556d21acaa"
+    }
+   }
+  }
+ ]
+}

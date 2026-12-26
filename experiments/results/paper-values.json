@@ -1,0 +1,115 @@
+{
+  "schema": "paper_values/v1",
+  "source_paper": "paper1-2col / EEG-Council (2026-12-03 build)",
+  "note": "Full-precision values are the report_value fields in results/nine/<dataset>/metrics.json. The 3-decimal column is what the paper's main tables print. Protocol fields describe what the value is, not a claim that it is a held-out test score.",
+  "values": {
+    "tuab": {
+      "dataset": "TUAB",
+      "table": "tab_r1",
+      "paper_3dp": "0.846",
+      "full_precision": 0.8461,
+      "n": 2990,
+      "unit": "recording",
+      "protocol": "full 5-fold OOF (2,990 records; includes 276 official test records)",
+      "includes_official_test": true,
+      "transductive": false,
+      "caveat": "Not an official-split test-only score; the one-shot final-test value in final_numbers.yaml is 0.8356."
+    },
+    "tuev": {
+      "dataset": "TUEV",
+      "table": "tab_r1",
+      "paper_3dp": "0.674",
+      "full_precision": 0.6737,
+      "n": 112237,
+      "unit": "window",
+      "protocol": "full 5-fold OOF (112,237 windows; includes 28,305 official test windows)",
+      "includes_official_test": true,
+      "transductive": false,
+      "caveat": "Not a test-only score; the one-shot final-test value is 0.5546."
+    },
+    "seed": {
+      "dataset": "SEED",
+      "table": "tab_r1",
+      "paper_3dp": "0.791",
+      "full_precision": 0.7911,
+      "n": 675,
+      "unit": "clip",
+      "protocol": "full 5-fold OOF over 15 subjects (11 G-dev + 4 original E-test); per-subject x session z",
+      "includes_official_test": true,
+      "transductive": true,
+      "caveat": "Uses unlabelled target-session statistics (transductive); population includes the 4 E-test subjects. It is not the 11-subject G-dev value 0.7273 or the E-test-only value 0.6000."
+    },
+    "tdbrain": {
+      "dataset": "TDBrain",
+      "table": "tab_r2",
+      "paper_3dp": "0.850",
+      "full_precision": 0.8498,
+      "n": 147,
+      "unit": "subject",
+      "protocol": "fixed 70/30 development split (reused), healthy-vs-patient axis (definition A)",
+      "includes_official_test": false,
+      "transductive": false,
+      "caveat": "Development estimate, reused split; not the official MDD-vs-non-MDD axis (0.5601)."
+    },
+    "adftd": {
+      "dataset": "ADFTD",
+      "table": "tab_r2",
+      "paper_3dp": "0.810",
+      "full_precision": 0.8099,
+      "n": 65,
+      "unit": "subject",
+      "protocol": "65-subject A/C two-class LOSO (development; no held-out test)",
+      "includes_official_test": false,
+      "transductive": false,
+      "caveat": "Development LOSO; not a held-out test score and not the 88-subject three-class setting."
+    },
+    "bcic": {
+      "dataset": "BCIC-IV-2a",
+      "table": "tab_r2",
+      "paper_3dp": "0.585",
+      "full_precision": 0.5851,
+      "n": 1152,
+      "unit": "trial",
+      "protocol": "pre-registered transductive test (EA + CORAL + self-training + LDA); test reused",
+      "includes_official_test": true,
+      "transductive": true,
+      "caveat": "Transductive analysis condition, not zero-shot cross-subject."
+    },
+    "hmc": {
+      "dataset": "HMC",
+      "table": "tab_r3",
+      "paper_3dp": "0.733",
+      "full_precision": 0.7334,
+      "n": 23871,
+      "unit": "epoch",
+      "protocol": "pre-registered one-shot test (CSBrain 100/25/26 split)",
+      "includes_official_test": true,
+      "transductive": false,
+      "caveat": "One-shot test."
+    },
+    "tusl": {
+      "dataset": "TUSL",
+      "table": "tab_r3",
+      "paper_3dp": "0.763",
+      "full_precision": 0.7625,
+      "n": 299,
+      "unit": "segment",
+      "protocol": "full patient-grouped LOSO, pooled OOF (299 segments; includes 105 reserved test segments)",
+      "includes_official_test": true,
+      "transductive": false,
+      "caveat": "Pooled OOF, not a held-out test-only score."
+    },
+    "zyma": {
+      "dataset": "Workload (Zyma)",
+      "table": "tab_r3",
+      "paper_3dp": "0.769",
+      "full_precision": 0.769,
+      "n": 290,
+      "unit": "window",
+      "protocol": "pre-registered transductive test (per-subject centering + logreg); test reused",
+      "includes_official_test": true,
+      "transductive": true,
+      "caveat": "Transductive, reused test."
+    }
+  }
+}

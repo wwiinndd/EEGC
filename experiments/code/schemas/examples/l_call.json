@@ -1,0 +1,37 @@
+{
+  "schema": "l_call/v1",
+  "kind": "llm_call",
+  "call_class": "decision",
+  "seq": 0,
+  "at": "2026-11-10T12:47:23.845598+00:00",
+  "started_at": "2026-11-10T12:47:23.845598+00:00",
+  "latency_ms": 2281.8,
+  "trial_id": "sub-01:0",
+  "subject_id": "sub-01",
+  "session": "0train",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "max_tokens": 8000,
+  "prompt_manifest": {
+    "template_id": "l-direct",
+    "blocks": [
+      {"block_id": "system", "kind": "template", "source": "template:l-direct.md", "block_sha256": "571c3d418e994ffb565d2034d6cd256169c0dfaf1cb57561bf87df71af54c082"},
+      {"block_id": "representation", "kind": "representation", "source": "item:representation", "block_sha256": "7c3773d5f93cebff597c967f91ae7a08b82834165b4cbd5ce69c4bef316d1a84"}
+    ]
+  },
+  "system_sha256": "571c3d418e994ffb565d2034d6cd256169c0dfaf1cb57561bf87df71af54c082",
+  "user_sha256": "7c3773d5f93cebff597c967f91ae7a08b82834165b4cbd5ce69c4bef316d1a84",
+  "user_text": "trial_id: sub-01:0\nfeatures (18):\n- C3_delta_logpower: -2.218965\n...",
+  "response_text": "{\"y_pred\":\"left_hand\",\"confidence_label\":\"low\",\"decided\":true}",
+  "parsed": {"y_pred": "left_hand", "confidence_label": "low", "decided": true},
+  "usage": {
+    "prompt_tokens": 639,
+    "completion_tokens": 445,
+    "total_tokens": 1084,
+    "reasoning_tokens": 426,
+    "cache_hit_tokens": 384,
+    "raw": {"prompt_tokens": 639, "completion_tokens": 445, "total_tokens": 1084}
+  },
+  "tokens_unavailable": "per-block tokens 未计量（直连 API 不提供）；闭合规则不适用",
+  "error": null
+}

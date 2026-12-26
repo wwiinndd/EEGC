@@ -1,0 +1,171 @@
+% en/sections/03-method.tex  <->  zh/sections/03-method.tex
+% Write in English after the Chinese draft is approved.
+\section{Method}
+\label{sec:system}
+
+\subsection{The EEG-Council System: Analysis Team and Supervisor}
+\label{sec:composition}
+
+This section describes the structure of EEG-Council, shown in Figure~\ref{fig:asa}; the three boxes denote data and preprocessing, planning, and execution and review, respectively. The system
+consists of five agents (one Supervisor and four analysis-team roles) in two parts. The Supervisor is an independent supervisory agent:
+it monitors the system, adjusts it according to the system's behaviour, and is the
+interface for human--agent collaboration, while the human lead retains final authority.
+The analysis team has four agents. The Coordinator receives the data together with the
+Supervisor's guidance and produces an analysis plan. The Analyst executes the plan and
+produces a candidate report; knowledge collection and distillation also belong to the
+Analyst --- it drafts candidate rules from the corpus, the Evidence Auditor reviews them
+independently, and an authorized agent or the human approves and freezes the accepted version. The Evidence Auditor and the
+Method Auditor independently check the candidate result for evidential traceability and
+for methodological soundness (splits, metrics), respectively. When both auditors pass and no blocking finding is raised, an authorized agent or the human
+approves the final result; otherwise the case is sent back within the \texttt{max\_revision\_rounds}
+budget, and exhausting that budget counts as a failure.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{03-method/01.png}
+  \caption{Structure of EEG-Council. EEG-Council consists of a Supervisor and an analysis team of four
+  roles (Coordinator, Analyst, Evidence Auditor and Method Auditor). The system has three
+  stages along the data path (dashed boxes). (1) Data preprocessing: data enter the preprocessing step, to which the Supervisor
+  is connected; the preprocessed signal is passed both to the Coordinator in stage (2) and
+  to the execution stage (3). (2) Planning: the Supervisor's input and the preprocessed data
+  reach the Coordinator, which produces the analysis plan (Planning); the plan is passed to
+  stage (3). (3) Execute and review: the Analyst executes the analysis (Analyse) and produces
+  a candidate result; the Evidence Auditor and the Method Auditor review it in parallel, and
+  a Vote:AND gate combines their verdicts --- Pass emits the final result, while Fail returns
+  the case to the Analyst.}
+  \label{fig:asa}
+\end{figure}
+
+\input{tables/tab_f}
+
+\subsection{Feature Processing and Analysis Methods}
+\label{sec:analysis-methods}
+
+Figure~\ref{fig:dataflow} follows the data rather than the control flow. Data enter as a
+read-only copy and are transformed only by the frozen preprocessing primitives, which belong
+to the Supervisor and the human (Section~\ref{sec:datasets}). From that point on
+the signal itself is not modified by the agents: the analysis team only selects one plan from
+the candidate space, and execution applies the selected primitives in a fixed order --- feature
+extraction, additional processing such as normalisation or self-training, and a classifier ---
+and emits per-unit predictions. The order is fixed so that every number in a report can be
+traced back to the plan and to the primitive that produced it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\linewidth]{03-method/05.png}
+  \caption{Data flow through the system: data are preprocessed by the frozen primitives under
+  the Supervisor; the analysis team selects a plan from the candidate space; execution is
+  feature extraction, additional processing and a classifier; the output is per-unit
+  predictions.}
+  \label{fig:dataflow}
+\end{figure}
+
+The analysis team does not train deep classifiers. Its design of a method is not an open
+search: for each task, domain knowledge is first written as falsifiable hypotheses, the
+hypotheses are mapped to a candidate space, and only that space is searched.
+
+The candidate space is constructed from knowledge. A task card records the dataset's signal
+structure, its confounds and a set of falsifiable hypotheses, each carrying literature or
+domain evidence; through a hypothesis-to-space mapping the card specifies which bands,
+feature families and classifiers are admissible for testing those hypotheses. Bands come
+from ERD/ERS and rhythm studies (mu/beta for motor imagery~\cite{pfurtscheller2006mu},
+delta/sigma for sleep~\cite{chapman2025sleepbands}, frontal alpha for
+emotion~\cite{zheng2017seed}), feature families from covariance and Riemannian tangent-space
+work~\cite{congedo2017riemannian}, spatial filters from CSP~\cite{blankertz2008optimizing} and
+Euclidean alignment~\cite{he2020euclidean}, and classifiers are restricted to shallow models
+(LDA, logreg, HGB, ExtraTrees, SVM)~\cite{pedregosa2011sklearn}. The candidate space is frozen before selection
+(\texttt{spaces/<id>.yaml} with a recorded sha256; Figure~\ref{fig:space}) and is reviewed
+independently for falsifiability of the hypotheses and executability of the mapping, so every plan in the
+space traces back to a hypothesis rather than being an enumerated combination. The candidate space is not fixed once and for all: as rules and evidence evolve, the space can add or remove plans across rounds; at the start of each round the space is frozen with a recorded sha256, and selection is confined to that round's space. The test set never participates in space iteration. The result reported in this paper corresponds to the space version of its round.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.68\linewidth]{03-method/03.png}
+  \caption{From knowledge to a candidate space: the Analyst turns knowledge into falsifiable
+  hypotheses, which are mapped to a candidate space; the Evidence Auditor reviews the space,
+  and the human or an authorized agent approves it before analysis starts.}
+  \label{fig:space}
+\end{figure}
+
+Inside the candidate space every primitive follows its standard definition; we introduce no new
+estimator. Let an analysis unit be $X\in\mathbb{R}^{C\times T}$ ($C$ channels, $T$ samples) with
+label $y\in\{1,\dots,K\}$, and let $\mathcal{D}_{\mathrm{dev}}$ be the development set frozen by
+the task card.
+
+Band power is computed from the band-pass signal $x_b(t)$ in band $b$ and log-transformed:
+\begin{equation}
+\label{eq:power}
+P_b=\frac{1}{T}\sum_{t=1}^{T}x_b(t)^2,\qquad \phi_b=\log(P_b+\epsilon).
+\end{equation}
+
+Covariance and Riemannian tangent space (used by BCIC, Workload and others) project segment
+covariances onto the tangent space at a reference point:
+\begin{equation}
+\label{eq:tangent}
+\begin{aligned}
+C&=\frac{1}{T-1}XX^{\top},\\
+\operatorname{Tan}(C)&=\operatorname{vec}\!\left(\log\left(C_{\mathrm{ref}}^{-1/2}\,C\,C_{\mathrm{ref}}^{-1/2}\right)\right).
+\end{aligned}
+\end{equation}
+
+Euclidean alignment (EA) whitens every subject's covariance by a reference covariance estimated
+from unlabelled data:
+\begin{equation}
+\label{eq:ea}
+\bar C=\frac{1}{N}\sum_{i=1}^{N}C_i,\qquad
+\tilde C_i=\bar C^{-1/2}C_i\bar C^{-1/2}.
+\end{equation}
+
+Subject-wise z-scoring estimates its mean and variance only from that subject's unlabelled
+segments; no labels are used:
+\begin{equation}
+\label{eq:zscore}
+\tilde\phi=\frac{\phi-\mu_{\mathrm{subj}}}{\sigma_{\mathrm{subj}}}.
+\end{equation}
+
+The linear arm is represented by LDA (Eq.~\eqref{eq:lda}; logreg is analogous and omitted):
+\begin{equation}
+\label{eq:lda}
+\hat y=\arg\max_{k}\left(w_k^{\top}\phi+b_k\right),\qquad w_k=\Sigma^{-1}\mu_k.
+\end{equation}
+
+The task card maps the hypotheses to a finite plan set $\Pi_{\mathrm{task}}$ (Eq.~\eqref{eq:plan}); selection happens
+on dev only and is frozen together with the split once made:
+\begin{equation}
+\label{eq:plan}
+\begin{aligned}
+\Pi_{\mathrm{task}}&=\{\pi=(\mathrm{band},\mathrm{feature},\mathrm{filter},\mathrm{classifier},\theta)\},\\
+\pi^{\star}&=\arg\max_{\pi\in\Pi_{\mathrm{task}}}M_{\mathrm{dev}}(\pi),
+\end{aligned}
+\end{equation}
+where $\theta$ may only take values inside the prior range and $M_{\mathrm{dev}}$ is computed on
+$\mathcal{D}_{\mathrm{dev}}$ alone; after selection neither $\Pi_{\mathrm{task}}$ nor
+$\pi^{\star}$ changes.
+
+Selection happens inside the knowledge-defined space. The Analyst reads the task card and
+the candidate space, and may only select a plan id and fill parameters within
+\texttt{prior\_range}; it cannot add primitives, write numerical routines, or revise a
+choice after seeing evaluation results. The selection is frozen before evaluation, together
+with the split and the budget, and recorded in the run metadata. Table~\ref{tab:f} lists, for
+each dataset, the final plan: feature extraction, additional processing and classifier.
+
+
+
+\subsection{Evolution: Human--Agent Collaboration and Long-Horizon Exploration}
+\label{sec:evolution}
+
+This section describes how the system comes to work and improve autonomously, the core being
+rule-constrained control. The process has three stages (Figure~\ref{fig:stages}). In the first
+stage the human designs the full EEG-Council system and fixes the project-level rules (PRules). In the
+second stage the human and the agents collaborate on a small set of concrete tasks and
+accumulate experience and memory. In the last stage the agents explore new tasks on their own
+and optimise automatically.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.32\linewidth]{03-method/04.png}
+  \caption{Three-stage evolution: the design stage builds the system and the project-level
+  rules (PRules) by the human; the collaboration stage accumulates experience and memory on
+  concrete tasks; the long-horizon stage lets the agents explore and optimise new tasks.}
+  \label{fig:stages}
+\end{figure}

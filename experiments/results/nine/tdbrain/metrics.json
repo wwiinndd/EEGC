@@ -1,0 +1,68 @@
+{
+ "dataset": "tdbrain",
+ "report_value": 0.8498,
+ "report_protocol": "test once（固定 70/30 eval，健康 vs 患者轴）",
+ "pipeline": "5 带切空间 + bandpower(130)；tan5_bp_logreg05（train OOF 选型）",
+ "n": 147,
+ "n_groups": 147,
+ "grouping_key": "subject (147 eval subjects; one row each)",
+ "evaluation_unit": "subject",
+ "class_order": [
+  0,
+  1
+ ],
+ "class_names": [
+  "healthy",
+  "MDD"
+ ],
+ "balanced_accuracy": 0.8497610513739546,
+ "balanced_accuracy_mode": "pooled",
+ "balanced_accuracy_pooled": 0.8497610513739546,
+ "balanced_accuracy_fold_mean": 0.8497610513739546,
+ "per_fold_ba": {
+  "1": 0.8497610513739546
+ },
+ "balanced_accuracy_ci95": [
+  0.7896740169371642,
+  0.9092166501102371
+ ],
+ "balanced_accuracy_ci95_method": "group-clustered percentile bootstrap, 2000 reps, seed 20261126, 147 clusters (2000 valid)",
+ "cohen_kappa": 0.7049969897652018,
+ "macro_f1": 0.8524688879967884,
+ "weighted_f1": 0.8633857396832679,
+ "per_class_recall": {
+  "healthy": 0.7962962962962963,
+  "MDD": 0.9032258064516129
+ },
+ "per_class_precision": {
+  "healthy": 0.8269230769230769,
+  "MDD": 0.8842105263157894
+ },
+ "per_class_f1": {
+  "healthy": 0.8113207547169812,
+  "MDD": 0.8936170212765957
+ },
+ "confusion_matrix": [
+  [
+   43,
+   11
+  ],
+  [
+   9,
+   84
+  ]
+ ],
+ "majority_prediction_fraction": 0.6326530612244898,
+ "majority_class": "MDD",
+ "auc": 0.8950617283950617,
+ "auc_kind": "roc_auc_binary_positive_class",
+ "ece": 0.10386350892838979,
+ "ece_kind": "top_label_expected_calibration_error_15_bins",
+ "score_kind": "probability_positive_class",
+ "probabilities_saved": true,
+ "decision_scores_saved": false,
+ "ba_delta_vs_report": -3.894862604536531e-05,
+ "ba_within_0.001": true,
+ "notes": "Frozen fixed 70/30 eval split; test used once in the original run. Predictions re-executed from the frozen exp108 caches; plan selection is identical to runs/exp109-tdbrain-models2-20261113.",
+ "frozen": true
+}

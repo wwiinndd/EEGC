@@ -1,0 +1,48 @@
+VERDICT: fail exit: 1
+FAIL count: 1 -> [('A1.content', 'common_supply_content_mismatch')]
+
+all assertion statuses:
+  SCHEMA       pass  
+  SCHEMA.calls pass  
+  P1           pass  
+  P2           pass  
+  P2.repr      pass  
+  P3           pass  
+  P4           pass  
+  A1           pass  
+  A1.ledger    pass  
+  A1.ledger    pass  
+  A1.ledger    pass  
+  A1.content   fail  common_supply_content_mismatch
+  A2.1         pass  
+  A2.2         pass  
+  A2.3         pass  
+  A3           pass  
+  A3           pass  
+  A3           pass  
+  A3           pass  
+  A3           pass  
+  A3           pass  
+  A3           pass  
+  A3           pass  
+  A3           pass  
+  A3.na        na    no_shared_call_class
+  A3′.1        pass  
+  A3′.2        pass  
+  A3′.3        pass  
+  A3′.4        pass  
+  A3′.5        pass  
+  A3′.5        pass  
+  A4.1         pass  
+  A4.2         pass  
+  A4.3         pass  
+  A4.4         pass  
+  A4.5         pass  
+  A4.7         pass  
+  A5           pass  
+  A6.R         pass  
+  A6.F         pass  
+  A6.L         pass  
+
+test asserts: A1 pass, P2 pass, no A3 fail, A1.content fail, code common_supply_content_mismatch
+test does NOT assert: A2/A3′/A4/A5/A6 all pass

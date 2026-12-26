@@ -1,0 +1,21 @@
+goal_id: EXP-006
+task_type: eeg_decode
+n_classes: 2
+task: "用 F-ref 的真实 predictions/metrics/chance test 生成并评审 report.v2（3 被试 directional，不做方法主张）"
+deliverable: report.v2
+acceptance:
+  - "报告包含 dataset/method/result/limitation 四节"
+  - "每个 claim 都带 evidence 指针"
+  - "所有数值可由 runs/<run_id>/ 内文件重算；predictions 与 predictions.jsonl 逐行一致"
+budget:
+  max_revision_rounds: 1
+  max_tool_calls: 24
+  max_wall_clock_min: 60
+vote:
+  rule: quorum
+  quorum: 2
+  min_severity_to_block: medium
+  on_disagreement: escalate_to_captain
+  on_exhausted: fail_with_dissent_log
+  invoke_all_reviewers: true
+data_scope: [OldData]

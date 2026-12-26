@@ -1,0 +1,102 @@
+{
+ "schema": "bcic2a_test_transductive/v1",
+ "prereg": "runs/exp193-bcic2a-test-transductive-v1fix-20261114/prereg.json",
+ "prereg_sha256": "df3687524a848d46c78dbf0f0cd731ade512da4a8072f1bfbd4b2b84b0508d5a",
+ "train_n": 2784,
+ "test_n": 1152,
+ "transductive": true,
+ "test_usage": {
+  "previous_reads": 2,
+  "detail": "exp132 old protocol (07-09 primary + 08-09 secondary, same prereg); exp176 CSBrain protocol",
+  "this_read": "3rd, new transductive protocol"
+ },
+ "secondary_ea_tan_lda": {
+  "n": 1152,
+  "ba": 0.5746527777777778,
+  "kappa": 0.43287037037037035,
+  "weighted_f1": 0.5712167987065753,
+  "recall_per_class": {
+   "feet": 0.4201388888888889,
+   "left_hand": 0.7673611111111112,
+   "right_hand": 0.6006944444444444,
+   "tongue": 0.5104166666666666
+  },
+  "confusion": [
+   [
+    121,
+    86,
+    52,
+    29
+   ],
+   [
+    15,
+    221,
+    46,
+    6
+   ],
+   [
+    34,
+    38,
+    173,
+    43
+   ],
+   [
+    116,
+    13,
+    12,
+    147
+   ]
+  ],
+  "per_subject_ba": {
+   "8": 0.642361111111111,
+   "9": 0.5069444444444445
+  }
+ },
+ "coral_formula": "A = Ct^{-1/2} Cs^{1/2} applied to target (pre-registered direction)",
+ "primary_coral_self_train": {
+  "n": 1152,
+  "ba": 0.5850694444444444,
+  "kappa": 0.4467592592592593,
+  "weighted_f1": 0.5850449077079016,
+  "recall_per_class": {
+   "feet": 0.46875,
+   "left_hand": 0.6805555555555556,
+   "right_hand": 0.5729166666666666,
+   "tongue": 0.6180555555555556
+  },
+  "confusion": [
+   [
+    135,
+    49,
+    49,
+    55
+   ],
+   [
+    28,
+    196,
+    45,
+    19
+   ],
+   [
+    42,
+    24,
+    165,
+    57
+   ],
+   [
+    80,
+    14,
+    16,
+    178
+   ]
+  ],
+  "per_subject_ba": {
+   "8": 0.6458333333333334,
+   "9": 0.5243055555555556
+  },
+  "ci95": [
+   0.5574038194917207,
+   0.6130736986816785
+  ]
+ }
+}

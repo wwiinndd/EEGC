@@ -1,0 +1,66 @@
+
+### del_missing_sha: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R:ref-rules 缺 sha256，无法做不可达校验（必须预注册可哈希）; F:ref-rules 缺 sha256，无法做不可达校验（必须预注册可哈希）; L:ref-rules 缺 sha256，无法做不可达校验（必须预注册可哈希）
+  A3′.5      pass                                 F: predictions 可由 decode_plan+冻结库重放复现（40 trial；强度=『可按纯代码导出』，产地仍属申报，见 15a §5.7.7 残差）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_supply_report: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      fail  noninjected_ref_reachable      R:ref-rules 未出现在 supply_report（A3′.3a）; F:ref-rules 未出现在 supply_report（A3′.3a）; L:ref-rules 未出现在 supply_report（A3′.3a）
+  A3′.5      pass                                 F: predictions 可由 decode_plan+冻结库重放复现（40 trial；强度=『可按纯代码导出』，产地仍属申报，见 15a §5.7.7 残差）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_ref_from_externalized: VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=0，扫描 3 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.5      pass                                 F: predictions 可由 decode_plan+冻结库重放复现（40 trial；强度=『可按纯代码导出』，产地仍属申报，见 15a §5.7.7 残差）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_ref_and_ledger_item: VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=0，扫描 3 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.5      pass                                 F: predictions 可由 decode_plan+冻结库重放复现（40 trial；强度=『可按纯代码导出』，产地仍属申报，见 15a §5.7.7 残差）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_roles_cwd: VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=3，扫描 0 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.5      pass                                 F: predictions 可由 decode_plan+冻结库重放复现（40 trial；强度=『可按纯代码导出』，产地仍属申报，见 15a §5.7.7 残差）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_ref_path: VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=3，扫描 3 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.5      pass                                 F: predictions 可由 decode_plan+冻结库重放复现（40 trial；强度=『可按纯代码导出』，产地仍属申报，见 15a §5.7.7 残差）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### ref_kind_tool: VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=3，扫描 3 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.5      pass                                 F: predictions 可由 decode_plan+冻结库重放复现（40 trial；强度=『可按纯代码导出』，产地仍属申报，见 15a §5.7.7 残差）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### del_transcript: InputError -> exit 2: 缺 transcript.jsonl（03 §2 强制）: /tmp/t12_probe/del_transcript/runs/run-R-001/transcript.jsonl；无 trace 时本工具无法执行 A2/A3′（禁止静默放行）
+
+### del_ledger_file: VERDICT=fail exit=1
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.content pass                                 common 块内容哈希跨臂逐块相同（sources=2，e.g. 0182ab444d56…）
+  A3′.2      fail  declared_but_never_injected    ledger 声明 injected=true 但从未注入: F: ledger_unavailable
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=3，扫描 3 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.5      pass                                 F: predictions 可由 decode_plan+冻结库重放复现（40 trial；强度=『可按纯代码导出』，产地仍属申报，见 15a §5.7.7 残差）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）

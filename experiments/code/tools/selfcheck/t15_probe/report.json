@@ -1,0 +1,228 @@
+{
+  "schema": "report.v2",
+  "goal_id": "eeg-goal-t15-k3",
+  "task_type": "eeg_decode",
+  "n_classes": 3,
+  "summary": "3 类（negative/neutral/positive）被试级交叉验证：balanced accuracy = 0.74（95% CI 0.62–0.83），macro F1 = 0.72；chance = 1/3。本报告是 t15 端到端验证用例。",
+  "sections": [
+    {
+      "id": "method",
+      "text": "按 subject_id 分组 3 折交叉验证，划分在 run 前冻结；3 类标签用整数 0/1/2 编码。"
+    },
+    {
+      "id": "result",
+      "text": "balanced_accuracy=0.74，macro_f1=0.72，全部显著高于 chance=1/3（置换检验 p=0.013）。"
+    },
+    {
+      "id": "limitation",
+      "text": "n=3 名被试，仅用于契约验证，不构成性能结论；1 个 trial 弃权（decided=false）。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "划分按被试分组且 run 前冻结；K=3 的宏平均指标与 chance=1/3 已按契约登记",
+      "evidence": [
+        {
+          "type": "artifact",
+          "path": "runs/t15-k3/splits.json"
+        },
+        {
+          "type": "command",
+          "cmd": "uv run python tools/selfcheck/check_task_family_v1.py --self-test"
+        },
+        {
+          "type": "metric",
+          "name": "balanced_accuracy",
+          "value": 0.74
+        }
+      ],
+      "confidence": "high",
+      "correctness": "not_yet_judged"
+    }
+  ],
+  "dataset_ref": {
+    "registry_version": "r2",
+    "split": "OldData",
+    "data_ids": [
+      "ds-seed#sub-01/rec01",
+      "ds-seed#sub-02/rec01",
+      "ds-seed#sub-03/rec01"
+    ],
+    "files": [
+      {
+        "data_id": "ds-seed#sub-01/rec01",
+        "algo": "sha256",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "data_id": "ds-seed#sub-02/rec01",
+        "algo": "sha256",
+        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "data_id": "ds-seed#sub-03/rec01",
+        "algo": "sha256",
+        "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  "evaluation": {
+    "split_unit": [
+      "subject_id"
+    ],
+    "scheme": "group_kfold",
+    "n_folds": 3,
+    "cv_scheme": "stratified_group_kfold",
+    "inner_folds": 3,
+    "n_permutations": 10000,
+    "permutation_method": "conditional_label_permutation",
+    "chance_level": 0.3333333333333333,
+    "seed": 20261013,
+    "score_kind": "probability",
+    "split_manifest_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "split_ref": "runs/t15-k3/splits.json",
+    "calibration": {
+      "protocol_version": "cal-v1",
+      "elicitation": "numeric_beta",
+      "n_bins": 10,
+      "binning": "equal_count",
+      "decision_threshold": 0.5,
+      "parse_failures": 0
+    },
+    "contamination_probe": null
+  },
+  "predictions": [
+    {
+      "trial_id": "ds-seed#sub-01/rec01/t0001",
+      "subject_id": "sub-01",
+      "recording_id": "rec01",
+      "seizure_id": null,
+      "fold": 0,
+      "y_true": 0,
+      "y_pred": 0,
+      "score": 0.81,
+      "confidence": 0.7,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-seed#sub-01/rec01/t0002",
+      "subject_id": "sub-01",
+      "recording_id": "rec01",
+      "seizure_id": null,
+      "fold": 0,
+      "y_true": 1,
+      "y_pred": 1,
+      "score": 0.66,
+      "confidence": 0.6,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-seed#sub-02/rec01/t0001",
+      "subject_id": "sub-02",
+      "recording_id": "rec01",
+      "seizure_id": null,
+      "fold": 1,
+      "y_true": 2,
+      "y_pred": 2,
+      "score": 0.71,
+      "confidence": 0.65,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-seed#sub-02/rec01/t0002",
+      "subject_id": "sub-02",
+      "recording_id": "rec01",
+      "seizure_id": null,
+      "fold": 1,
+      "y_true": 0,
+      "y_pred": 1,
+      "score": 0.55,
+      "confidence": 0.4,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-seed#sub-03/rec01/t0001",
+      "subject_id": "sub-03",
+      "recording_id": "rec01",
+      "seizure_id": null,
+      "fold": 2,
+      "y_true": 1,
+      "y_pred": 1,
+      "score": 0.77,
+      "confidence": 0.72,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-seed#sub-03/rec01/t0002",
+      "subject_id": "sub-03",
+      "recording_id": "rec01",
+      "seizure_id": null,
+      "fold": 2,
+      "y_true": 2,
+      "y_pred": null,
+      "score": null,
+      "confidence": 0.2,
+      "decided": false
+    }
+  ],
+  "metrics": [
+    {
+      "name": "balanced_accuracy",
+      "value": 0.74,
+      "ci95": [
+        0.62,
+        0.83
+      ],
+      "ci_method": "subject_bootstrap",
+      "scope": "subject",
+      "n": 6,
+      "n_subjects": 3,
+      "chance_level": 0.3333333333333333,
+      "test": null
+    },
+    {
+      "name": "macro_f1",
+      "value": 0.72,
+      "ci95": [
+        0.6,
+        0.81
+      ],
+      "ci_method": "subject_bootstrap",
+      "scope": "subject",
+      "n": 6,
+      "n_subjects": 3,
+      "chance_level": 0.3333333333333333,
+      "test": null
+    },
+    {
+      "name": "coverage",
+      "value": 0.8333333333333334,
+      "ci95": null,
+      "ci_method": "not_computed",
+      "scope": "trial",
+      "n": 6,
+      "n_subjects": 3,
+      "test": null
+    }
+  ],
+  "chance_test": {
+    "metric_name": "balanced_accuracy",
+    "method": "conditional_label_permutation",
+    "n_permutations": 10000,
+    "p_value": 0.013,
+    "null_mean": 0.334,
+    "null_p95": 0.512,
+    "null_ref": "runs/t15-k3/null_distribution.json"
+  },
+  "artifacts": [
+    "runs/t15-k3/splits.json",
+    "runs/t15-k3/predictions.jsonl",
+    "runs/t15-k3/null_distribution.json"
+  ],
+  "limitations": [
+    "n=3 名被试，仅用于契约验证，不构成性能结论",
+    "1 个 trial 弃权（decided=false）；K=3 时缺类边界按 12a §6.1 处置（报 classes_in_macro，不按 0 计入）"
+  ],
+  "open_questions": []
+}

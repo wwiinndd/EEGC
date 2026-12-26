@@ -1,0 +1,43 @@
+{
+  "schema": "replay/v1",
+  "run_id": "run-F-001",
+  "arm_id": "F",
+  "method": "primitives_replay/v1",
+  "decision_source_commit": "pppppppppppppppppppppppppppppppppppppppp",
+  "decode_plan_sha256": "64879f7d6b960a01909762d911a32d4582c20010c5641ee90278b644a9e3b525",
+  "splits_manifest_hash": "6e83555522ef6908d810dcc89278eb84df36e2c4fae58b0c8357720f2be83848",
+  "n_trials": 5,
+  "trials": [
+    {
+      "trial_id": "ds-x#sub-01/rec01/t0000",
+      "y_pred": 0,
+      "confidence": 0.6,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-x#sub-01/rec01/t0001",
+      "y_pred": 1,
+      "confidence": 0.61,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-x#sub-01/rec01/t0002",
+      "y_pred": 0,
+      "confidence": 0.62,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-x#sub-01/rec01/t0003",
+      "y_pred": 1,
+      "confidence": 0.63,
+      "decided": true
+    },
+    {
+      "trial_id": "ds-x#sub-01/rec01/t0004",
+      "y_pred": 0,
+      "confidence": 0.64,
+      "decided": true
+    }
+  ],
+  "replay_sha256": "9dd4853fde4d693107da7b41c40b03ddab991610d554659d1356caf732ea1ec6"
+}

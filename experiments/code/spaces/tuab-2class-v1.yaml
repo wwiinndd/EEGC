@@ -1,0 +1,19 @@
+schema: candidate_space/v1
+space_id: tuab-2class-v1
+task_id: TUAB
+purpose: "TUAB 2 类异常任务空间；慢化/alpha/不对称先验，不含 test 调参。"
+enumerate: explicit
+bands:
+  delta: [1.0, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  beta: [13.0, 30.0]
+feature_families: [bandpower, covariance]
+classifiers: [lda, logreg]
+plans:
+  - {id: p00, band: delta, family: bandpower, classifier: lda}
+  - {id: p01, band: theta, family: bandpower, classifier: lda}
+  - {id: p02, band: alpha, family: bandpower, classifier: lda}
+  - {id: p03, band: beta, family: bandpower, classifier: lda}
+  - {id: p04, band: theta, family: covariance, classifier: lda}
+  - {id: p05, band: alpha, family: bandpower, classifier: logreg}

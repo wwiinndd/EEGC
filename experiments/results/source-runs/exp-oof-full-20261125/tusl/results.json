@@ -1,0 +1,88 @@
+{
+ "dataset": "TUSL",
+ "label": "full-data cross-validation; no held-out test; exploratory",
+ "n_samples": 299,
+ "n_samples_unit": "segment",
+ "n_groups": 38,
+ "grouping_key": "patient (EDF parent directory id, 38 patients; no patient crosses a fold)",
+ "pipeline": "longitudinal bipolar 8 pairs x 5 bands log10 bandpower (40-D) + StandardScaler + SVC(C=3, gamma='scale', class_weight='balanced')",
+ "seed": 20261125,
+ "evaluation_unit": "segment (reported TUSL unit)",
+ "data_source": "/home/argonaut/DataDisk/Epolepsy/TUSL/edf (299 segments / 38 patients)",
+ "notes": "Full-data CV over all 299 TUSL segments (100 the reported train+val plus the 105-segment / 8-patient fixed test of exp203, plus one segment dropped by the shared loader). Pipeline identical to tools/tusl_bip_test_oneshot.py, aside from evaluating every segment out-of-fold instead of a one-shot test.",
+ "class_order": [
+  "bckg",
+  "slow",
+  "seiz"
+ ],
+ "elapsed_s": 13.7,
+ "protocol": "full-5fold-grouped",
+ "n_folds": 5,
+ "n_valid_folds": 5,
+ "n_single_class_folds": 0,
+ "balanced_accuracy_mean": 0.7099649227048608,
+ "balanced_accuracy_sd": 0.09685489328861856,
+ "per_fold_ba": [
+  0.7826797385620914,
+  0.7966507177033493,
+  0.6185185185185186,
+  0.5921717171717171,
+  0.7598039215686274
+ ],
+ "per_fold_ba_valid_only": [
+  0.7826797385620914,
+  0.7966507177033493,
+  0.6185185185185186,
+  0.5921717171717171,
+  0.7598039215686274
+ ],
+ "per_fold": [
+  {
+   "fold": 0,
+   "n_train": 232,
+   "n_test": 67,
+   "n_test_patients": 6,
+   "n_test_classes": 3,
+   "ba": 0.7826797385620914,
+   "kappa": 0.6569965870307167
+  },
+  {
+   "fold": 1,
+   "n_train": 239,
+   "n_test": 60,
+   "n_test_patients": 8,
+   "n_test_classes": 3,
+   "ba": 0.7966507177033493,
+   "kappa": 0.7
+  },
+  {
+   "fold": 2,
+   "n_train": 242,
+   "n_test": 57,
+   "n_test_patients": 9,
+   "n_test_classes": 3,
+   "ba": 0.6185185185185186,
+   "kappa": 0.42371323529411764
+  },
+  {
+   "fold": 3,
+   "n_train": 240,
+   "n_test": 59,
+   "n_test_patients": 8,
+   "n_test_classes": 3,
+   "ba": 0.5921717171717171,
+   "kappa": 0.39590443686006827
+  },
+  {
+   "fold": 4,
+   "n_train": 243,
+   "n_test": 56,
+   "n_test_patients": 7,
+   "n_test_classes": 3,
+   "ba": 0.7598039215686274,
+   "kappa": 0.6488181379643029
+  }
+ ],
+ "oof_ba": 0.7122222222222222,
+ "oof_kappa": 0.5685136087525591
+}

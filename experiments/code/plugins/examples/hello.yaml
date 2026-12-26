@@ -1,0 +1,8 @@
+schema: analagent/experiment/v1
+id: EXP-PLUGIN-HELLO
+question: "plugin core can run a command step"
+steps:
+  - id: hello
+    kind: command
+    command: node
+    args: ["-e", "console.log('analagent plugin hello')"]

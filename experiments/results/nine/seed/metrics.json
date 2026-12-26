@@ -1,0 +1,83 @@
+{
+ "dataset": "seed",
+ "report_value": 0.7911,
+ "report_protocol": "全量 5 折，clip 级（feature_mean）",
+ "pipeline": "310-D log bandpower + 逐被试×session z（转导）+ LDA(lsqr, shrinkage=auto)",
+ "n": 675,
+ "n_groups": 15,
+ "grouping_key": "subject (sub-01..sub-15)",
+ "evaluation_unit": "clip (trial), feature_mean aggregation",
+ "class_order": [
+  0,
+  1,
+  2
+ ],
+ "class_names": [
+  "negative",
+  "neutral",
+  "positive"
+ ],
+ "balanced_accuracy": 0.7911111111111111,
+ "balanced_accuracy_mode": "fold_mean",
+ "balanced_accuracy_pooled": 0.791111111111111,
+ "balanced_accuracy_fold_mean": 0.7911111111111111,
+ "per_fold_ba": {
+  "0": 0.8222222222222223,
+  "1": 0.7999999999999999,
+  "2": 0.8222222222222223,
+  "3": 0.762962962962963,
+  "4": 0.7481481481481481
+ },
+ "balanced_accuracy_ci95": [
+  0.7584814814814814,
+  0.8251851851851851
+ ],
+ "balanced_accuracy_ci95_method": "group-clustered percentile bootstrap, 2000 reps, seed 20261126, 15 clusters (2000 valid)",
+ "cohen_kappa": 0.6866666666666666,
+ "macro_f1": 0.7921459540363381,
+ "weighted_f1": 0.7921459540363381,
+ "per_class_recall": {
+  "negative": 0.76,
+  "neutral": 0.7244444444444444,
+  "positive": 0.8888888888888888
+ },
+ "per_class_precision": {
+  "negative": 0.7008196721311475,
+  "neutral": 0.7652582159624414,
+  "positive": 0.9174311926605505
+ },
+ "per_class_f1": {
+  "negative": 0.7292110874200426,
+  "neutral": 0.7442922374429224,
+  "positive": 0.9029345372460497
+ },
+ "confusion_matrix": [
+  [
+   171,
+   42,
+   12
+  ],
+  [
+   56,
+   163,
+   6
+  ],
+  [
+   17,
+   8,
+   200
+  ]
+ ],
+ "majority_prediction_fraction": 0.3333333333333333,
+ "majority_class": "negative",
+ "auc": 0.9251127572016461,
+ "auc_kind": "roc_auc_ovr_macro",
+ "ece": 0.12841378357987773,
+ "ece_kind": "top_label_expected_calibration_error_15_bins",
+ "score_kind": "probability_predicted_class",
+ "probabilities_saved": true,
+ "decision_scores_saved": false,
+ "ba_delta_vs_report": 1.111111111107288e-05,
+ "ba_within_0.001": true,
+ "notes": "Reported .7911 is the mean of the five fold-level clip BAs; pooled OOF equals it to 1e-4. Session z uses the evaluated subject's own unlabelled session statistics (transductive, no target labels)."
+}

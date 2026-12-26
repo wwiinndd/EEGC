@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verdict.schema.json",
+  "title": "Verdict",
+  "$comment": "权威定义在 docs/analagent/02-core-contract.md §4（本文件是它的机械编码；INV-018：禁止在此新增字段或改枚举）。reviewer 看到的上下文必须由 visible_to 投影导出（INV-010）。",
+  "type": "object",
+  "required": ["report_id", "report_digest", "reviewer", "round", "criteria", "verdict"],
+  "properties": {
+    "report_id": { "type": "string", "minLength": 1, "description": "严格等于 meta.json.run_id（02 §4）" },
+    "report_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "被评审的 runs/<run_id>/report.json 的字节 sha256" },
+    "reviewer": { "enum": ["Sailor1", "Sailor2"] },
+    "round": { "type": "integer", "minimum": 1 },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["pass", "fail", "not_applicable"] },
+          "severity": { "enum": ["blocker", "high", "medium", "low"] },
+          "problem": { "type": "string", "minLength": 1 },
+          "required_fix": { "type": "string", "minLength": 1 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "status": { "const": "fail" } }, "required": ["status"] },
+            "then": { "required": ["severity", "problem", "required_fix"] }
+          }
+        ]
+      }
+    },
+    "verdict": { "enum": ["pass", "needs_revision", "reject"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "verdict": { "enum": ["needs_revision", "reject"] } }, "required": ["verdict"] },
+      "then": {
+        "properties": {
+          "criteria": {
+            "contains": { "properties": { "status": { "const": "fail" } }, "required": ["status"] },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "verdict": { "const": "pass" } }, "required": ["verdict"] },
+      "then": {
+        "properties": {
+          "criteria": { "items": { "properties": { "status": { "enum": ["pass", "not_applicable"] } } } }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+schema: plan.v1
+goal_id: EXP-006
+round: 1
+data_understanding:
+  - fact: "S1 subset: 3 subjects / 1,200 trials; the frozen F-ref pipeline artifacts are committed at runs/exp004-basic-f-ref-20261103-043244/pipeline."
+    evidence: {type: file, ref: runs/exp004-basic-f-ref-20261103-043244/pipeline/report.json}
+steps:
+  - id: inspect-fref
+    owner: Sailor0
+    action: analyze
+    why: "Reuse the frozen F-ref pipeline artifacts instead of re-running on an unmounted data disk."
+    uses: [runs/exp004-basic-f-ref-20261103-043244/pipeline/predictions.jsonl, runs/exp004-basic-f-ref-20261103-043244/pipeline/splits.json]
+    produces: report.json
+  - id: report
+    owner: Sailor0
+    action: report
+    why: "Project real predictions/metrics/chance test into report.v2 for the gate."
+    uses: [runs/exp004-basic-f-ref-20261103-043244/pipeline/predictions.jsonl, runs/exp004-basic-f-ref-20261103-043244/pipeline/splits.json, runs/exp004-basic-f-ref-20261103-043244/pipeline/report.json]
+    produces: report.json
+acceptance_checklist:
+  - "report.predictions is the deterministic projection of predictions.jsonl"
+  - "metrics[] contains balanced_accuracy, macro_f1, coverage with n/n_subjects"
+  - "chance_test points to a null_distribution.json with n_permutations entries"
+  - "limitations state 3 subjects < 20 and F-ref ≠ arm F"
+risks:
+  - "3 subjects are insufficient for a method claim."
+  - "F-ref is not arm F; reviewers must not accept a method-superiority claim."

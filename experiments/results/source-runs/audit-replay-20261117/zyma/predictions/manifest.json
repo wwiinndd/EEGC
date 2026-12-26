@@ -1,0 +1,69 @@
+{
+ "schema": "predictions_evidence/v1",
+ "created_at": "2026-11-17T16:23:14+0800",
+ "script": {
+  "path": "/home/argonaut/WeeklyRepo/tools/zyma_test_oneshot.py",
+  "sha256": "736b49d42e87252d2176762566fff902ece98fc210e27faf96af6498b3a0947c"
+ },
+ "inputs": [
+  {
+   "path": "runs/exp149-zyma-dev-optimize-20261114/features_multiscale.npz",
+   "sha256": "dad692fb445da5407bb631e7fe307aeff0abfd8ee4211b84a03e8c6505d0c851"
+  },
+  {
+   "path": "runs/audit-replay-20261117/zyma/features_test.npz",
+   "sha256": "4d277edea7616ae98fa3ea12407d726c3b1465360246e4e5891357bf1721e212"
+  }
+ ],
+ "classes": [
+  0,
+  1
+ ],
+ "n_classes": 2,
+ "fold_convention": "1 = one-shot test (holdout test fold)",
+ "confidence_definition": "max predicted-class probability — 分类器没有自报置信度；禁止与 claims[].confidence（五档序数）混算，见 02-core-contract §3.5 规则 1",
+ "l21_compliance": "NO — 缺 meta.json / splits.json / split_digest / frozen_at 链",
+ "note": {
+  "result": "zyma_test.json",
+  "arms": [
+   "train00-25",
+   "train00-30"
+  ]
+ },
+ "arms": [
+  {
+   "name": "train00-25",
+   "n": 290,
+   "n_subjects": 5,
+   "score_kind": "probability_pos",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/zyma/predictions/train00-25/predictions.jsonl",
+     "sha256": "0ed8ff4500f54ee5117fae968f2e41d1f56a645df9be2b86546226e54e3f4e04"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/zyma/predictions/train00-25/probabilities.npz",
+     "sha256": "59541fd9bbc59142ab7b898f48c69935ff15734d40dd0e7acfbddf6c443d66b8"
+    }
+   }
+  },
+  {
+   "name": "train00-30",
+   "n": 290,
+   "n_subjects": 5,
+   "score_kind": "probability_pos",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/zyma/predictions/train00-30/predictions.jsonl",
+     "sha256": "55f2af02525543a5605c8c198a5ee8d324bb74617ecafc53ff75faaf88b9d153"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/zyma/predictions/train00-30/probabilities.npz",
+     "sha256": "7f033c16ec339849d018a793632212ba07c023321da21cf225b74d382848e883"
+    }
+   }
+  }
+ ]
+}

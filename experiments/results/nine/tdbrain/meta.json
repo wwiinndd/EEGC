@@ -1,0 +1,22 @@
+{
+ "dataset": "tdbrain",
+ "n": 147,
+ "class_order": [
+  0,
+  1
+ ],
+ "class_names": [
+  "healthy",
+  "MDD"
+ ],
+ "generated_at": "2026-11-26T10:56:46+0800",
+ "probabilities_saved": true,
+ "protocol": "口径 A: MDD vs HEALTHY, fixed 70/30 eval (test once, development)",
+ "report_value": 0.8498,
+ "pipeline": "5-band Riemannian tangent space + bandpower(130); selected plan tan5_bp_logreg05 (chosen on train OOF only)",
+ "selected_plan": "tan5_bp_logreg05",
+ "n_subjects": 37744,
+ "frozen": true,
+ "frozen_at": "2026-11-13T07:03:51Z",
+ "source": "re-executed final eval of tools/tdbrain_models2.py from the frozen exp108 caches, with prediction dump"
+}

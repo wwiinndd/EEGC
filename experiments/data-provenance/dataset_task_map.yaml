@@ -1,0 +1,484 @@
+schema: dataset_task_map/v1
+updated_at: '2026-11-17'
+principle: each dataset/task runs G-dev -> E-test from 0; no cross-task AB-R transfer
+scope_note: >-
+  本文件的 `datasets` 只覆盖有 subset/manifest 的任务（dataset_meta 用它解析 sfreq/labels）。
+  2026-11-14 起的九数据集 benchmark 不以 subset manifest 驱动；其数据事实、划分与一次性 test
+  见 notes/dataset-cards-2026-11-14.md、notes/preregistration-5datasets-2026-11-14.md、
+  notes/comparability-table-2026-11-14.md。不要仅凭本文件推断 benchmark 可用性。
+datasets:
+- id: ds-bnci2014-004
+  tier: T1
+  task_family: eeg_decode
+  n_classes: 2
+  label_space:
+  - left_hand
+  - right_hand
+  format: npy_epoch
+  sampling_rate_hz: 250
+  channels:
+    count: 3
+    names:
+    - C3
+    - Cz
+    - C4
+    verified: true
+    verification_method: 逐被试 9/9：right_hand−left_hand 的 mu 对比 ch0<0（C3 ERD）、ch2>0（C4）；MOABB
+      BNCI2014_004 loader 也把前 3 列命名为 C3,Cz,C4 且不重排（_convert_run）
+    doc_conflict: DataInfo.txt line 78 写 ['C3','C4','Cz']，与 X.npy 实测不符；见 notes/data-info-audit-2026-11-06.md
+  g_dev: data/subsets/dev-bnci2014-004-s6.json
+  e_test: data/subsets/eval-bnci2014-004-s3.json
+  pilot_200: runs/exp012-l-200-20261105-032456/sample.json
+  status: active
+- id: ds-bnci2014-002
+  tier: T2
+  task_family: eeg_decode
+  n_classes: 2
+  label_space:
+  - feet
+  - right_hand
+  format: npy_epoch
+  sampling_rate_hz: 512
+  channels:
+    count: 15
+    names:
+    - Fz
+    - FC3
+    - FCz
+    - FC4
+    - C5
+    - C3
+    - C1
+    - Cz
+    - C2
+    - C4
+    - C6
+    - CP3
+    - CPz
+    - CP4
+    - Pz
+    verified: false
+    verification_status: curated_source_only
+    independent_confirmation: false
+    indices:
+      C3: 5
+      Cz: 7
+      C4: 9
+    laplacian_groups: 3
+    source:
+      path: /home/argonaut/DataDisk/DataInfo.txt
+      sha256: 80ed2c52d492b6a45b2885707e354150a1c0f46ee8e88f20c6d8c13d3414a7ea
+      line: 63
+      literal: '[''FZ'',''FC3'',''FCZ'',''FC4'',''C5'',''C3'',''C1'',''CZ'',''C2'',''C4'',''C6'',''CP3'',''CPZ'',''CP4'',''PZ'']'
+    verification_method: DataInfo 的 15 导序列 + 逐被试方向弱支持（C3 7/10 负、Cz 6/10 正）；但 MOABB
+      BNCI2014_002 默认名称是 EEG1..EEG15，DataInfo 是外部 curated 映射，不是独立确认
+    moabb_default_names: EEG1..EEG15（_load_data_002_2014 传 ch_names=None）
+    note: T-097 仍为 curated：15 个名字的结构（1+3+7+3+1）与 3 组 Laplacian 电极并集吻合，但顺序本身仍可能来自人工分配；需要预处理脚本/原始
+      montage 才能独立确认。
+    signal_note: 15 个名字 = 3 组 Laplacian 电极的并集 + Fz/Pz，因此 X.npy 更可能是 15 个物理电极；R 当前用原始
+      C3/Cz，探索性对照显示 Laplacian 不更优。
+    known_artifacts:
+    - subject_id: sub-08
+      channel: FC3
+      issue: std≈320，其余通道/被试≈3–7，范围 ±13,000
+      impact: F/L 可能受影响；R 用 C3/Cz 不受影响
+      evidence: notes/data-info-audit-2026-11-06.md §5.2
+  g_dev: data/subsets/dev-bnci2014-002-s10.json
+  e_test: data/subsets/eval-bnci2014-002-s4.json
+  pilot_200: runs/exp020-l-t2-200-512-20261105-130627/sample.json
+  status: pilot_active
+- id: ds-seed
+  tier: T3
+  task_family: eeg_decode
+  n_classes: 3
+  label_space:
+  - negative
+  - neutral
+  - positive
+  format: npy_segment
+  sampling_rate_hz: 200
+  channels:
+    count: 62
+    names:
+    - FP1
+    - FPZ
+    - FP2
+    - AF3
+    - AF4
+    - F7
+    - F5
+    - F3
+    - F1
+    - FZ
+    - F2
+    - F4
+    - F6
+    - F8
+    - FT7
+    - FC5
+    - FC3
+    - FC1
+    - FCZ
+    - FC2
+    - FC4
+    - FC6
+    - FT8
+    - T7
+    - C5
+    - C3
+    - C1
+    - CZ
+    - C2
+    - C4
+    - C6
+    - T8
+    - TP7
+    - CP5
+    - CP3
+    - CP1
+    - CPZ
+    - CP2
+    - CP4
+    - CP6
+    - TP8
+    - P7
+    - P5
+    - P3
+    - P1
+    - PZ
+    - P2
+    - P4
+    - P6
+    - P8
+    - PO7
+    - PO5
+    - PO3
+    - POZ
+    - PO4
+    - PO6
+    - PO8
+    - CB1
+    - O1
+    - OZ
+    - O2
+    - CB2
+    verified: false
+    verification_status: curated_unverified
+    source: SEED 官方 62 导 10-20 顺序（外部资料）
+    verification_method: 段级 adapter 自检：额区 delta 高于枕区 11/11；但枕区 alpha 优势未出现（0/11），无法确认顺序。SEED
+      为眼开看电影数据，alpha 后部优势可能本来不明显。
+    note: R 的通道规则若引用该映射必须标 curated；禁止写成 confirmed（同 T2 教训）
+  segment_unit: 1 s 非重叠段
+  derived_by: tools/build_seed_seg_subsets.py
+  g_dev: data/subsets/dev-seed-180-s11.json
+  e_test: data/subsets/eval-seed-180-s4.json
+  pilot_200: runs/exp032-seed-sample-20261106-162550/seed_sample.json
+  status: pilot_active
+- id: ds-deap
+  tier: T4
+  task_family: eeg_decode
+  n_classes: 2
+  label_space:
+  - low
+  - high
+  format: npy_segment
+  g_dev: data/subsets/deap-valence-dev.json
+  e_test: data/subsets/deap-valence-eval.json
+  pilot_200: null
+  status: baseline_active
+  sampling_rate_hz: 128
+  channels:
+    count: 32
+    names:
+    - Fp1
+    - AF3
+    - F3
+    - F7
+    - FC5
+    - FC1
+    - C3
+    - T7
+    - CP5
+    - CP1
+    - P3
+    - P7
+    - PO3
+    - O1
+    - Oz
+    - Pz
+    - Fp2
+    - AF4
+    - Fz
+    - F4
+    - F8
+    - FC6
+    - FC2
+    - Cz
+    - C4
+    - T8
+    - CP6
+    - CP2
+    - P4
+    - P8
+    - PO4
+    - O2
+    verified: false
+    verification_status: curated_unverified
+    source: DEAP 官方 32 导 10-20 顺序（外部资料）
+    note: 未做独立核验；R 的通道规则引用时必须标 curated
+  segment_unit: 1 s 非重叠段（3 s 基线后的 60 s）
+  derived_by: tools/build_deap_subsets.py
+  label_policy: valence/arousal 各自二值：>5 high, <5 low, =5 排除；两个维度是独立条件
+  note: valence 与 arousal 各一套子集；g_dev/e_test 字段指 valence，arousal 为 deap-arousal-{dev,eval}.json
+- id: ds-seed-vii
+  tier: T5
+  task_family: eeg_decode
+  n_classes: 7
+  label_space: null
+  format: cnt
+  g_dev: null
+  e_test: null
+  pilot_200: null
+  status: adapter_needed
+- id: ds-tuar
+  tier: T6
+  task_family: artifact_detection
+  n_classes: 2
+  label_space: null
+  format: edf
+  g_dev: null
+  e_test: null
+  pilot_200: null
+  status: adapter_needed
+- id: ds-workload-pbci
+  tier: T7
+  task_family: workload
+  n_classes: 3
+  label_space:
+  - easy
+  - med
+  - diff
+  format: npy_epoch
+  g_dev: data/subsets/workload-dev.json
+  e_test: data/subsets/workload-eval.json
+  pilot_200: null
+  status: baseline_active
+  sampling_rate_hz: 250
+  channels:
+    count: 61
+    names:
+    - Fp1
+    - Fz
+    - F3
+    - F7
+    - FT9
+    - FC5
+    - FC1
+    - C3
+    - T7
+    - CP5
+    - CP1
+    - Pz
+    - P3
+    - P7
+    - O1
+    - Oz
+    - O2
+    - P4
+    - P8
+    - CP6
+    - CP2
+    - FCz
+    - C4
+    - T8
+    - FT8
+    - FC6
+    - FC2
+    - F4
+    - F8
+    - Fp2
+    - AF7
+    - AF3
+    - AFz
+    - F1
+    - F5
+    - FT7
+    - FC3
+    - C1
+    - C5
+    - TP7
+    - CP3
+    - P1
+    - P5
+    - PO7
+    - PO3
+    - POz
+    - PO4
+    - PO8
+    - P6
+    - P2
+    - CPz
+    - CP4
+    - TP8
+    - C6
+    - C2
+    - FC4
+    - FT10
+    - F6
+    - AF8
+    - AF4
+    - F2
+    verified: false
+    verification_status: curated_from_eeglab_chanlocs
+    source: Workload_pBCI EEGLAB chanlocs（61 导）
+  segment_unit: EEG 2 s epoch（500 点 @250 Hz）
+  derived_by: tools/build_workload_subsets.py
+  label_policy: 文件名 MATBeasy/MATBmed/MATBdiff → easy/med/diff
+  note: 15 被试（12 G-dev / 3 E-test）；每被试 session 不全，按实际文件建集
+- id: ds-seed-vig
+  tier: excluded
+  task_family: regression
+  n_classes: null
+  label_space: null
+  format: mat
+  g_dev: null
+  e_test: null
+  pilot_200: null
+  status: excluded_from_eeg_decode
+- id: ds-zyma-workload
+  tier: T7
+  task_family: workload
+  n_classes: 2
+  label_space:
+  - rest
+  - task
+  format: edf_physionet
+  g_dev: null
+  e_test: null
+  pilot_200: null
+  status: active
+  benchmark_protocol: 200 Hz（由 500 Hz 重采样）；末 60 s；4 s/hop 2 s；train 00–25 / val 26–30 / test 31–35
+  sampling_rate_hz: 500.0
+  channels:
+    count: 19
+    names:
+    - Fp1
+    - Fp2
+    - F3
+    - F4
+    - F7
+    - F8
+    - T3
+    - T4
+    - C3
+    - C4
+    - T5
+    - T6
+    - P3
+    - P4
+    - O1
+    - O2
+    - Fz
+    - Cz
+    - Pz
+    verified: true
+    verification_status: verified_by_edf_header_2026-11-13
+    source: /home/argonaut/DataDisk/Mental load/eeg-during-mental-arithmetic-tasks-1.0.0
+  segment_unit: 每条件整段（rest 中位 182 s、最短 80 s；task 全部 62 s）
+  label_policy: 文件名 *_1.edf = rest（闭眼）；*_2.edf = mentalArithmetic（连续减法）
+  note: >-
+    36 被试（subject-info.csv，Count quality 0/1 分组 G=24/B=12）；PhysioNet eegmat 1.0.0（Zyma et al. 2019，
+    DOI 10.3390/data4010014）；EDF 21 信号 = 19 EEG（10-20）+ A2-A1 + ECG，本任务只用 19 EEG；
+    全部 72 EDF @500 Hz、task 均 62 s、rest 33 人 182 s（sub-04 170 s、sub-10 188 s、sub-31 80 s）；
+    sha256sum -c 75/75 OK。split 计划：sub-00–25 train / 26–30 val / 31–35 test（NeuroLM 公开协议），
+    首次跑见 notes/zyma-workload-check-2026-11-13.md。BIDS nm000109 目录只是 git-annex 指针（无数据），勿用。
+
+# ── 2026-11-17：九数据集 benchmark 的事实索引 ────────────────────────────────
+# 注意：这不是 registry 条目，也不驱动 dataset_meta；只用于把「当前 benchmark 用了哪些
+# 数据集/协议/一次性 test」集中到一处。数字与判定以 source 指向的笔记为准，本文件不改写它们。
+benchmark_datasets:
+  source: notes/comparability-table-2026-11-14.md
+  test_source: notes/p3-test-summary-2026-11-14.md
+  updated_at: '2026-11-17'
+  datasets:
+  - id: ds-tuab
+    task: 2 类异常（normal/abnormal）
+    n_classes: 2
+    eval_unit: recording
+    protocol: 16 双极 10 s@200 Hz；官方 split；train 患者 5 折
+    split: official
+    one_shot_test: recording BA .8356（CI [.7889,.8773]）
+    comparability: B
+    evidence: notes/tuab-test-oneshot-2026-11-14.md
+  - id: ds-tuev
+    task: 6 类事件（spsw/gped/pled/eyem/artf/bckg）
+    n_classes: 6
+    eval_unit: window
+    protocol: 16 双极 5 s@200 Hz；官方 eval=test；train 前缀 80/20（seed 4523）
+    split: official_eval
+    one_shot_test: window BA .5546（CI [.4997,.6168]）
+    comparability: B
+    evidence: notes/tuev-test-oneshot-2026-11-14.md
+  - id: ds-bcic2a
+    task: 4 类 MI（left/right/feet/tongue）
+    n_classes: 4
+    eval_unit: trial
+    protocol: 22 导；[2,6] s→800@200 Hz；A01–05 / A06–07 / A08–09；删 A04T 96 trial
+    split: fixed
+    one_shot_test: 零样本 BA .2326（CI [.2135,.2507]）；转导 .5851（CI [.5574,.6131]）
+    comparability: B（仅 08–09）
+    evidence: notes/bcic2a-test-transductive-2026-11-14.md
+  - id: ds-hmc
+    task: 5 类睡眠分期
+    n_classes: 5
+    eval_unit: epoch
+    protocol: 4 EEG（F4/C4/O2/C3）30 s@256 Hz；CSBrain 100/25/26
+    split: fixed_csbrain
+    one_shot_test: epoch BA .7334（CI [.7029,.7588]）
+    comparability: B
+    evidence: notes/hmc-test-oneshot-2026-11-14.md
+  - id: ds-zyma-workload
+    task: 2 类 rest/mentalArith
+    n_classes: 2
+    eval_unit: window
+    protocol: 19 EEG；末 60 s；4 s/hop 2 s@200 Hz；train 00–25 / val 26–30 / test 31–35
+    split: fixed_neurolm
+    one_shot_test: window BA .6241；零样本 LOSO-31 .7419
+    comparability: B
+    evidence: notes/zyma-test-calib-2026-11-14.md
+  - id: ds-tdbrain
+    task: 2 类（A/B/C/D 四口径）
+    n_classes: 2
+    eval_unit: subject
+    protocol: restEC 26 导；固定 70/30（seed 20261113）；每口径一套 split
+    split: fixed
+    one_shot_test: A .8498（健康-有病轴）/ C .5601（官方 MDD）
+    comparability: C
+    evidence: notes/scoreboard-2026-11-13.md
+  - id: ds-adftd
+    task: 3 类 A/C/F
+    n_classes: 3
+    eval_unit: subject
+    protocol: 88 人（36A/23F/29C）；分层 70/30（61/27）；train 4 折 GroupKFold
+    split: fixed
+    one_shot_test: BA .5969 / Kappa .4304
+    comparability: C
+    evidence: notes/scoreboard-2026-11-13.md
+  - id: ds-tusl
+    task: 3 类 bckg/slow/seiz
+    n_classes: 3
+    eval_unit: patient
+    protocol: 299 段/38 患者；固定 8 患者 test（split.json，seed 20261113）
+    split: fixed
+    one_shot_test: nested .6718 / 固定 test .5714
+    comparability: C
+    evidence: notes/scoreboard-2026-11-13.md
+  - id: ds-stew
+    task: 2 类 rest/task
+    n_classes: 2
+    eval_unit: subject
+    protocol: 14 导 128 Hz；01–36 train / 37–48 test
+    split: fixed
+    one_shot_test: BA .9167 / AUC .9444
+    comparability: D（无外部同数据集对照）
+    evidence: notes/scoreboard-2026-11-13.md

@@ -1,0 +1,9 @@
+VERDICT: fail exit: 1
+  A1           pass   common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A1.ledger    pass   R: ledger 共同层派生一致（2 项）
+  A1.ledger    pass   F: ledger 共同层派生一致（2 项）
+  A1.ledger    pass   L: ledger 共同层派生一致（2 项）
+  A1.content   fail  common_block_ledger_mismatch R:common:common/task_statement/v1 manifest 哈希 9861f298ac36… ≠ ledger 哈希 f126783b35e1…; R:common:common/output_format/v1 
+  A3.na        na    no_shared_call_class 部分对不可求值: class=decision: no_shared_call_class
+
+结论：三臂一致申报同一错误哈希时 A1.content 不失败；它只能发现单臂偏离。

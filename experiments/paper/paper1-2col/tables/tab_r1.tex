@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.88}
+\caption{Experiments on TUAB, TUEV and SEED. Balanced accuracy (higher is better); \textbf{bold} marks the best value in each column.}
+\label{tab_r1}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & TUAB (2-class) & TUEV (6-class) & SEED (3-class) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Task-specific, trained from scratch (single-task)}} \\
+SPaRCNet~\cite{jing2023sparcnet} & 0.775 & 0.431 & 0.574 \\
+EEGNet~\cite{lawhern2018eegnet} & 0.771 & 0.398 & 0.625 \\
+CNN-Transformer & 0.782 & 0.419 & 0.616 \\
+EEGConformer~\cite{song2023eegconformer} & 0.775 & 0.413 & 0.674 \\
+FFCL~\cite{li2022ffcl} & 0.779 & 0.400 & 0.578 \\
+ST-Transformer~\cite{song2021sttransformer} & 0.793 & 0.396 & 0.564 \\
+ContraWR~\cite{yang2023contrawr} & 0.775 & 0.436 & 0.603 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pretrained only, frozen linear probe (multi-task pretraining)}} \\
+NeuroLM-XL~\cite{jiang2025neurolm} & 0.797 & 0.468 & 0.603 \\
+EEGPT~\cite{wang2024eegpt} & 0.792 & 0.623 & 0.712 \\
+Uni-NTFM (linear probe)~\cite{chen2026unintfm} & 0.784 & 0.624 & 0.703 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pretrained then fine-tuned on one dataset (single-task)}} \\
+BIOT~\cite{yang2023biot} & 0.796 & 0.528 & 0.710 \\
+LaBraM~\cite{jiang2024labram} & 0.814 & 0.641 & 0.732 \\
+CBraMod~\cite{wang2025cbramod} & 0.789 & 0.667 & 0.727 \\
+CSBrain~\cite{zhou2025csbrain} & 0.817 & 0.690 & 0.730 \\
+REVE~\cite{elouahidi2025reve} & 0.832 & 0.676 & -- \\
+Uni-NTFM (fine-tune)~\cite{chen2026unintfm} & 0.820 & \textbf{0.699} & 0.734 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Ours (no pretraining)}} \\
+\textbf{Ours} & \textbf{0.846} & 0.674 & \textbf{0.791} \\
+\bottomrule
+\end{tabular}
+\end{table}

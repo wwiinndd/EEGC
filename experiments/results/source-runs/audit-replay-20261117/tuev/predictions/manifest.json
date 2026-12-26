@@ -1,0 +1,78 @@
+{
+ "schema": "predictions_evidence/v1",
+ "created_at": "2026-11-17T16:29:13+0800",
+ "script": {
+  "path": "/home/argonaut/WeeklyRepo/tools/tuev_test_oneshot.py",
+  "sha256": "239d5c8b8f5464858353500b4d8f34a2cfd07b1ed1a012311e80b5795f1d76aa"
+ },
+ "inputs": [
+  {
+   "path": "runs/exp143-tuev-biot-rewindow-20261114/features_biot5s.npz",
+   "sha256": "34677d2dc9332953f520be51991c88b98c55c5ca59830b484338ad45165c495f"
+  },
+  {
+   "path": "runs/exp161-tuev-morph5s-20261114/morph5s.npz",
+   "sha256": "338a159151eede966f167061f72123ba472b0cd95b1b9981bad5e527ce604a9e"
+  },
+  {
+   "path": "runs/exp163-tuev-morph2-20261114/morph2.npz",
+   "sha256": "5c4fa47aaf6e73d52de288383d828b30f87e37da70aa5eb52fc7e0c13870b772"
+  }
+ ],
+ "classes": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "n_classes": 6,
+ "fold_convention": "1 = one-shot test (holdout test fold)",
+ "confidence_definition": "max predicted-class probability — 分类器没有自报置信度；禁止与 claims[].confidence（五档序数）混算，见 02-core-contract §3.5 规则 1",
+ "l21_compliance": "NO — 缺 meta.json / splits.json / split_digest / frozen_at 链",
+ "note": {
+  "result": "tuev_test.json",
+  "arms": [
+   "primary",
+   "secondary"
+  ],
+  "subject_id_source": "TUEV eval 无患者键；subject_id 记为 recording，聚类单位=文件"
+ },
+ "arms": [
+  {
+   "name": "primary",
+   "n": 28305,
+   "n_subjects": 158,
+   "score_kind": "probability_predicted_class",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/tuev/predictions/primary/predictions.jsonl",
+     "sha256": "2b1aa33ab87f8bab091a7fea90ec4389e9ca940fd958af0aef307d0f2caa006b"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/tuev/predictions/primary/probabilities.npz",
+     "sha256": "29d1c3f989c5854b63cf008b506dcb082f9191c6df2843d40261342e580efab7"
+    }
+   }
+  },
+  {
+   "name": "secondary",
+   "n": 28305,
+   "n_subjects": 158,
+   "score_kind": "probability_predicted_class",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/tuev/predictions/secondary/predictions.jsonl",
+     "sha256": "252173ffca25d76d7c843930c7411006dfc5933f0afcaa039145a549bd009646"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/tuev/predictions/secondary/probabilities.npz",
+     "sha256": "7e7c42f75c7834177074e70a32d57113ebb376387de5c686a7059d2a39d04c74"
+    }
+   }
+  }
+ ]
+}

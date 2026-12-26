@@ -1,0 +1,28 @@
+{
+  "schema": "decode_plan/v1",
+  "arm": {
+    "id": "F",
+    "decision_rule_source": "frozen_primitives",
+    "primitives_commit": "0000000000000000000000000000000000000000"
+  },
+  "round": 1,
+  "fold": 1,
+  "selected_on": "inner_fold",
+  "candidate_space": {
+    "n_plans": 18,
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "steps": [
+    {"primitive_id": "bandpass", "params": {"band": "mu", "range_hz": [7.0, 12.0]}},
+    {"primitive_id": "csp", "params": {"n_components": 1}},
+    {"primitive_id": "lda", "params": {"shrinkage": "auto"}}
+  ],
+  "selection": {
+    "criterion": "mean_inner_balanced_accuracy",
+    "selection_report_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "selection_mode": "precomputed_report",
+    "selection_tool_calls": 0,
+    "chosen_rank": 1
+  },
+  "rationale": "rank 1 under the pre-registered inner-CV criterion; test fold not used."
+}

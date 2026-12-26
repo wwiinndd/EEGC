@@ -1,0 +1,20 @@
+windows 409083 patients 2328 recordings 2990
+fold0 recBA 0.8520 winBA 0.8041 (595 rec, 466 pat) 69s
+fold1 recBA 0.8157 winBA 0.7892 (597 rec, 460 pat) 96s
+fold2 recBA 0.8430 winBA 0.8115 (600 rec, 471 pat) 124s
+fold3 recBA 0.8642 winBA 0.8144 (605 rec, 462 pat) 152s
+fold4 recBA 0.8554 winBA 0.8135 (593 rec, 469 pat) 180s
+{
+ "balanced_accuracy_mean": 0.8460637378063558,
+ "balanced_accuracy_sd": 0.018562028927394655,
+ "per_fold_ba": [
+  0.8519955654101996,
+  0.8157469173236305,
+  0.8430204780053112,
+  0.8641644081133065,
+  0.8553913201793314
+ ],
+ "oof_recording_ba": 0.845976389543442,
+ "oof_window_ba": 0.8065816561556474,
+ "elapsed_s": 180.8
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supply_ledger.v1.schema.json",
+  "title": "Supply ledger（知识供给账本）",
+  "$comment": "权威：docs/analagent/15a-protocol-spec.md §8.2。位置：runs/<run_id>/supply/supply_ledger.json（编排器写、角色不可写、no_llm_read）。派生一致性（A1）：layer=='common' 且 visible_to_arms==全部臂 的 id 集合必须等于 meta.knowledge_supply.visible_entry_ids。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "items"],
+  "properties": {
+    "schema": { "const": "supply_ledger/v1" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "layer", "kind", "tokens", "visible_to_arms", "injected", "origin"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/\\-]{0,127}$" },
+          "layer": { "enum": ["common", "arm_specific", "representation", "template"] },
+          "kind": { "enum": ["prompt_block", "file", "tool", "demo_summary"] },
+          "tokens": { "type": "integer", "minimum": 0 },
+          "visible_to_arms": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "injected": { "type": "boolean" },
+          "origin": { "enum": ["armory", "rule_library", "primitives", "inline"] },
+          "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

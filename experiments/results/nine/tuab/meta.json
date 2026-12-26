@@ -1,0 +1,21 @@
+{
+ "dataset": "tuab",
+ "n": 2990,
+ "class_order": [
+  0,
+  1
+ ],
+ "class_names": [
+  "normal",
+  "abnormal"
+ ],
+ "generated_at": "2026-11-26T10:52:46+0800",
+ "probabilities_saved": true,
+ "protocol": "full-5fold-grouped; recording-level (mean window probability > .5)",
+ "report_value": 0.8461,
+ "pipeline": "all128 (bp80+se16+slope16+tot16) + HGB(max_iter=300, learning_rate=.1, max_leaf_nodes=63, class_weight=balanced, random_state=20261114), threshold .5",
+ "n_recordings": 2990,
+ "n_windows": 409083,
+ "splitter": "StratifiedGroupKFold(5, shuffle=True, random_state=20261125), groups=patient",
+ "source": "re-run of runs/exp-oof-full-20261125/run_tuab.py with prediction dump"
+}

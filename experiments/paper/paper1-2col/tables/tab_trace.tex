@@ -1,0 +1,22 @@
+%% en/tables/tab_trace.tex — traceability chain for the ADFTD .810 result.
+\begin{table}[t]
+\centering
+\caption{Traceability chain for the ADFTD \texttt{.810} result.}
+\label{tab:trace}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Trace item & Record & Location \\
+\midrule
+Reported number & \texttt{.810} (Table~\ref{tab_r2}; dev LOSO) & Section~\ref{sec:comparison} \\
+Run & EXP-178 & run directory \\
+Run configuration & 1\,s / 256\,Hz; 190 features; logreg & \texttt{adftd\_spatial.json} \\
+Knowledge & R-ADFTD-1/2 & rule library \\
+Space version & ADFTD space of that round & run metadata \\
+Preprocessing & no band-pass; 256\,Hz; 1\,s & frozen primitives \\
+Split / result & 65-subject LOSO; \texttt{.8099} & \texttt{adftd\_ci.json} \\
+Run record & \texttt{run.log}; 601\,s & \texttt{timing.json} \\
+\bottomrule
+\end{tabular}
+\end{table}

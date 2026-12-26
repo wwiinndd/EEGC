@@ -1,0 +1,91 @@
+{
+ "dataset": "bcic",
+ "report_value": 0.5851,
+ "report_protocol": "test 预注册（转导）",
+ "pipeline": "EA+CORAL+自训练+LDA（bcic-f-e3-transductive-final）",
+ "n": 1152,
+ "n_groups": 2,
+ "grouping_key": "subject (2 test subjects A08/A09)",
+ "evaluation_unit": "trial",
+ "class_order": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "class_names": [
+  "feet",
+  "left_hand",
+  "right_hand",
+  "tongue"
+ ],
+ "balanced_accuracy": 0.5850694444444444,
+ "balanced_accuracy_mode": "pooled",
+ "balanced_accuracy_pooled": 0.5850694444444444,
+ "balanced_accuracy_fold_mean": 0.5850694444444444,
+ "per_fold_ba": {
+  "1": 0.5850694444444444
+ },
+ "balanced_accuracy_ci95": null,
+ "balanced_accuracy_ci95_method": "not_computed: n_groups<10",
+ "cohen_kappa": 0.4467592592592593,
+ "macro_f1": 0.5850449077079016,
+ "weighted_f1": 0.5850449077079016,
+ "per_class_recall": {
+  "feet": 0.46875,
+  "left_hand": 0.6805555555555556,
+  "right_hand": 0.5729166666666666,
+  "tongue": 0.6180555555555556
+ },
+ "per_class_precision": {
+  "feet": 0.47368421052631576,
+  "left_hand": 0.6925795053003534,
+  "right_hand": 0.6,
+  "tongue": 0.5760517799352751
+ },
+ "per_class_f1": {
+  "feet": 0.4712041884816754,
+  "left_hand": 0.6865148861646234,
+  "right_hand": 0.5861456483126111,
+  "tongue": 0.5963149078726968
+ },
+ "confusion_matrix": [
+  [
+   135,
+   49,
+   49,
+   55
+  ],
+  [
+   28,
+   196,
+   45,
+   19
+  ],
+  [
+   42,
+   24,
+   165,
+   57
+  ],
+  [
+   80,
+   14,
+   16,
+   178
+  ]
+ ],
+ "majority_prediction_fraction": 0.25,
+ "majority_class": "feet",
+ "auc": 0.817650061085391,
+ "auc_kind": "roc_auc_ovr_macro",
+ "ece": 0.18377940311667545,
+ "ece_kind": "top_label_expected_calibration_error_15_bins",
+ "score_kind": "probability_predicted_class",
+ "probabilities_saved": true,
+ "decision_scores_saved": false,
+ "ba_delta_vs_report": -3.055555555553369e-05,
+ "ba_within_0.001": true,
+ "notes": "Frozen one-shot test predictions from runs/audit-replay-20261117 (aggregate_diff verdict=identical); not re-fitted here. Only two clusters, so no clustered CI is reported.",
+ "frozen": true
+}

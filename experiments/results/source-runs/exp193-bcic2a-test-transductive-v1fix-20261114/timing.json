@@ -1,0 +1,31 @@
+{
+  "duration_source": "fs",
+  "finished_at": "2026-11-17T08:30:34.361Z",
+  "fs_span_s": 239424.664,
+  "n_files": 4,
+  "notes": [
+    "文件系统跨度 66.51 h 偏大：可能包含事后补写/跨天空闲，不是纯计算耗时（有 elapsed_s/meta 时以它们为准）",
+    "耗时由文件系统 birth/mtime 派生；写入粒度决定精度"
+  ],
+  "quality": "derived",
+  "recorded_at": "2026-11-19T08:30:42.029Z",
+  "recorded_by": "backfill",
+  "run_id": "exp193-bcic2a-test-transductive-v1fix-20261114",
+  "schema": "run_timing/v1",
+  "started_at": "2026-11-14T14:00:09.697Z",
+  "status": "completed",
+  "time_source": "fs",
+  "timeline": [
+    {
+      "at": "2026-11-14T14:00:09.697Z",
+      "event": "start",
+      "source": "fs"
+    },
+    {
+      "at": "2026-11-17T08:30:34.361Z",
+      "event": "finish",
+      "source": "fs"
+    }
+  ],
+  "wall_clock_s": 239424.664
+}

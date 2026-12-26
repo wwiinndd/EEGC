@@ -1,0 +1,29 @@
+schema: analagent/experiment/v1
+id: exp-carpenter-smoke
+task_type: smoke
+condition:
+  comparison_scope: none
+  note: "Carpenter asset gate smoke; no arm comparison and no performance claim"
+budget:
+  max_tool_calls: 20
+  max_revision_rounds: 0
+steps:
+  - id: carpenter
+    kind: role
+    role: carpenter
+    task_file: plugins/examples/tasks/carpenter-task.md
+    expect_files:
+      - bp_ratio/tool.yaml
+      - bp_ratio/tool.py
+      - bp_ratio/schema.json
+      - bp_ratio/test_tool.py
+      - bp_ratio/README.md
+    timeout_ms: 900000
+  - id: carpenter-gate
+    kind: asset
+    depends_on: [carpenter]
+    source: ${RUN_DIR}/roles/carpenter/bp_ratio
+    run_test: true
+    require: [tests, provenance, license]
+    timeout_ms: 120000
+    output: ${RUN_DIR}/asset-gate.json

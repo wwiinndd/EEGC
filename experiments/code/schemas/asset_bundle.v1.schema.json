@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asset_bundle.v1.schema.json",
+  "title": "asset_bundle/v1 — 资产包 manifest（T-081）",
+  "$comment": "设计依据：notes/t020-t081-draft-2026-11-03.md。hash 不含 id/created_at/notes/reviewer/reviewed_at；含 review.status。解析器：tools/resolve_state.py。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "kind",
+    "generated_by",
+    "generation_phase",
+    "assets",
+    "review"
+  ],
+  "properties": {
+    "schema": {
+      "const": "asset_bundle/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^AB-[A-Za-z0-9._-]+$"
+    },
+    "kind": {
+      "enum": ["rule_library", "toolset", "primitives", "mixed"]
+    },
+    "parent_bundles": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/parent" },
+      "uniqueItems": true
+    },
+    "generated_by": {
+      "enum": ["arm-R", "arm-F", "human", "script"]
+    },
+    "generation_phase": {
+      "enum": ["G", "E"]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "data_scope": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset" }
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "parent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "hash"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^AB-[A-Za-z0-9._-]+$" },
+        "hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "path", "sha256"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["rule", "tool", "skill", "knowledge", "memory"] },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*\\.\\.).+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^(sha256:)?[a-f0-9]{64}$"
+        },
+        "entrypoint": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "data_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "enum": ["tool", "skill"] } },
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["entrypoint", "license"]
+          }
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["draft", "reviewed", "approved", "rejected"] },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "reviewed_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

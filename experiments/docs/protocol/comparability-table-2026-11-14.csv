@@ -1,0 +1,11 @@
+dataset,task,external,ours,split_relation,difference,tier
+TUAB,2类异常,REVE .8315 fine / Uni .8197 / CSBrain .8172,BA .7944（eval，开发估计）,同官方 split（患者不重叠）,"外部16双极10s@200Hz、409,455样本 vs 我们23导10s@250Hz、40窗/recording；同语料(TUEG)预训练",B 条件可比
+TUEV,6类事件,Uni .6991 / CSBrain .6903 / REVE .6759,BA .5435（官方 refine 2s@500Hz，16导）,"不同（BIOT/LaBraM 5s@200Hz 112,491 样本 vs 官方 refine 2s 113,353 窗）",窗长/采样/划分/样本数全不同；同语料预训练；外部不报逐类 recall,C 不可比
+BCIC-IV-2a,4类MI,REVE .6396 / CSBrain .5657 / Uni .5608,test07-09 .5272；test08-09 .5825（一次性）；dev nested .5000,部分：08-09 与 CSBrain/REVE 的 test 被试同一批；但 CSBrain train1-5/val6-7 vs 我们 train01-06,"训练集/val 不同；[2,6]s@200Hz vs 4s@250Hz；test 仅 2-3 被试",B 条件可比（仅08-09）
+HMC,5类睡眠,REVE .7401 / CSBrain .7345 / Uni .7311,train-only .7043(base)/.7202(调权)；test .6814（复用，开发估计）,不同（外部 100/25/26 被试 vs 我们 106/45）,被试划分不同；test 已复用,B 条件可比
+TUSL,3类,CSBrain .8571 / Uni .7844,nested .6718；固定 test .5714,不同（245样本6:2:2 vs 299段 patient-grouped）,样本数/通道(23 vs 19)/划分不同；CSBrain 同语料预训练,C 不可比
+TDBrain,2类（四口径）,Uni .8369 fine/.8246 linear（2类定义未报告）,A .8498 / B .7312 / C .5601 / D .5793,无法对齐（Uni 可能用全量1274队列，我们490-1036）,标签定义未知；REVE 预训练含 TDBRAIN,C 不可比
+ADFTD,3类,Uni .7661（65人）,BA .5969（88人）,不同人群/人数,65 vs 88 人；协议未细报,C 不可比
+Zyma Workload,2类 rest/task,Uni .6644 fine/.6416 linear（划分未报告）；NeuroLM 同26/5/5划分（数值未核对）,test31-35 .9000（5被试，一次性）；零样本 LOSO-31 .7419（AUC .8085）,对 NeuroLM：同划分（26/5/5）；对 Uni：未报告,表示不同（手工特征 vs 预训练微调）；test 仅5被试；NeuroLM 数值/评估单位未核对,B（对 NeuroLM 待核对）；对 Uni C
+SEED（3类情绪，历史）,3类情绪,Uni .7337 fine（split/层未报告；Table 7 元数据自相矛盾；预训练含 SEED-IV）,E3+E4 combined N20：vote .6202 / fm .8376（E-test 4 被试）；E0 .7212/.7354；E2 .4838,未知（Uni split 未报告）,层不同（全量 fine-tune vs 20 标签/被试+无标签归一化）；vote/fm 差 21.7 pp；E-test 已复用,C（对 Uni）；无其他已核外部数字
+STEW,2类 rest/task,无,BA .9167 / AUC .9444,—,无外部同数据集数字（Uni 的 Workload 是 Zyma，不是 STEW）,D 无对照

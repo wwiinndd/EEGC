@@ -1,0 +1,87 @@
+{
+  "schema_version": "knowledge_supply/v2",
+  "visible_entry_ids": [
+    "common/output_format/v1",
+    "common/task_statement/v1"
+  ],
+  "externalized_refs": [
+    {
+      "ref_id": "ref-rules",
+      "kind": "file",
+      "path": "rule_library/rules.yaml",
+      "sha256": "6c621d1a05138a7888d37d9269a9da8e2e11e4aced2f6cfd24b05ab1b9e61bb0",
+      "tokens": 812,
+      "injected": false,
+      "injected_in": null,
+      "visible_to_arms": [
+        "R"
+      ],
+      "consumer": "rule_engine",
+      "content_class": "rules"
+    },
+    {
+      "ref_id": "ref-plan-block",
+      "kind": "prompt_block",
+      "path": null,
+      "sha256": "496aca80e4d8f29fb8e8cd816c3afb48d3f103970b3a2ee1600c08ca67326dee",
+      "tokens": 120,
+      "injected": true,
+      "injected_in": "plan_selection",
+      "visible_to_arms": [
+        "F"
+      ],
+      "consumer": null,
+      "content_class": "primitives"
+    }
+  ],
+  "token_budget": 40000,
+  "measured_prompt_tokens": {
+    "R": 18400,
+    "F": 21500,
+    "L": 29623
+  },
+  "tokenizer": {
+    "id": "dsh-token-meter/0.2",
+    "version": "0.2.0-rc.2",
+    "count_method": "tokenizer"
+  },
+  "tolerance": {
+    "closure_tokens": 8,
+    "a3_tokens": 32,
+    "basis": "tokenizer_boundary",
+    "declared_at": "2026-10-17T00:00:00Z"
+  },
+  "supply_ledger": {
+    "path": "runs/run-001/supply/supply_ledger.json",
+    "sha256": "fe14010b4fe83303852f0467c919ef9a7ca089b91e96e3aad7d426dd87079297"
+  },
+  "supply_report": [
+    {
+      "ref_id": "ref-rules",
+      "tokens": 812,
+      "consumer": "rule_engine",
+      "aligned": false,
+      "note": "规则库由规则引擎直接消费，不进 prompt"
+    }
+  ],
+  "arms": {
+    "R": {
+      "decision_calls": {
+        "n": 0,
+        "prompt_tokens": 0
+      }
+    },
+    "F": {
+      "decision_calls": {
+        "n": 0,
+        "prompt_tokens": 0
+      }
+    },
+    "L": {
+      "decision_calls": {
+        "n": 1180,
+        "prompt_tokens": 8123
+      }
+    }
+  }
+}

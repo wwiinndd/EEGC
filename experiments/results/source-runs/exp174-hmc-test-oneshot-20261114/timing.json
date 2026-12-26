@@ -1,0 +1,39 @@
+{
+  "duration_source": "artifact:hmc_test.json#elapsed_s",
+  "finished_at": "2026-11-14T11:36:13.607Z",
+  "fs_span_s": 248276.098,
+  "n_files": 3,
+  "notes": [
+    "时间戳由 hmc_test.json 的 mtime 与 elapsed_s=187.6s 反推",
+    "文件系统跨度 68.97 h 偏大：可能包含事后补写/跨天空闲，不是纯计算耗时（有 elapsed_s/meta 时以它们为准）",
+    "elapsed_s=187.6s（hmc_test.json）与文件系统跨度 248276.1s 差异 +248088.5s；两者都保留",
+    "耗时来自脚本自报，时间戳来自文件系统"
+  ],
+  "quality": "mixed",
+  "recorded_at": "2026-11-19T08:30:41.776Z",
+  "recorded_by": "backfill",
+  "run_id": "exp174-hmc-test-oneshot-20261114",
+  "schema": "run_timing/v1",
+  "started_at": "2026-11-14T11:33:06.007Z",
+  "status": "completed",
+  "time_source": "artifact",
+  "timeline": [
+    {
+      "at": "2026-11-14T11:33:06.007Z",
+      "event": "start",
+      "source": "artifact"
+    },
+    {
+      "at": "2026-11-14T11:36:13.607Z",
+      "event": "artifact:hmc_test.json（elapsed_s=187.6s）",
+      "offset_s": 187.6,
+      "source": "artifact"
+    },
+    {
+      "at": "2026-11-14T11:36:13.607Z",
+      "event": "finish",
+      "source": "artifact"
+    }
+  ],
+  "wall_clock_s": 187.6
+}

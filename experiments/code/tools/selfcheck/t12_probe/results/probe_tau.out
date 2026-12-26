@@ -1,0 +1,10 @@
+baseline (a3=2, closure=8):
+  VERDICT pass exit 0
+tau_a3_tokens_2              a3_tokens=2     VERDICT=pass  exit=0  hits=[]
+tau_a3_tokens_3              a3_tokens=3     VERDICT=fail  exit=1  hits=[('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap')]
+tau_a3_tokens_65             a3_tokens=65    VERDICT=fail  exit=1  hits=[('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap')]
+tau_a3_tokens_5000           a3_tokens=5000  VERDICT=fail  exit=1  hits=[('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap'), ('A3', 'fail', 'tolerance_above_cap')]
+tau_closure_tokens_8         closure_tokens=8     VERDICT=pass  exit=0  hits=[]
+tau_closure_tokens_9         closure_tokens=9     VERDICT=fail  exit=1  hits=[('A3′.1', 'fail', 'tolerance_above_cap')]
+tau_closure_tokens_33        closure_tokens=33    VERDICT=fail  exit=1  hits=[('A3′.1', 'fail', 'tolerance_above_cap')]
+tau_closure_tokens_500       closure_tokens=500   VERDICT=fail  exit=1  hits=[('A3′.1', 'fail', 'tolerance_above_cap')]

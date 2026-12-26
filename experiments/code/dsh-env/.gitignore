@@ -1,0 +1,3 @@
+# 本地 DSH_HOME：不入库
+.dsh-home/
+*.bak.*

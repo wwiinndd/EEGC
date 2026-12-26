@@ -1,0 +1,101 @@
+segments (45000, 310) clips 675 subjects 15 1s
+features ready 2s
+5fold v0_fm_clipmean: 0.6978 ± 0.0548 (oof 0.6978) 4s
+5fold v1_fm_sessionz: 0.7911 ± 0.0341 (oof 0.7911) 5s
+5fold v2_fm_meanstd: 0.7007 ± 0.0346 (oof 0.7007) 10s
+5fold v3_seg_lda_clipmean: 0.6548 ± 0.0401 (oof 0.6548) 21s
+5fold v4_vote: 0.6711 ± 0.0376 (oof 0.6711) 30s
+5fold v5_ens_fm_vote: 0.6948 ± 0.0543 (oof 0.6948) 42s
+5fold v6_fm_clipz: 0.6844 ± 0.0509 (oof 0.6844) 43s
+loso v0_fm_clipmean: 0.6963 ± 0.0863 (oof 0.6963) 47s
+loso v1_fm_sessionz: 0.8074 ± 0.0654 (oof 0.8074) 51s
+loso v2_fm_meanstd: 0.7067 ± 0.0898 (oof 0.7067) 65s
+loso v3_seg_lda_clipmean: 0.6548 ± 0.1163 (oof 0.6548) 99s
+loso v4_vote: 0.6637 ± 0.1078 (oof 0.6637) 137s
+loso v5_ens_fm_vote: 0.6993 ± 0.0860 (oof 0.6993) 177s
+loso v6_fm_clipz: 0.6844 ± 0.0905 (oof 0.6844) 181s
+per-subject: dev mean 0.7111 eval mean 0.6611
+G-dev-only 5fold v0: 0.7163 (oof 0.7152)
+nested fold0: best v1_fm_sessionz inner 0.7593 outer 0.8222 203s
+nested fold1: best v1_fm_sessionz inner 0.7463 outer 0.8000 223s
+nested fold2: best v1_fm_sessionz inner 0.7722 outer 0.8222 242s
+nested fold3: best v1_fm_sessionz inner 0.7611 outer 0.7630 262s
+nested fold4: best v1_fm_sessionz inner 0.7944 outer 0.7481 283s
+nested 5fold: 0.7911 (oof 0.7911)
+multiseed v0_fm_clipmean: 0.7040 ± 0.0098 290s
+multiseed v1_fm_sessionz: 0.8030 ± 0.0100 296s
+{
+ "5fold": {
+  "v0_fm_clipmean": [
+   0.6978,
+   0.0548
+  ],
+  "v1_fm_sessionz": [
+   0.7911,
+   0.0341
+  ],
+  "v2_fm_meanstd": [
+   0.7007,
+   0.0346
+  ],
+  "v3_seg_lda_clipmean": [
+   0.6548,
+   0.0401
+  ],
+  "v4_vote": [
+   0.6711,
+   0.0376
+  ],
+  "v5_ens_fm_vote": [
+   0.6948,
+   0.0543
+  ],
+  "v6_fm_clipz": [
+   0.6844,
+   0.0509
+  ]
+ },
+ "loso": {
+  "v0_fm_clipmean": [
+   0.6963,
+   0.0863
+  ],
+  "v1_fm_sessionz": [
+   0.8074,
+   0.0654
+  ],
+  "v2_fm_meanstd": [
+   0.7067,
+   0.0898
+  ],
+  "v3_seg_lda_clipmean": [
+   0.6548,
+   0.1163
+  ],
+  "v4_vote": [
+   0.6637,
+   0.1078
+  ],
+  "v5_ens_fm_vote": [
+   0.6993,
+   0.086
+  ],
+  "v6_fm_clipz": [
+   0.6844,
+   0.0905
+  ]
+ },
+ "nested_5fold": [
+  0.7911,
+  0.0341,
+  0.791111111111111,
+  [
+   "v1_fm_sessionz",
+   "v1_fm_sessionz",
+   "v1_fm_sessionz",
+   "v1_fm_sessionz",
+   "v1_fm_sessionz"
+  ]
+ ],
+ "dev_only": 0.7163
+}

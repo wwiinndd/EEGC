@@ -1,0 +1,70 @@
+{
+ "schema": "predictions_evidence/v1",
+ "created_at": "2026-11-17T16:24:32+0800",
+ "script": {
+  "path": "/home/argonaut/WeeklyRepo/tools/zyma_test_calib.py",
+  "sha256": "2d56f281f6626091b729dfbbef834aaee601dd706efee225797fa16186e5c308"
+ },
+ "inputs": [
+  {
+   "path": "runs/exp149-zyma-dev-optimize-20261114/features_multiscale.npz",
+   "sha256": "dad692fb445da5407bb631e7fe307aeff0abfd8ee4211b84a03e8c6505d0c851"
+  },
+  {
+   "path": "runs/exp197-zyma-test-calib-20261114/prereg.json",
+   "sha256": "9bc774edc163b34c635674570723d8a5b2670b6cc1154638382695c1d8a3b268"
+  }
+ ],
+ "classes": [
+  0,
+  1
+ ],
+ "n_classes": 2,
+ "fold_convention": "1 = one-shot test (holdout test fold)",
+ "confidence_definition": "max predicted-class probability — 分类器没有自报置信度；禁止与 claims[].confidence（五档序数）混算，见 02-core-contract §3.5 规则 1",
+ "l21_compliance": "NO — 缺 meta.json / splits.json / split_digest / frozen_at 链",
+ "note": {
+  "result": "zyma_test.json",
+  "arms": [
+   "primary_subj_center",
+   "secondary_subj_z"
+  ],
+  "transductive": "逐被试中心化用 test 无标签窗；标签只用于最终评估"
+ },
+ "arms": [
+  {
+   "name": "primary_subj_center",
+   "n": 290,
+   "n_subjects": 5,
+   "score_kind": "probability_pos",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/zyma_calib/predictions/primary_subj_center/predictions.jsonl",
+     "sha256": "cb844119a08996c1ac2b834dae0572ca9cc7691bf6a36290c39eaef5b4fcc6b3"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/zyma_calib/predictions/primary_subj_center/probabilities.npz",
+     "sha256": "854ea480c927430fcc0ed71ebd57796e00f28ff3b7a763408b78663535eda24f"
+    }
+   }
+  },
+  {
+   "name": "secondary_subj_z",
+   "n": 290,
+   "n_subjects": 5,
+   "score_kind": "probability_pos",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/zyma_calib/predictions/secondary_subj_z/predictions.jsonl",
+     "sha256": "b7f1ae745610f987fa4e7ae3a9f4331979376f5fe7711531c8346431d69ebd89"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/zyma_calib/predictions/secondary_subj_z/probabilities.npz",
+     "sha256": "f0545cf328a861cb60308e2685e9772baf9b52c40a1cff98b694ffff1cf2e6ed"
+    }
+   }
+  }
+ ]
+}

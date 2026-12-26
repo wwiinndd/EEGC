@@ -1,0 +1,4 @@
+ref feats (88, 190)
+2class ref LOSO 0.8099 [0.7062924404101996, 0.904992595124174]
+3class nested 0.7005 delta 0.0405 [-0.025135281385281476, 0.11808467215256004]
+wrote runs/exp219-adftd-spatial-20261117/adftd_ci.json

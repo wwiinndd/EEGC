@@ -1,0 +1,10 @@
+{
+ "schema": "audit_replay_diff/v1",
+ "original": "runs/exp176-bcic2a-test-oneshot-20261114/bcic_test.json",
+ "replay": "runs/audit-replay-20261117/bcic/bcic_test.json",
+ "n_numeric_fields": 53,
+ "max_abs_diff": 0.0,
+ "tol": 1e-12,
+ "mismatches": [],
+ "verdict": "identical"
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decode_plan.schema.json",
+  "title": "decode_plan/v1",
+  "description": "Arms F/R decode plan. For F main comparison, selection_mode=precomputed_report and selection_tool_calls=0 (A).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "arm",
+    "round",
+    "fold",
+    "selected_on",
+    "candidate_space",
+    "steps",
+    "selection",
+    "rationale"
+  ],
+  "properties": {
+    "schema": {
+      "const": "decode_plan/v1"
+    },
+    "arm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "decision_rule_source",
+        "primitives_commit"
+      ],
+      "properties": {
+        "id": {
+          "const": "F"
+        },
+        "decision_rule_source": {
+          "const": "frozen_primitives"
+        },
+        "primitives_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fold": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "selected_on": {
+      "const": "inner_fold"
+    },
+    "candidate_space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_plans",
+        "hash"
+      ],
+      "properties": {
+        "n_plans": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "space_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "primitive_id",
+          "params"
+        ],
+        "properties": {
+          "primitive_id": {
+            "enum": [
+              "bandpass",
+              "bandpower",
+              "bandpower5",
+              "covariance",
+              "csp",
+              "lda",
+              "logreg"
+            ]
+          },
+          "params": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterion",
+        "selection_report_sha256",
+        "selection_mode",
+        "selection_tool_calls",
+        "chosen_rank"
+      ],
+      "properties": {
+        "criterion": {
+          "const": "mean_inner_balanced_accuracy"
+        },
+        "selection_report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "selection_mode": {
+          "const": "precomputed_report"
+        },
+        "selection_tool_calls": {
+          "const": 0
+        },
+        "chosen_rank": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

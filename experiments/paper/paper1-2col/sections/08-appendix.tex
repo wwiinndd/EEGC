@@ -1,0 +1,65 @@
+\section{Additional Details}
+\label{app:details}
+
+The appendix presents per-dataset scale, preprocessing and splits, candidate spaces, metric figures, the execution environment, an end-to-end case, and observations on human--agent collaboration.
+
+\subsection{Dataset Details}
+\label{app:datasets}
+
+Table~\ref{tab:datasets} lists the reported-pool scale, preprocessing, evaluation unit and protocol, split, and chance level behind Tables~\ref{tab_r1}--\ref{tab_r3}; the final features and classifiers are given in Table~\ref{tab:f}. Filtering and resampling are frozen primitives fixed before a run starts; steps not provided by the dataset are left untouched (marked ``--'').
+
+\input{tables/tab_datasets}
+
+Some preprocessing conditions use unlabelled target-subject data (Euclidean alignment, CORAL, self-training, or per-subject calibration); the table marks these as transductive. Numbers under such a condition should be read under that setting rather than as zero-shot results.
+
+\subsection{Candidate Spaces}
+\label{app:spaces}
+
+Table~\ref{tab:spaces} lists the frozen candidate space of each task. A space is frozen before the task starts (sha256 recorded); the final reported configuration is given in Table~\ref{tab:f}.
+
+\input{tables/tab_spaces}
+
+\subsection{Metric Figures}
+\label{app:metrics}
+
+Figures~\ref{fig:recall} and~\ref{fig:calibration} plot the metrics from Section~\ref{sec:metrics-detail}: the per-class recall range together with the majority-class fraction, and the relation between AUC and ECE.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{appendix/figA1-recall-range.png}
+  \caption{Per-class recall range (line ends are the minimum and maximum; the orange tick marks the majority-class fraction).}
+  \label{fig:recall}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{appendix/figA2-calibration.png}
+  \caption{AUC versus ECE (TUSL has no calibrated probabilities and is not plotted).}
+  \label{fig:calibration}
+\end{figure}
+
+
+\subsection{Execution Environment}
+\label{app:env}
+
+The system runs on the DeepSeek Harness (DSH) and its \texttt{analagent} experiment plugin. The plugin defines the run contract (spec, goal, stage and split, metrics), starts one cold session per role, and writes a per-run directory; the DSH version is recorded in every run's metadata, and the runs behind the reported results were produced with DSH 0.2.1-rc.5, 0.2.2-rc.1 and 0.2.2-rc.3. Python is used only for the numeric analysis and the metric computation.
+
+All five roles are fixed to the same configuration: provider \texttt{deepseek-official}, model \texttt{deepseek-flash} (DeepSeek-V4.1-Flash), temperature left at the model default (not overridden), the \texttt{native} headless tool set, the model-default context window, and \texttt{workspace-write} permission with the working directory \texttt{runs/<run\_id>/roles/<role>/}. The only intended difference between roles is the prompt (Section~\ref{sec:composition}). No budget cap is imposed and only the actual consumption is recorded, so we do not claim that the compared arms received equal budgets.
+
+The numeric layer is Python 3.14.8 with NumPy 2.5.4, SciPy 1.18.1 and scikit-learn 1.9.1. Deep-learning dependencies (PyTorch 2.9.1 with CUDA 12.8 and Braindecode 2.0.0) are pinned by a lock file for the deep-learning side experiments; no result reported here uses them, and the numbers in Tables~\ref{tab_r1}--\ref{tab_r3}, \ref{tab:metrics} and \ref{tab:metrics-prob} are computed on CPU from cached features.
+
+Experiments run on a single machine: an Intel Xeon Silver 4215R (16 vCPUs), 30 GiB of memory and an NVIDIA Quadro RTX 4000 (8 GB) under Ubuntu 26.04.1. Versions are pinned in a manifest and lock files that are checked before a run, and the API credentials are injected from the environment and never stored in the repository. Each run directory keeps the spec hash, the frozen plan, the split-manifest hash, the per-trial predictions and the environment versions, so every number in the tables can be replayed from the records.
+
+\subsection{End-to-End Case: BCIC-IV-2a}
+\label{app:case}
+
+The final plan for BCIC-IV-2a is a complete example of ``knowledge $\rightarrow$ rules $\rightarrow$ plan $\rightarrow$ frozen run''. The task card first fixes the split (A01--05 for training, A06--07 for validation but unused, and A08--09 for one-shot test) and the preprocessing (0.3--40 Hz, 800 samples, 200 Hz). The knowledge hypotheses are that motor-imagery spatial information can be carried by covariance geometry (the Riemannian tangent space~\cite{congedo2017riemannian}) and that cross-subject covariance shift can be corrected by Euclidean alignment and CORAL~\cite{he2020euclidean,sun2016coral}. These hypotheses are written as rules and instantiated as a plan: the statistics of EA are taken from all unlabelled subject and session data, tangent-space features are followed by CORAL and self-training, and the classifier is LDA.
+
+The plan is frozen before the run and recorded as a preregistration; the test set is scored once, giving .5851. The frozen file (\texttt{prereg.json}) records the split, preprocessing parameters, the scope of EA, and the configuration of CORAL and self-training, so a post-hoc check only needs to compare the frozen hash. This case shows that knowledge is not ``written into a prompt''; it is decomposed into checkable hypotheses, mapped to a reproducible plan, and run only once after freezing.
+
+\subsection{Observations on Human--Agent Collaboration}
+\label{app:collaboration}
+
+The project keeps a directory and metadata for every run. The repository currently contains 554 run directories and 208 EXP records, of which 549 runs are registered in \texttt{runs/INDEX.md}. In the wall-clock accounting of 2026-11-17, 235 runs had complete experiment notes and 77 recorded a wall-clock duration (the other 158 did not). The 46 recorded runs on the nine datasets total 7.83 h; adding runs for plugins, figures, and audits brings the total to 10.55 h. These are single-machine wall-clock times and exclude human design and agent planning; multi-process runs consume more core-hours. The numbers are therefore a lower bound on the machine time of the whole study, not a basis for direct comparison with GPU hours.
+
+From the collaboration process, humans are mainly responsible for three things: approving preprocessing primitives and the rule library (or delegating that approval to an authorized agent), confirming the split and budget on the task card, and adjudicating rework when the auditors' vote fails. Agents are responsible for drafting rules, selecting plans inside the candidate space, executing runs, and writing results back to memory. Because every run, every rule, and every round of rework is kept in the directory and the ledger, ``which decisions were made by humans and which by agents'' can be checked item by item afterwards.

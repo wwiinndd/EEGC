@@ -1,0 +1,20 @@
+{
+  "report_id": "run-001",
+  "report_digest": "845e91831319e89c4d656bdb80c278ac09a7230d61e5dfd2e1b1fbb436ac8917",
+  "reviewer": "Sailor1",
+  "round": 1,
+  "criteria": [
+    {
+      "id": "evidence_complete",
+      "status": "fail",
+      "severity": "high",
+      "problem": "c2 的 evidence 为空",
+      "required_fix": "补一条可解析指针"
+    },
+    {
+      "id": "stats_reported",
+      "status": "pass"
+    }
+  ],
+  "verdict": "needs_revision"
+}

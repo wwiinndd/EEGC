@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan.schema.json",
+  "title": "Plan v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "goal_id",
+    "round",
+    "data_understanding",
+    "steps",
+    "acceptance_checklist",
+    "risks"
+  ],
+  "properties": {
+    "schema": {
+      "const": "plan.v1"
+    },
+    "goal_id": {
+      "type": "string"
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "data_understanding": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "fact",
+          "evidence"
+        ],
+        "properties": {
+          "fact": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "type",
+              "ref"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "源文档示例 registry；取值域 TODO(待定)"
+              },
+              "ref": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "owner",
+          "action",
+          "why"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "owner": {
+            "enum": [
+              "Captain",
+              "Carpenter",
+              "Sailor0",
+              "Sailor1",
+              "Sailor2"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "description": "源文档示例 create / analyze；取值域 TODO(待定)"
+          },
+          "asset_kind": {
+            "type": "string",
+            "description": "源文档示例 tool；取值域 TODO(待定)"
+          },
+          "name": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "reuse_check": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "produces": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "create"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "required": [
+                "reuse_check"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "acceptance_checklist": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

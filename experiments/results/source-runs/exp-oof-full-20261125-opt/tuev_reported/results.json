@@ -1,0 +1,235 @@
+{
+ "dataset": "TUEV",
+ "protocol": "full-5fold-grouped",
+ "label": "full-data cross-validation; no held-out test; exploratory",
+ "n_samples": 112237,
+ "n_samples_unit": "window",
+ "n_files": 517,
+ "n_groups": 370,
+ "n_groups_detail": {
+  "train_val_patient_prefixes": 290,
+  "test_recordings": 80
+ },
+ "n_folds": 5,
+ "grouping_key": "train/val: patient prefix; official test: recording index from file name (test set has no patient key)",
+ "seed": 20261125,
+ "evaluation_unit": "window",
+ "main_pipeline": "morph224 (+) morph2 equal-weight probability average; each arm StandardScaler + LogisticRegression(C=0.5, balanced); this IS the reported TUEV pipeline (tuev-f-e2-final / dev-anchor)",
+ "variants": {
+  "reported_morph224_plus_morph2": {
+   "variant": "reported_morph224_plus_morph2",
+   "n_folds": 5,
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_test_windows": 23486,
+     "n_test_groups": 72,
+     "ba": 0.7141557381662816,
+     "kappa": 0.6158664351974363
+    },
+    {
+     "fold": 1,
+     "n_test_windows": 22181,
+     "n_test_groups": 74,
+     "ba": 0.6164439139947451,
+     "kappa": 0.5230487909353809
+    },
+    {
+     "fold": 2,
+     "n_test_windows": 22183,
+     "n_test_groups": 76,
+     "ba": 0.6695466927726743,
+     "kappa": 0.6263923552233301
+    },
+    {
+     "fold": 3,
+     "n_test_windows": 22149,
+     "n_test_groups": 74,
+     "ba": 0.7194728010039775,
+     "kappa": 0.5843479007196694
+    },
+    {
+     "fold": 4,
+     "n_test_windows": 22238,
+     "n_test_groups": 74,
+     "ba": 0.6490204860576472,
+     "kappa": 0.6056353063651587
+    }
+   ],
+   "per_fold_ba": [
+    0.7141557381662816,
+    0.6164439139947451,
+    0.6695466927726743,
+    0.7194728010039775,
+    0.6490204860576472
+   ],
+   "balanced_accuracy_mean": 0.6737279263990652,
+   "balanced_accuracy_sd": 0.043693248668719195,
+   "oof_ba": 0.6752206854477737,
+   "oof_kappa": 0.5920294715568499
+  },
+  "base_small_0.1_0.45_0.45": {
+   "variant": "base_small_0.1_0.45_0.45",
+   "n_folds": 5,
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_test_windows": 23486,
+     "n_test_groups": 72,
+     "ba": 0.7199276634235406,
+     "kappa": 0.6212661848467924
+    },
+    {
+     "fold": 1,
+     "n_test_windows": 22181,
+     "n_test_groups": 74,
+     "ba": 0.621942480442068,
+     "kappa": 0.5331034862591933
+    },
+    {
+     "fold": 2,
+     "n_test_windows": 22183,
+     "n_test_groups": 76,
+     "ba": 0.6713380388283969,
+     "kappa": 0.6334308364034826
+    },
+    {
+     "fold": 3,
+     "n_test_windows": 22149,
+     "n_test_groups": 74,
+     "ba": 0.7209190331427241,
+     "kappa": 0.5859249769377102
+    },
+    {
+     "fold": 4,
+     "n_test_windows": 22238,
+     "n_test_groups": 74,
+     "ba": 0.6533604110374829,
+     "kappa": 0.6080893901272773
+    }
+   ],
+   "per_fold_ba": [
+    0.7199276634235406,
+    0.621942480442068,
+    0.6713380388283969,
+    0.7209190331427241,
+    0.6533604110374829
+   ],
+   "balanced_accuracy_mean": 0.6774975253748424,
+   "balanced_accuracy_sd": 0.04299025044181817,
+   "oof_ba": 0.6786946665936481,
+   "oof_kappa": 0.597340320369268
+  },
+  "et300_morph224_plus_morph2": {
+   "variant": "et300_morph224_plus_morph2",
+   "n_folds": 5,
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_test_windows": 23486,
+     "n_test_groups": 72,
+     "ba": 0.5470104361988715,
+     "kappa": 0.44729157233626204
+    },
+    {
+     "fold": 1,
+     "n_test_windows": 22181,
+     "n_test_groups": 74,
+     "ba": 0.6341608646888358,
+     "kappa": 0.5856123817506965
+    },
+    {
+     "fold": 2,
+     "n_test_windows": 22183,
+     "n_test_groups": 76,
+     "ba": 0.6402750994876897,
+     "kappa": 0.7365730329898821
+    },
+    {
+     "fold": 3,
+     "n_test_windows": 22149,
+     "n_test_groups": 74,
+     "ba": 0.5930930939340008,
+     "kappa": 0.6224395705469351
+    },
+    {
+     "fold": 4,
+     "n_test_windows": 22238,
+     "n_test_groups": 74,
+     "ba": 0.5389809120343093,
+     "kappa": 0.5140346556208101
+    }
+   ],
+   "per_fold_ba": [
+    0.5470104361988715,
+    0.6341608646888358,
+    0.6402750994876897,
+    0.5930930939340008,
+    0.5389809120343093
+   ],
+   "balanced_accuracy_mean": 0.5907040812687414,
+   "balanced_accuracy_sd": 0.0472649608831546,
+   "oof_ba": 0.5862739809041273,
+   "oof_kappa": 0.5808013713189488
+  }
+ },
+ "data_sources": [
+  "runs/exp143-tuev-biot-rewindow-20261114/features_biot5s.npz",
+  "runs/exp161-tuev-morph5s-20261114/morph5s.npz",
+  "runs/exp163-tuev-morph2-20261114/morph2.npz"
+ ],
+ "notes": "Reported pipeline re-run on ALL TUEV files (train 286 + val 73 + test 158). This is the apples-to-apples full-data CV counterpart of the reported .6011 dev OOF and .5546 one-shot test; the earlier experiment run used the task-book's ExtraTrees(300)+80-D row, which is a different pipeline.",
+ "main": {
+  "variant": "reported_morph224_plus_morph2",
+  "n_folds": 5,
+  "per_fold": [
+   {
+    "fold": 0,
+    "n_test_windows": 23486,
+    "n_test_groups": 72,
+    "ba": 0.7141557381662816,
+    "kappa": 0.6158664351974363
+   },
+   {
+    "fold": 1,
+    "n_test_windows": 22181,
+    "n_test_groups": 74,
+    "ba": 0.6164439139947451,
+    "kappa": 0.5230487909353809
+   },
+   {
+    "fold": 2,
+    "n_test_windows": 22183,
+    "n_test_groups": 76,
+    "ba": 0.6695466927726743,
+    "kappa": 0.6263923552233301
+   },
+   {
+    "fold": 3,
+    "n_test_windows": 22149,
+    "n_test_groups": 74,
+    "ba": 0.7194728010039775,
+    "kappa": 0.5843479007196694
+   },
+   {
+    "fold": 4,
+    "n_test_windows": 22238,
+    "n_test_groups": 74,
+    "ba": 0.6490204860576472,
+    "kappa": 0.6056353063651587
+   }
+  ],
+  "per_fold_ba": [
+   0.7141557381662816,
+   0.6164439139947451,
+   0.6695466927726743,
+   0.7194728010039775,
+   0.6490204860576472
+  ],
+  "balanced_accuracy_mean": 0.6737279263990652,
+  "balanced_accuracy_sd": 0.043693248668719195,
+  "oof_ba": 0.6752206854477737,
+  "oof_kappa": 0.5920294715568499
+ },
+ "elapsed_s": 1312.9
+}

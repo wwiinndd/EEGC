@@ -1,0 +1,31 @@
+{
+  "duration_source": "fs",
+  "finished_at": "2026-11-17T08:30:34.361Z",
+  "fs_span_s": 238877.075,
+  "n_files": 4,
+  "notes": [
+    "文件系统跨度 66.35 h 偏大：可能包含事后补写/跨天空闲，不是纯计算耗时（有 elapsed_s/meta 时以它们为准）",
+    "耗时由文件系统 birth/mtime 派生；写入粒度决定精度"
+  ],
+  "quality": "derived",
+  "recorded_at": "2026-11-19T08:30:42.084Z",
+  "recorded_by": "backfill",
+  "run_id": "exp197-zyma-test-calib-20261114",
+  "schema": "run_timing/v1",
+  "started_at": "2026-11-14T14:09:17.287Z",
+  "status": "completed",
+  "time_source": "fs",
+  "timeline": [
+    {
+      "at": "2026-11-14T14:09:17.287Z",
+      "event": "start",
+      "source": "fs"
+    },
+    {
+      "at": "2026-11-17T08:30:34.361Z",
+      "event": "finish",
+      "source": "fs"
+    }
+  ],
+  "wall_clock_s": 238877.075
+}

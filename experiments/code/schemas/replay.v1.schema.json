@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "replay.v1.schema.json",
+  "title": "Decision replay（臂 R / F 的判定重放产物）",
+  "$comment": "权威：docs/analagent/03-trace.md §4.10（存在条件；**已登记**，覆盖 F/R 两臂：`arm_id {F,R}`、`method {primitives_replay/v1, rules_replay/v1}`、来源键 `decision_source_commit`；captain 2026-10-17 同步）+ 15a §5.5.2 A3′.5 / §12-R14。残差：重放产物的产地仍由编排器声明（`TODO-15a-8` 家族），故 A3′.5 强于『数申报的 call_class』但**弱于**『已证明未调用 LLM』。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "arm_id",
+    "method",
+    "decision_source_commit",
+    "decode_plan_sha256",
+    "splits_manifest_hash",
+    "n_trials",
+    "trials",
+    "replay_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "replay/v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "arm_id": {
+      "enum": [
+        "F",
+        "R"
+      ]
+    },
+    "method": {
+      "enum": [
+        "primitives_replay/v1",
+        "rules_replay/v1"
+      ]
+    },
+    "decode_plan_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "splits_manifest_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "n_trials": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "trials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trial_id",
+          "y_pred",
+          "confidence",
+          "decided"
+        ],
+        "properties": {
+          "trial_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "y_pred": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "decided": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "replay_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256(canonical_json(trials))，用于自洽检查"
+    },
+    "decision_source_commit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "F: meta.primitives_commit；R: meta.arm.rule_library_commit"
+    }
+  },
+  "description": "权威：docs/analagent/15a-protocol-spec.md §5.5.2 A3′.5 / §12-R14。臂 F（frozen_primitives）用 primitives_replay/v1，臂 R（rule_library）用 rules_replay/v1；落盘 predictions 必须能被纯代码重放逐 trial 复现。残差：重放产物产地仍由编排器声明。",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "arm_id": {
+            "const": "F"
+          }
+        },
+        "required": [
+          "arm_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "const": "primitives_replay/v1"
+          }
+        },
+        "required": [
+          "decision_source_commit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "arm_id": {
+            "const": "R"
+          }
+        },
+        "required": [
+          "arm_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "const": "rules_replay/v1"
+          }
+        },
+        "required": [
+          "decision_source_commit"
+        ]
+      }
+    }
+  ]
+}

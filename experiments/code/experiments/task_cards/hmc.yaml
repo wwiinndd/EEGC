@@ -1,0 +1,18 @@
+schema: task_card/v1
+task_id: hmc-5class
+dataset_id: ds-hmc
+task_family: eeg_decode
+n_classes: 5
+label_space: 5 类睡眠分期
+unit: epoch
+data_facts:
+  note: 口径沿用臂 D/手工实验的切窗与划分；禁止读 test 标签
+hypotheses:
+- id: H1
+  statement: 小型微调层能把通道/时序 token 的组合信息用起来，优于冻结池化特征
+  evidence: 臂 D 冻结特征在全通道均值处丢失通道身份（notes/dl-nine-task-summary-2026-11-19.md）
+  falsifiable: true
+  needs_channels: true
+prohibited:
+- test labels
+- test-informed hyperparameter choice

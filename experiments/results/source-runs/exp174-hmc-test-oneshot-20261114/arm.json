@@ -1,0 +1,11 @@
+{
+  "schema": "run_arm/v1",
+  "experiment": "EXP-141",
+  "note": "HMC 预注册一次性 test（SN128-SN154，23,871 epoch）：4 EEG 180 维 + 等权集成 BA .7334（CI [.7029,.7588]）；+EMG/EOG .7335；test 预算用尽",
+  "evidence": {
+    "derived": true,
+    "predictions_manifest": "runs/audit-replay-20261117/hmc/predictions/manifest.json",
+    "aggregate_diff": "runs/audit-replay-20261117/hmc/aggregate_diff.json",
+    "audit_note": "notes/predictions-gap-audit-2026-11-17.md"
+  }
+}

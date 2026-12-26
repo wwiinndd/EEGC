@@ -1,0 +1,10 @@
+{
+ "schema": "audit_replay_diff/v1",
+ "original": "runs/exp172-zyma-test-oneshot-20261114/zyma_test.json",
+ "replay": "runs/audit-replay-20261117/zyma/zyma_test.json",
+ "n_numeric_fields": 67,
+ "max_abs_diff": 0.0,
+ "tol": 0.0,
+ "mismatches": [],
+ "verdict": "identical"
+}

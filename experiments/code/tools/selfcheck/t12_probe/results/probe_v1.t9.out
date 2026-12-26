@@ -1,0 +1,13 @@
+v2 baseline: exit 2 | first lines: []
+
+v1 one arm: exit 2
+  stdout first lines: []
+  stderr: check_token_gates: INVALID  断言注册表违反 INV-034，本工具不可信：
+ - A2.1: pairing_gap 指向的 'TODO-15a-18' 不在 ownership.known_gaps（暂缺必须登记为缺口）
+ - A2.2: pairing_gap 指向的 'TODO-15a-18' 不在 ownership.known_gaps（暂缺必须登记为缺口）
+
+
+v1 json: exit 2 | verdict in json: ?
+v1 smoke single: exit 2 | stdout: 
+v1 strict: exit 2
+v1 batch-dir: exit 2

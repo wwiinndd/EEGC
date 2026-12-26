@@ -1,0 +1,34 @@
+
+### baseline: VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A2.1       pass                                 prompt_ratio_max=0.12 (token_budget 内；declared==meter)
+  A3.na      na    no_shared_call_class           部分对不可求值: class=decision: no_shared_call_class
+  A3′.1      pass                                 closure_residual_max=0 τ_used=8 (worst -)
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=3，扫描 3 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.4      pass                                 decision_calls（**按申报的 call_class 计**）: F=0 L=3 R=0；判定来源的强证据见 A3′.5
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### under-declared tool_read (24KB file, 120 tok): VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A2.1       pass                                 prompt_ratio_max=0.12 (token_budget 内；declared==meter)
+  A3.na      na    no_shared_call_class           部分对不可求值: class=decision: no_shared_call_class
+  A3′.1      pass                                 closure_residual_max=0 τ_used=8 (worst -)
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.4      pass                                 decision_calls（**按申报的 call_class 计**）: F=0 L=3 R=0；判定来源的强证据见 A3′.5
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### predictions via tool_read manifest block in review: VERDICT=pass exit=0
+  A1         pass                                 common_supply_hash=e6fe98fd960f arms=['R', 'F', 'L'] n_entries=2
+  A2.1       pass                                 prompt_ratio_max=0.12 (token_budget 内；declared==meter)
+  A3.na      na    no_shared_call_class           部分对不可求值: class=decision: no_shared_call_class
+  A3′.1      pass                                 closure_residual_max=0 τ_used=8 (worst -)
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=3，扫描 3 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A5         pass                                 评审视图合法、附件在 cap 内、指针可解析、predictions 不可达（cwd+transcript 已扫）
+
+### wrapped rules in cwd: A3′.1 vs A3′.3 pairing: VERDICT=pass exit=0
+  A3.na      na    no_shared_call_class           部分对不可求值: class=decision: no_shared_call_class
+  A3′.1      pass                                 closure_residual_max=0 τ_used=8 (worst -)
+  A3′.2      pass                                 ledger↔manifest 双向一致（injected items=12）
+  A3′.3      pass                                 noninjected_refs 全部已声明且不可达（refs=3，扫描 4 个角色 cwd 文件：整文件哈希 + 内容分片）
+  A3′.4      pass                                 decision_calls（**按申报的 call_class 计**）: F=0 L=3 R=0；判定来源的强证据见 A3′.5
+  >>> A3′.1 and A3′.3 both PASS: True

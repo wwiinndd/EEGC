@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.88}
+\caption{Experiments on Workload, HMC and TUSL. Balanced accuracy (higher is better); \textbf{bold} marks the best value in each column.}
+\label{tab_r3}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & Workload (2-class) & HMC (5-class) & TUSL (3-class) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Task-specific, trained from scratch (single-task)}} \\
+SPaRCNet~\cite{jing2023sparcnet} & 0.613 & 0.554 & 0.569 \\
+EEGNet~\cite{lawhern2018eegnet} & 0.609 & 0.622 & 0.574 \\
+CNN-Transformer & 0.591 & 0.642 & 0.556 \\
+EEGConformer~\cite{song2023eegconformer} & 0.659 & 0.698 & 0.597 \\
+FFCL~\cite{li2022ffcl} & 0.673 & 0.637 & 0.588 \\
+ST-Transformer~\cite{song2021sttransformer} & 0.604 & 0.595 & 0.493 \\
+ContraWR~\cite{yang2023contrawr} & 0.675 & 0.616 & 0.583 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pretrained only, frozen linear probe (multi-task pretraining)}} \\
+NeuroLM-XL~\cite{jiang2025neurolm} & 0.634 & 0.576 & 0.684 \\
+EEGPT~\cite{wang2024eegpt} & 0.630 & 0.703 & 0.729 \\
+Uni-NTFM (linear probe)~\cite{chen2026unintfm} & 0.638 & 0.716 & 0.731 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pretrained then fine-tuned on one dataset (single-task)}} \\
+BIOT~\cite{yang2023biot} & 0.665 & 0.686 & 0.576 \\
+LaBraM~\cite{jiang2024labram} & 0.661 & 0.729 & 0.762 \\
+CBraMod~\cite{wang2025cbramod} & 0.654 & 0.727 & 0.739 \\
+CSBrain~\cite{zhou2025csbrain} & -- & 0.735 & \textbf{0.857} \\
+REVE~\cite{elouahidi2025reve} & -- & \textbf{0.740} & -- \\
+Uni-NTFM (fine-tune)~\cite{chen2026unintfm} & 0.664 & 0.731 & 0.784 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Ours (no pretraining)}} \\
+\textbf{Ours} & \textbf{0.769} & 0.733 & 0.762 \\
+\bottomrule
+\end{tabular}
+\end{table}

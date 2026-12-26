@@ -1,0 +1,71 @@
+{
+ "dataset": "tuab",
+ "report_value": 0.8461,
+ "report_protocol": "全量 5 折 OOF，记录级聚合",
+ "pipeline": "all128 (bp80+se16+slope16+tot16) + HGB(300, lr .1, leaves 63)",
+ "n": 2990,
+ "n_groups": 2328,
+ "grouping_key": "patient (253 val/276 test patients in the report; full cache 2,328 patients)",
+ "evaluation_unit": "recording (mean window probability > .5)",
+ "class_order": [
+  0,
+  1
+ ],
+ "class_names": [
+  "normal",
+  "abnormal"
+ ],
+ "balanced_accuracy": 0.8460637378063558,
+ "balanced_accuracy_mode": "fold_mean",
+ "balanced_accuracy_pooled": 0.845976389543442,
+ "balanced_accuracy_fold_mean": 0.8460637378063558,
+ "per_fold_ba": {
+  "0": 0.8519955654101996,
+  "1": 0.8157469173236305,
+  "2": 0.8430204780053112,
+  "3": 0.8641644081133065,
+  "4": 0.8553913201793314
+ },
+ "balanced_accuracy_ci95": [
+  0.8320182038747684,
+  0.8590158268528401
+ ],
+ "balanced_accuracy_ci95_method": "group-clustered percentile bootstrap, 2000 reps, seed 20261126, 2328 clusters (2000 valid)",
+ "cohen_kappa": 0.693526472011803,
+ "macro_f1": 0.8461069945110372,
+ "weighted_f1": 0.8463280884319665,
+ "per_class_recall": {
+  "normal": 0.9138724523339908,
+  "abnormal": 0.7780803267528931
+ },
+ "per_class_precision": {
+  "normal": 0.8100233100233101,
+  "abnormal": 0.8971742543171115
+ },
+ "per_class_f1": {
+  "normal": 0.8588198949644733,
+  "abnormal": 0.8333940940576011
+ },
+ "confusion_matrix": [
+  [
+   1390,
+   131
+  ],
+  [
+   326,
+   1143
+  ]
+ ],
+ "majority_prediction_fraction": 0.508695652173913,
+ "majority_class": "normal",
+ "auc": 0.9175921040088187,
+ "auc_kind": "roc_auc_binary_positive_class",
+ "ece": 0.035689805106344744,
+ "ece_kind": "top_label_expected_calibration_error_15_bins",
+ "score_kind": "probability_positive_class",
+ "probabilities_saved": true,
+ "decision_scores_saved": false,
+ "ba_delta_vs_report": -3.6262193644165386e-05,
+ "ba_within_0.001": true,
+ "notes": "Reported .8461 is the mean of the five fold-level recording BAs; pooled OOF recording BA is stored as balanced_accuracy_pooled."
+}

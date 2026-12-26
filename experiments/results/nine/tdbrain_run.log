@@ -1,0 +1,14 @@
+fold 1 done
+fold 2 done
+fold 3 done
+fold 4 done
+fold 5 done
+selected by train OOF: tan5_bp_logreg05
+eval BA 0.8497610513739546 AUC 0.8950617283950617
+{
+ "selected": "tan5_bp_logreg05",
+ "ba": 0.8497610513739546,
+ "report": 0.8498,
+ "delta": -3.894862604536531e-05,
+ "elapsed_s": 179.2
+}

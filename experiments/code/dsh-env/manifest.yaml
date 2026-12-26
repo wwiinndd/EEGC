@@ -1,0 +1,45 @@
+schema: dsh_env/v1
+created_at: "2026-11-03T11:00:00+08:00"
+dsh_version: "0.2.2-rc.1"
+dsh_version_range: ">=0.2.1-rc.5 <0.3.0"
+node: "v24.21.0"
+profile:
+  name: analagent
+  base: headless
+  patch: dsh-env/profile.patch.yml
+  patch_sha256: "209c5aa132ddc7dcd644db8ea017cc340afcd12cc8afa11ecb3541f098277c7a"
+model:
+  provider: deepseek-official
+  model: deepseek-flash
+  label: "DeepSeek-V4.1-Flash (Web 标签 1017；不是 CLI model id)"
+budget:
+  mode: unlimited
+  note: "DSH 不设上限；ANALAgent 只记实际消耗。实验比较时不得声称预算对齐（INV-008）"
+context:
+  mode: model_default
+  note: "不额外设小上限；不主动改 compaction 阈值；模型硬窗口仍生效"
+roles:
+  fixed: true
+  list: [captain, carpenter, sailor0, sailor1, sailor2]
+  difference: prompt_only
+  preset: none
+  prompts:
+    # 角色 prompt 的权威副本在插件包内；dsh-env/prompts/ 只保留 L 臂任务模板。
+    dir: plugins/packages/analagent-core/prompts/
+    canonical: "@analagent/core"
+    available: [captain, carpenter, sailor0, sailor1, sailor2]
+    captain_sha256: "28a39f691ef91c950be88e138099407931f2eed236f7ddbb11d2a84ef5a4d4d3"
+    carpenter_sha256: "1f5385da9179dd0ff1a4e6f7301a885760cd0ffd7adae55a6ef2941e945cb069"
+    sailor0_sha256: "650cd6255031bd1014dac80c5e2d044257a7f77976bce579c3738088f43a1e96"
+    sailor1_sha256: "eefa899c11d9159b366e21b7d382742f7755d90f91a66eca282625659d126105"
+    sailor2_sha256: "cd436dad95d8f7af8eaf6b2e47ece76dfd930ebc01fe7939193f32b1bd81341f"
+plugins:
+  package: "@analagent/bundle"
+  bundle_patch: plugins/packages/analagent-bundle/cordis.patch.yml
+  bundle_patch_sha256: "e9289d060703caecbe9d1c4d27c4253dbc4bed606d4ff5668ccd1d55b6e8865e"
+  packages: [core, assets, corpus, eval]
+  install: "pnpm link + patch merge（T-093 改为 tarball/registry）"
+security:
+  permission_default: workspace-write
+  tools_mode: native
+  credentials: external

@@ -1,0 +1,31 @@
+{
+  "schema": "funnel/v2",
+  "computed_at": "auto",
+  "n_queries": 7,
+  "n_hits": 56,
+  "n_browsed": 15,
+  "n_examined": 3,
+  "n_fulltext": 3,
+  "n_verified": 3,
+  "n_candidates": 7,
+  "n_admitted": 6,
+  "n_off_topic": 7,
+  "n_defer": 4,
+  "n_need_manual": 1,
+  "n_extract": 3,
+  "n_links_seen": 27,
+  "n_links_opened": 6,
+  "n_links_downloaded": 4,
+  "rejection_reasons": {
+    "out_of_scope": 7,
+    "insufficient_grade": 5
+  },
+  "ratios": {
+    "signal_rate": 0.5333,
+    "noise_rate": 0.4667,
+    "fulltext_rate": 0.2,
+    "admit_rate": 0.4,
+    "link_open_rate": 0.2222,
+    "link_fetch_rate": 0.1481
+  }
+}

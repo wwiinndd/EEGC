@@ -1,0 +1,33 @@
+schema: candidate_space/v1
+space_id: workload-3class-v1
+task_id: workload-3class
+derived_from: experiments/EXP-055-workload-baseline/README.md
+hypotheses: [H2, H3]
+purpose: >
+  Workload_pBCI 3 类（easy/med/diff）的任务级空间：61 导、250 Hz、2 s epoch；
+  单频带 bandpower + LDA/logreg，broad 对照；只在 G-dev exploratory。
+enumerate: explicit
+bands:
+  delta: [1.0, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  beta: [13.0, 30.0]
+  gamma: [30.0, 45.0]
+  broad: [7.0, 30.0]
+feature_families: [bandpower]
+classifiers: [lda, logreg]
+plans:
+  - {id: p00, band: delta, family: bandpower, classifier: lda}
+  - {id: p01, band: theta, family: bandpower, classifier: lda}
+  - {id: p02, band: alpha, family: bandpower, classifier: lda}
+  - {id: p03, band: beta,  family: bandpower, classifier: lda}
+  - {id: p04, band: gamma, family: bandpower, classifier: lda}
+  - {id: p05, band: broad, family: bandpower, classifier: lda}
+  - {id: p06, band: delta, family: bandpower, classifier: logreg}
+  - {id: p07, band: theta, family: bandpower, classifier: logreg}
+  - {id: p08, band: alpha, family: bandpower, classifier: logreg}
+  - {id: p09, band: beta,  family: bandpower, classifier: logreg}
+  - {id: p10, band: gamma, family: bandpower, classifier: logreg}
+  - {id: p11, band: broad, family: bandpower, classifier: logreg}
+constraints:
+  note: "Workload_pBCI 61 导；先单频带/broad 对照"

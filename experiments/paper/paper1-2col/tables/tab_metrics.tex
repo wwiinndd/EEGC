@@ -1,0 +1,22 @@
+%% tab_metrics.tex — unified classification metrics for the nine reported results.
+\begin{table}[H]
+\centering
+\caption{Classification metrics for the nine reported results. BA is balanced accuracy with a 95\% cluster-bootstrap CI; $\kappa$ is Cohen's kappa; macro-F1 and per-class recall follow from the confusion matrix. $n$ is the number of evaluation units in the reported protocol (full 5-fold OOF fold mean for TUAB/TUEV/SEED, including the original test units; fixed 70/30 dev estimate for TDBrain; pre-registered and reused test for BCIC/Workload; dev LOSO for ADFTD; test once for HMC; full LOSO pooled OOF for TUSL). A dash in the CI column marks datasets with fewer than 10 test clusters (BCIC-IV-2a, Workload), for which the cluster bootstrap is not reported.}
+\label{tab:metrics}
+\footnotesize
+\begin{tabular}{@{}l r l c c l c@{}}
+\toprule
+Dataset & $n$ & BA [95\% CI] & $\kappa$ & macro-F1 & Recall range & Majority \\
+\midrule
+TUAB & 2,990 & .8461 [.8320, .8590] & .6935 & .8461 & .778--.914 & .509 \\
+TUEV & 112,237 & .6737 [.6226, .7139] & .5920 & .5618 & .469--.896 & .654 \\
+SEED & 675 & .7911 [.7585, .8252] & .6867 & .7921 & .724--.889 & .333 \\
+TDBrain & 147 & .8498 [.7897, .9092] & .7050 & .8525 & .796--.903 & .633 \\
+ADFTD & 65 & .8099 [.7133, .9016] & .6239 & .8118 & .759--.861 & .554 \\
+BCIC-IV-2a & 1,152 & .5851 [--] & .4468 & .5850 & .469--.681 & .250 \\
+Workload & 290 & .7690 [--] & .5379 & .7689 & .759--.779 & .500 \\
+HMC & 23,871 & .7334 [.7055, .7602] & .6645 & .7204 & .417--.884 & .370 \\
+TUSL & 299 & .7625 [.6755, .8261] & .6438 & .7594 & .640--.890 & .334 \\
+\bottomrule
+\end{tabular}
+\end{table}

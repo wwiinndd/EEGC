@@ -1,0 +1,154 @@
+{
+ "10.1007/s44379-026-00099-3": {
+  "ok": true,
+  "info": "LLM-driven design of physics-constrained constitutive models"
+ },
+ "10.1016/S1388-2457(99)00141-8": {
+  "ok": true,
+  "info": "Event-related EEG/MEG synchronization and desynchronization:"
+ },
+ "10.1016/j.inhs.2026.100123": {
+  "ok": true,
+  "info": "From fine-tuned clinical transformers to zero-shot large lan"
+ },
+ "10.1016/j.jneumeth.2026.110759": {
+  "ok": true,
+  "info": "EEG-AI: An agentic system for AI-assisted semi-automated EEG"
+ },
+ "10.1016/j.jneumeth.2026.110871": {
+  "ok": true,
+  "info": "Hands-free motor imagery EEG classification via LLM multi-ag"
+ },
+ "10.1016/j.neuroimage.2005.12.003": {
+  "ok": true,
+  "info": "Mu rhythm (de)synchronization and EEG single-trial classific"
+ },
+ "10.1038/s41597-023-02650-w": {
+  "ok": true,
+  "info": "A Large Finer-grained Affective Computing EEG Dataset"
+ },
+ "10.1038/s41598-025-26705-7": {
+  "ok": true,
+  "info": "Large language models versus classical machine learning perf"
+ },
+ "10.1038/s42256-026-01268-y": {
+  "ok": true,
+  "info": "Capable language models can outgrow the benefits of collabor"
+ },
+ "10.1073/pnas.1906831117": {
+  "ok": true,
+  "info": "Expert-augmented machine learning"
+ },
+ "10.1080/2326263x.2022.2033073": {
+  "ok": true,
+  "info": "When should MI-BCI feature optimization include prior knowle"
+ },
+ "10.1109/5.939829": {
+  "ok": true,
+  "info": "Motor imagery and direct brain-computer communication"
+ },
+ "10.1109/5.939830": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.1109/ICDH72779.2026.00057": {
+  "ok": true,
+  "info": "Multi-Agent Framework for Neural Signal Decoding in Brain-Co"
+ },
+ "10.1109/IJCNN.2008.4634130": {
+  "ok": true,
+  "info": "Filter Bank Common Spatial Pattern (FBCSP) in Brain-Computer"
+ },
+ "10.1109/MSP.2008.4408441": {
+  "ok": true,
+  "info": "Optimizing Spatial filters for Robust EEG Single-Trial Analy"
+ },
+ "10.1109/TAC.2015.2414471": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.1109/TAMD.2015.2431497": {
+  "ok": true,
+  "info": "Investigating Critical Frequency Bands and Channels for EEG-"
+ },
+ "10.1145/3715754": {
+  "ok": true,
+  "info": "Demystifying LLM-Based Software Engineering Agents"
+ },
+ "10.1145/3800683": {
+  "ok": true,
+  "info": "From Individual to Society: A Survey on Social Simulation Dr"
+ },
+ "10.1371/journal.pone.0230184": {
+  "ok": true,
+  "info": "Mu-Beta event-related (de)synchronization and EEG classifica"
+ },
+ "10.1609/aaai.v40i21.38867": {
+  "ok": true,
+  "info": "EEG Agent: A Unified Framework for Automated EEG Analysis Us"
+ },
+ "10.18112/openneuro.ds004498.v1.0.0": {
+  "ok": true,
+  "info": "[doi.org] Perinatal Stroke"
+ },
+ "10.21203/rs.3.rs-8414536/v1": {
+  "ok": true,
+  "info": "Towards a Science of Scaling Agent Systems"
+ },
+ "10.3389/fnins.2013.00267": {
+  "ok": true,
+  "info": "MEG and EEG data analysis with MNE-Python"
+ },
+ "10.3390/s26206472": {
+  "ok": true,
+  "info": "Agentic EEG Pipeline Synthesis Using Large Language Models a"
+ },
+ "10.52202/085713-4082": {
+  "ok": true,
+  "info": "Why Do Multi-Agent LLM Systems Fail?"
+ },
+ "10.5281/zenodo.21720411": {
+  "ok": true,
+  "info": "[doi.org] Do large language models scrutinise what they"
+ },
+ "10.7303/syn50614194": {
+  "ok": true,
+  "info": "[doi.org] THU_EP"
+ },
+ "10.1016/S1388-2457(99)00141-8.〔CrossRef": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.1016/j.jneumeth.2026.110759.〔CrossRef": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.1016/j.jneumeth.2026.110871.〔CrossRef": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.1038/s42256-026-01268-y.〔CrossRef": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.1080/2326263X.2022.2033073": {
+  "ok": true,
+  "info": "When should MI-BCI feature optimization include prior knowle"
+ },
+ "10.1080/2326263X.2022.2033073.〔CrossRef": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.1109/5.939829.〔CrossRef": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.1609/aaai.v40i21.38867.〔CrossRef": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ },
+ "10.3390/s26206472.〔CrossRef": {
+  "ok": false,
+  "info": "HTTP 404（Crossref 无此 DOI）"
+ }
+}

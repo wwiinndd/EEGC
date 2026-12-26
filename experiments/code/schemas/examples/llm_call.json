@@ -1,0 +1,45 @@
+{
+  "seq": 42,
+  "turn": 1,
+  "kind": "llm_call",
+  "role": "Sailor0",
+  "call_class": "decision",
+  "prompt_manifest": {
+    "template_id": "decode_prompt",
+    "template_version": "v3",
+    "blocks": [
+      {
+        "block_id": "b1",
+        "kind": "template",
+        "source": "template:decode_prompt/v3",
+        "tokens": 60,
+        "block_sha256": "8941e3ff1f77c9840f0603b774a1e1d51e17c0f446f610810fe332b2ae4f9398"
+      },
+      {
+        "block_id": "b2",
+        "kind": "supply",
+        "source": "common:common/task_statement/v1",
+        "tokens": 240,
+        "block_sha256": "f126783b35e1d10839c45b20731aa888cf70d91b7eae1baa019de75477d8edd9"
+      },
+      {
+        "block_id": "b3",
+        "kind": "supply",
+        "source": "ledger:ref-rules",
+        "tokens": 0,
+        "block_sha256": "d6329b639eb1734e8ce0f9768314b4d8698bfc3cee059ddbb01e0d12507f86f2"
+      },
+      {
+        "block_id": "b4",
+        "kind": "representation",
+        "source": "item:representation",
+        "tokens": 620,
+        "block_sha256": "7c68088c7dabc1e00d5e1e50cbb3d33437befdb0694cb584489e76e68dd9e3e7"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 920,
+    "completion_tokens": 24
+  }
+}

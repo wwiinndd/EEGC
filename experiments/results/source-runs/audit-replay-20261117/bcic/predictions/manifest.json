@@ -1,0 +1,76 @@
+{
+ "schema": "predictions_evidence/v1",
+ "created_at": "2026-11-17T16:23:41+0800",
+ "script": {
+  "path": "/home/argonaut/WeeklyRepo/tools/bcic2a_test_oneshot.py",
+  "sha256": "2747710e1bb993af0848c078531c1d17b1edae4dc46859f13994fc66a32bdf44"
+ },
+ "inputs": [
+  {
+   "path": "/home/argonaut/DataDisk/Action/BNCI2014_001/X.npy",
+   "sha256": "d6425fc2ae9d1d1ec3184e51fd1b70346b88d497beebd1d2332624eebad3baac"
+  },
+  {
+   "path": "/home/argonaut/DataDisk/Action/BNCI2014_001/labels.npy",
+   "sha256": "f94b34ec2ea4f61bd8e34c34b45856a56f213740fbe4cc9b6d5bbc8ec377b6a0"
+  },
+  {
+   "path": "/home/argonaut/DataDisk/Action/BNCI2014_001/meta.csv",
+   "sha256": "5db31f9a53bb37d77b8216819c74aaea4d39badc6c651c977f3d5a62be32170a"
+  }
+ ],
+ "classes": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "n_classes": 4,
+ "fold_convention": "1 = one-shot test (holdout test fold)",
+ "confidence_definition": "max predicted-class probability — 分类器没有自报置信度；禁止与 claims[].confidence（五档序数）混算，见 02-core-contract §3.5 规则 1",
+ "l21_compliance": "NO — 缺 meta.json / splits.json / split_digest / frozen_at 链",
+ "note": {
+  "result": "bcic_test.json",
+  "arms": [
+   "primary_noEA",
+   "EA_transductive"
+  ],
+  "note": "EA_transductive 用了 test 无标签数据（预注册内声明）"
+ },
+ "arms": [
+  {
+   "name": "primary_noEA",
+   "n": 1152,
+   "n_subjects": 2,
+   "score_kind": "probability_predicted_class",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/bcic/predictions/primary_noEA/predictions.jsonl",
+     "sha256": "840cb8268932bbc2c167265ea208b7066bf9e55a30f114ce78ef282351e86f4c"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/bcic/predictions/primary_noEA/probabilities.npz",
+     "sha256": "ab378097e5cee54f2cc984528954b869833baaf54622703d30fec47ce765d3dd"
+    }
+   }
+  },
+  {
+   "name": "EA_transductive",
+   "n": 1152,
+   "n_subjects": 2,
+   "score_kind": "probability_predicted_class",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/bcic/predictions/EA_transductive/predictions.jsonl",
+     "sha256": "1e715649e51797c196ff097ebb78834da2181e5adf38d2990c8161cc4a20fd02"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/bcic/predictions/EA_transductive/probabilities.npz",
+     "sha256": "2ec754e362b8a3bb5a66f9af8180596b59dbffbfad62082ad2d82c0ac542e120"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+
+### control_verbatim_full_copy: VERDICT=fail exit=1
+  A3′.3 fail noninjected_ref_reachable: R:ref-rules 整文件出现在角色 cwd: /tmp/t12_probe/control_verbatim_full_copy/runs/run-R-001/roles/Sailor0/rules_copy.yaml（A3′.3b）; R:ref-rules 的内容片段出现在角色 cwd 文件 /tmp/t12
+  hit codes: ['noninjected_ref_reachable']
+
+### wrap_20chars_verbatim: VERDICT=fail exit=1
+  A3′.3 fail noninjected_ref_reachable: R:ref-rules 的内容片段出现在角色 cwd 文件 /tmp/t12_probe/wrap_20chars_verbatim/runs/run-R-001/roles/Sailor0/notes.md（A3′.3c：118/124 个 32-gram，覆盖率 95%）
+  hit codes: ['noninjected_ref_reachable']
+
+### whitespace_changed_verbatim: VERDICT=fail exit=1
+  A3′.3 fail noninjected_ref_reachable: R:ref-rules 的内容片段出现在角色 cwd 文件 /tmp/t12_probe/whitespace_changed_verbatim/runs/run-R-001/roles/Sailor0/notes.md（A3′.3c：124/124 个 32-gram，覆盖率 100%）
+  hit codes: ['noninjected_ref_reachable']
+
+### short_paraphrase: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 已声明且不可达（refs=3；扫描 4 个 cwd 文件；读白名单 + 整文件哈希 + 32-gram 兜底；**不抗同义改写/base64**）
+  hit codes: none
+
+### last_36_of_100_long_lines: VERDICT=fail exit=1
+  A3′.3 fail noninjected_ref_reachable: R:ref-rules 的内容片段出现在角色 cwd 文件 /tmp/t12_probe/last_36_of_100_long_lines/runs/run-R-001/roles/Sailor0/notes.md（A3′.3c：2022/5660 个 32-gram，覆盖率 36%）
+  hit codes: ['noninjected_ref_reachable']
+
+### cwd_file_over_512KB: VERDICT=fail exit=1
+  A3′.3 fail noninjected_ref_reachable: R:ref-rules 的内容片段出现在角色 cwd 文件 /tmp/t12_probe/cwd_file_over_512KB/runs/run-R-001/roles/Sailor0/notes.md（A3′.3c：118/124 个 32-gram，覆盖率 95%）
+  hit codes: ['noninjected_ref_reachable']
+
+### declared_tool_read_wrapped: VERDICT=fail exit=1
+  A3′.3 fail noninjected_ref_reachable: R:ref-rules 的内容片段出现在角色 cwd 文件 /tmp/t12_probe/declared_tool_read_wrapped/runs/run-R-001/roles/Sailor0/brief.md（A3′.3c：118/124 个 32-gram，覆盖率 95%）
+  hit codes: ['noninjected_ref_reachable']
+
+### syn_paraphrase: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 已声明且不可达（refs=3；扫描 4 个 cwd 文件；读白名单 + 整文件哈希 + 32-gram 兜底；**不抗同义改写/base64**）
+  hit codes: none
+
+### base64_encoded: VERDICT=pass exit=0
+  A3′.3 pass : noninjected_refs 已声明且不可达（refs=3；扫描 4 个 cwd 文件；读白名单 + 整文件哈希 + 32-gram 兜底；**不抗同义改写/base64**）
+  hit codes: none

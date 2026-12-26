@@ -1,0 +1,11 @@
+{
+  "schema": "run_arm/v1",
+  "experiment": "EXP-157",
+  "note": "Zyma 新协议 test（逐被试中心化 + logreg C=3，transductive）：窗级 .7690（被试聚类 CI [.6138,.9138]；窗级 [.7169,.8171] 仅分析层）/ 文件 10/10；secondary subj-z .8310；第 3 次读取",
+  "evidence": {
+    "derived": true,
+    "predictions_manifest": "runs/audit-replay-20261117/zyma_calib/predictions/manifest.json",
+    "aggregate_diff": "runs/audit-replay-20261117/zyma_calib/aggregate_diff.json",
+    "audit_note": "notes/predictions-gap-audit-2026-11-17.md"
+  }
+}

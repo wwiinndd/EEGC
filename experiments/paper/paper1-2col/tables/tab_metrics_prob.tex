@@ -1,0 +1,22 @@
+%% tab_metrics_prob.tex — probability-based metrics (AUC, calibration).
+\begin{table}[t]
+\centering
+\caption{Probability-based metrics for the same nine results (protocols and units as in Table~\ref{tab:metrics}). AUC is ROC AUC (one-vs-rest macro for multi-class); ECE is top-label expected calibration error with 15 bins. TUSL has no calibrated probabilities, so its ECE is not available (``--'') and its AUC ($^{*}$) is computed from SVC decision scores.}
+\label{tab:metrics-prob}
+\footnotesize
+\begin{tabular}{@{}l c c@{}}
+\toprule
+Dataset & AUC & ECE \\
+\midrule
+TUAB & .9176 & .0357 \\
+TUEV & .9115 & .0307 \\
+SEED & .9251 & .1284 \\
+TDBrain & .8951 & .1039 \\
+ADFTD & .8841 & .1432 \\
+BCIC-IV-2a & .8177 & .1838 \\
+Workload & .8522 & .1205 \\
+HMC & .9278 & .0356 \\
+TUSL & .8714$^{*}$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

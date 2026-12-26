@@ -1,0 +1,54 @@
+[project]
+name = "weeklyrepo"
+version = "0.1.0"
+description = "ANALAgent 研究工作区：多智能体 EEG 分析团队 + 其自身行为研究"
+readme = "INDEX.md"
+requires-python = ">=3.14"
+authors = [{ name = "argonaut" }]
+
+# ---------------------------------------------------------------------------
+# 依赖原则（改动前请先读）
+#
+# 本文件是【工作区根】的环境：只装「工具与校验」层。
+#
+#   1. 根项目【不】做数据处理 —— 它跑 tools/（探针等）、校验四个 JSON Schema、
+#      管理任务与文档。所以这里不放科学计算栈。
+#   2. 重型依赖（numpy/scipy/sklearn/mne）属于【分析域】：
+#      `06-armory.md` 的 tool.yaml 已声明依赖 MNE-Python。
+#      按域隔离后，域只依赖自己的环境，其锁文件才能与主项目解耦
+#      （对齐 `D-025` 的分域精神）。
+#   3. 根项目若塞进 mne/numpy，"域只读"与依赖冻结的边界会变模糊。
+#
+# 何时加进本文件：当且仅当【根级工具本身】需要它。
+# 何时加到域环境：分析代码需要它（届时在域内建独立 pyproject + uv.lock）。
+# ---------------------------------------------------------------------------
+dependencies = [
+    # 四个 JSON Schema 的契约校验（`02-core-contract.md` §3）
+    "jsonschema>=4.26",
+    # goal / registry / 资产元数据的读写（`05` §10、`02` §3、`06` §2）
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# 测试：仅开发时需要，不进运行时最小集
+dev = ["pytest>=9.1"]
+
+# 科学计算栈：**暂不安装**，留给分析域。
+# 保留此组只为让「将来要装什么」有唯一落点，避免散落在文档各处。
+# 版本为 2026-10-15 在 Python 3.14 上用 `uv pip compile` 实测可解析的版本。
+science = [
+    "numpy>=2.5",
+    "scipy>=1.18",
+    "scikit-learn>=1.9",
+    "pandas>=3.0",
+    "mne>=1.13",
+]
+
+[tool.uv]
+# 根项目不是包：避免 uv 尝试把它装进 .venv（否则会因无包结构而报错）
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "experiments"]
+python_files = ["test_*.py"]
+addopts = "-q"

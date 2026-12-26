@@ -1,0 +1,50 @@
+%% tab_dl.tex — frozen pretrained representations vs our hand-crafted features.
+%% Source: notes/dl-nine-task-summary-2026-11-19.md (pre-registered 2026-11-19,
+%% test reuse authorized by the user; per-run test_freeze.json pins predictions).
+%% NOTE: the "hand-crafted" column is the *same-split* arm, NOT the best-setting
+%% numbers of Tables 1--3; the two must not be mixed.
+\begin{table}[t]
+\centering
+\caption{Frozen pretrained representations versus our hand-crafted features.
+For every task the encoder is frozen and a linear probe is fitted on the same
+frozen split and the same evaluation unit as the hand-crafted arm; the
+hand-crafted column is the matched-split arm and is \emph{not} the best-setting
+number of Tables~\ref{tab_r1}--\ref{tab_r3}. Random-init is the same architecture
+with random weights, isolating how much of the gain comes from pretraining.
+All differences but TDBrain are negative: replacing hand-crafted features with
+frozen pretrained embeddings does not improve any task.}
+\label{tab:dl}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Task & Hand-crafted & CBraMod (frozen) & LaBraM & Random-init \\
+\midrule
+TUEV (6-class)          & \textbf{.5225} & .4724 & --     & .4420 \\
+BCIC-IV-2a (4-class)    & \textbf{.3330} & .2712 & --     & .2698 \\
+ADFTD (3-class)         & \textbf{.6526} & .4950 & .5468  & .3785 \\
+TUAB (2-class)          & \textbf{.8356} & .8105 & --     & --    \\
+Zyma (2-class)          & .6241          & .6138 & .625$^{*}$ & .6000 \\
+HMC (5-class)           & \textbf{.7334} & .6707 & --     & --    \\
+TDBrain (2-class)       & .6332          & .6806$^{\dagger}$ & .6430 & .6091 \\
+TUSL (3-class)          & \textbf{.5714} & .4698 & --     & --    \\
+SEED (3-class)          & .727$^{\ddagger}$ & .6222 & .4944 & -- \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+{\footnotesize
+$^{*}$ LaBraM on Zyma uses a 15\,s window while the hand-crafted and CBraMod arms
+use 4\,s, so the cell is exploratory and not comparable.\\
+$^{\dagger}$ TDBrain follows protocol C (MDD versus non-MDD, 218/507); the
+hand-crafted value is dev out-of-fold and the frozen-encoder value is test under
+the same 70/30 split, so the row is inconclusive rather than a win for either side.\\
+$^{\ddagger}$ SEED hand-crafted is E0 (within-subject) while the frozen encoders
+are evaluated cross-subject, i.e., a different evaluation layer.\\
+CBraMod/LaBraM were pretrained on TUEG, which contains TUAB/TUEV recordings
+(not declared excluded from pretraining); those two rows therefore carry
+possible pretraining contamination. The frozen-encoder runs reuse test sets that
+had been read before, authorised and pinned by \texttt{test\_freeze.json}; they
+are not a first blind test.
+}
+\end{table}

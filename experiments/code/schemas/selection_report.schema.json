@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "selection_report.schema.json",
+  "title": "selection_report/v1",
+  "description": "Inner-CV scores for the 18 frozen-arm-F plans; contains no test subject data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "outer_fold",
+    "split_manifest_hash",
+    "train_subjects",
+    "inner_scheme",
+    "n_inner_folds",
+    "criterion",
+    "candidate_space",
+    "n_candidates",
+    "n_valid",
+    "n_failed",
+    "failures_total",
+    "candidates",
+    "test_used"
+  ],
+  "properties": {
+    "schema": {
+      "const": "selection_report/v1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "outer_fold": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "split_manifest_hash": {
+      "type": "string"
+    },
+    "split_unit": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scheme": {
+      "type": "string"
+    },
+    "train_subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "inner_scheme": {
+      "const": "loso_subject"
+    },
+    "n_inner_folds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "criterion": {
+      "const": "mean_inner_balanced_accuracy"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "candidate_space": {
+      "type": "object",
+      "required": [
+        "n_plans",
+        "hash"
+      ],
+      "properties": {
+        "n_plans": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "space_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "code": {
+      "type": "object"
+    },
+    "n_candidates": {
+      "const": 18
+    },
+    "n_valid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18
+    },
+    "n_failed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18
+    },
+    "failures_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "required": [
+          "plan_idx",
+          "plan_id",
+          "band",
+          "feature_family",
+          "classifier",
+          "steps",
+          "inner_scores",
+          "coverage",
+          "n_inner",
+          "failures",
+          "valid"
+        ],
+        "properties": {
+          "plan_idx": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17
+          },
+          "plan_id": {
+            "type": "string"
+          },
+          "band": {
+            "enum": [
+              "mu",
+              "beta",
+              "broad"
+            ]
+          },
+          "feature_family": {
+            "enum": [
+              "bandpower",
+              "covariance",
+              "csp"
+            ]
+          },
+          "classifier": {
+            "enum": [
+              "lda",
+              "logreg"
+            ]
+          },
+          "steps": {
+            "type": "array"
+          },
+          "inner_scores": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "mean_inner_balanced_accuracy": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "coverage": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "n_inner": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failures": {
+            "type": "array"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "test_used": {
+      "const": false
+    }
+  }
+}

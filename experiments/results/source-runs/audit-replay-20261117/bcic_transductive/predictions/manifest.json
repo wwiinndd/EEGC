@@ -1,0 +1,80 @@
+{
+ "schema": "predictions_evidence/v1",
+ "created_at": "2026-11-17T16:23:38+0800",
+ "script": {
+  "path": "/home/argonaut/WeeklyRepo/tools/bcic2a_test_transductive.py",
+  "sha256": "b35302488ade5634f96d17dedddaaf6d012dd625f33e87f3b7704d1c469b7f36"
+ },
+ "inputs": [
+  {
+   "path": "/home/argonaut/DataDisk/Action/BNCI2014_001/X.npy",
+   "sha256": "d6425fc2ae9d1d1ec3184e51fd1b70346b88d497beebd1d2332624eebad3baac"
+  },
+  {
+   "path": "/home/argonaut/DataDisk/Action/BNCI2014_001/labels.npy",
+   "sha256": "f94b34ec2ea4f61bd8e34c34b45856a56f213740fbe4cc9b6d5bbc8ec377b6a0"
+  },
+  {
+   "path": "/home/argonaut/DataDisk/Action/BNCI2014_001/meta.csv",
+   "sha256": "5db31f9a53bb37d77b8216819c74aaea4d39badc6c651c977f3d5a62be32170a"
+  },
+  {
+   "path": "runs/exp193-bcic2a-test-transductive-v1fix-20261114/prereg.json",
+   "sha256": "df3687524a848d46c78dbf0f0cd731ade512da4a8072f1bfbd4b2b84b0508d5a"
+  }
+ ],
+ "classes": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "n_classes": 4,
+ "fold_convention": "1 = one-shot test (holdout test fold)",
+ "confidence_definition": "max predicted-class probability — 分类器没有自报置信度；禁止与 claims[].confidence（五档序数）混算，见 02-core-contract §3.5 规则 1",
+ "l21_compliance": "NO — 缺 meta.json / splits.json / split_digest / frozen_at 链",
+ "note": {
+  "result": "bcic_test.json",
+  "arms": [
+   "primary_coral_self_train",
+   "secondary_ea_tan_lda"
+  ],
+  "transductive": "EA 用 train+test 无标签数据；CORAL/自训练只作用于 target 无标签特征"
+ },
+ "arms": [
+  {
+   "name": "primary_coral_self_train",
+   "n": 1152,
+   "n_subjects": 2,
+   "score_kind": "probability_predicted_class",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/bcic_transductive/predictions/primary_coral_self_train/predictions.jsonl",
+     "sha256": "bbff347f3f80971c7378f54539134ac66989afea7c16130ef5e5928763b1c2d7"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/bcic_transductive/predictions/primary_coral_self_train/probabilities.npz",
+     "sha256": "d2fbc14ae836df7d5e7e58b0a0f48b4de5ad0ba089836801d672b553a90c3f5e"
+    }
+   }
+  },
+  {
+   "name": "secondary_ea_tan_lda",
+   "n": 1152,
+   "n_subjects": 2,
+   "score_kind": "probability_predicted_class",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/bcic_transductive/predictions/secondary_ea_tan_lda/predictions.jsonl",
+     "sha256": "5a068dd51a3e30851d6da3e80152fadc9931c9488a3b0167a7a38390aed2949a"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/bcic_transductive/predictions/secondary_ea_tan_lda/probabilities.npz",
+     "sha256": "916b79d5cd5266a552e2b84b631a63a16dba4bf2a8d7c59ada4affae0ca60ecb"
+    }
+   }
+  }
+ ]
+}

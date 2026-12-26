@@ -1,0 +1,205 @@
+\section{Experimental Setup and Analysis}
+\label{sec:setup}
+
+This section first presents the nine datasets and the evaluation metrics, then reports the main results and the per-task analysis, and finally discusses cost and scale, qualitative observations, the ablation analysis, and the audit findings.
+
+\subsection{Data Preprocessing and Experimental Environment}
+\label{sec:datasets}
+
+Before entering the candidate space, the raw data pass through a set of deterministic
+preprocessing primitives that are separated from method selection and are read-only for the
+agent. These rules are drafted by the Supervisor, which proposes the preprocessing primitives
+(channel-name normalisation table, segmentation and windowing, band-pass, re-referencing,
+resampling and metric computation; implemented with MNE-Python~\cite{gramfort2013mne})
+together with their parameters and rationale, and are
+frozen only after the human or an authorized agent approves them (Figure~\ref{fig:preproc});
+the Supervisor cannot commit them on its own. They are executed by the
+analysis pipeline: the Analyst calls the frozen primitives in team runs, and
+the same applies to runs the Supervisor executes directly. The Evidence Auditor and the
+Method Auditor check, during review, that the preprocessing actually applied matches the
+frozen rules. Data enter as a read-only copy; adapters only parse and never rewrite the source
+files, and channel names are normalised against a frozen standard-name table without fuzzy
+matching, falling back to an explicit degradation when a name is unknown. Window length and
+sampling rate are fixed per task in the task card, while filtering and resampling are frozen
+primitives fixed before the task starts; events and labels are aligned to the trial level.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\linewidth]{03-method/02.png}
+  \caption{Preprocessing primitives: knowledge passes through the Supervisor, which drafts the
+  primitives, and the human or an authorized agent approves them; the frozen primitives are then only called by the
+  preprocessing step.}
+  \label{fig:preproc}
+\end{figure}
+
+We use nine public EEG datasets covering abnormality detection, event classification, emotion recognition, disease discrimination, motor imagery, workload, and sleep staging: TUAB for binary abnormality detection~\cite{obeid2016tuh}, TUEV for six-class event recognition~\cite{obeid2016tuh}, SEED for three-class emotion recognition~\cite{zheng2017seed}, TDBrain for binary resting-state classification~\cite{vandijk2022tdbrain}, ADFTD for binary Alzheimer's disease versus healthy control~\cite{miltiadous2023adftd}, BCIC-IV-2a for four-class motor imagery~\cite{brunner2008bcic}, Workload for binary rest versus mental arithmetic~\cite{zyma2019mentalarithmetic}, HMC for five-class sleep staging~\cite{physionet2026hmc}, and TUSL for three-class background/slow-wave/seizure classification~\cite{vonweltin2018slowing}. The data scale of each dataset is given in Table~\ref{tab:scale}, and the split actually used in Table~\ref{tab:split}. Workload denotes the Zyma mental-arithmetic dataset; the radar figures keep the dataset's original short name. Per-dataset reported pools, preprocessing and splits are given in Table~\ref{tab:datasets}.
+
+\input{tables/tab_scale}
+\input{tables/tab_data}
+
+All experiments are orchestrated by the DeepSeek Harness (DSH), whose \texttt{analagent} plugin owns the run contract, the role sessions and the per-run records; all five roles call the DeepSeek API model \texttt{deepseek-flash} (DeepSeek-V4.1-Flash) with the same temperature, tool set, context setting and no budget cap, so that the only difference between roles is the prompt. The exact versions, the numeric stack and the hardware are given in Appendix~\ref{app:env}.
+
+\subsection{Evaluation Metrics}
+\label{sec:metrics}
+
+Let $n_i=\sum_{j}N_{ij}$ be the number of true samples in class $i$, $m_i=\sum_{j}N_{ji}$ the number of predicted samples in class $i$, $n=\sum_i n_i$ the total number of samples, $N_{ij}$ the number of samples with true class $i$ and predicted class $j$, and $K$ the number of classes.
+
+Balanced accuracy (BA) is the arithmetic mean of per-class recall, with chance level $1/K$~\cite{grandini2020metrics}:
+\begin{equation}
+\label{eq:ba}
+\mathrm{BA}=\frac{1}{K}\sum_{i=1}^{K}\frac{N_{ii}}{n_i},\qquad R_i=\frac{N_{ii}}{n_i}.
+\end{equation}
+
+Cohen's $\kappa$ is agreement after removing chance agreement~\cite{viera2005kappa}:
+\begin{equation}
+\label{eq:kappa}
+\kappa=\frac{p_o-p_e}{1-p_e},\qquad p_o=\frac{1}{n}\sum_{i=1}^{K}N_{ii},\quad p_e=\frac{1}{n^2}\sum_{i=1}^{K}n_i m_i.
+\end{equation}
+
+Macro-F1 first computes precision, recall, and F1 for each class and then averages over classes~\cite{grandini2020metrics}:
+\begin{equation}
+\label{eq:macro-f1}
+F1_i=\frac{2P_iR_i}{P_i+R_i},\quad P_i=\frac{N_{ii}}{m_i},\quad \mathrm{macroF1}=\frac{1}{K}\sum_{i=1}^{K}F1_i.
+\end{equation}
+
+Per-class recall is $R_i$ in Eq.~\eqref{eq:ba}; the tables report its minimum and maximum. The majority-class fraction is the proportion of the largest true class and serves as a reference for the majority baseline:
+\begin{equation}
+\label{eq:majority}
+\mathrm{maj}=\frac{\max_i n_i}{n}.
+\end{equation}
+
+For binary tasks AUC is the ROC AUC; for multi-class tasks it is the macro average of one-vs-rest ROC AUCs~\cite{hanley1982roc}. Here $s$ denotes the model score and $\mathbb{1}[\cdot]$ the indicator function:
+\begin{equation}
+\label{eq:auc}
+\begin{aligned}
+\mathrm{AUC}_k&=\frac{1}{n_k^{+}n_k^{-}}\sum_{a\in +}\sum_{b\in -}\mathbb{1}[s_a>s_b],\\
+\mathrm{AUC}&=\frac{1}{K}\sum_{k=1}^{K}\mathrm{AUC}_k.
+\end{aligned}
+\end{equation}
+
+ECE is computed over $B=15$ equal-width confidence bins of the top-label prediction~\cite{guo2017calibration}; $B_b$ is the set of samples falling into bin $b$, and $\mathrm{acc}$ and $\mathrm{conf}$ are the accuracy and mean confidence in that bin:
+\begin{equation}
+\label{eq:ece}
+\mathrm{ECE}=\sum_{b=1}^{B}\frac{|B_b|}{n}\left|\mathrm{acc}(B_b)-\mathrm{conf}(B_b)\right|.
+\end{equation}
+
+The 95\% confidence interval of BA is obtained by 2,000 percentile bootstrap resamples over the clustering unit (patient or subject), resampling whole groups rather than individual samples~\cite{efron1979bootstrap}:
+\begin{equation}
+\label{eq:ci}
+\mathrm{CI}_{95}=\left[Q_{2.5}\{\mathrm{BA}^{(g)}\}_{g=1}^{G},\;Q_{97.5}\{\mathrm{BA}^{(g)}\}_{g=1}^{G}\right],
+\end{equation}
+where $Q_{p}$ is the empirical quantile and $G=2000$. Datasets with fewer than 10 test clusters (BCIC and Workload) do not receive this interval.
+
+\input{tables/tab_r1}
+
+\subsection{Quantitative Analysis}
+\label{sec:quant}
+
+\subsubsection{Comparison Experiments}
+\label{sec:comparison}
+
+The three main result tables (TUAB/TUEV/SEED, TDBrain/ADFTD/BCIC-IV-2a, and Workload/HMC/TUSL) follow below. Each table has four blocks: task-specific training from scratch, pretrained-only models used as frozen linear probes, pretrained models fine-tuned on a single dataset, and ours without pretraining.
+
+Table~\ref{tab_r1} covers TUAB, TUEV, and SEED. On TUAB we rank first (.846), 0.015 above the second-best method, REVE (.832). On TUEV we rank fourth (.674); the best method is Uni-NTFM (.699), the gap is .025, and CSBrain (.690) and REVE (.676) also rank above us. On SEED we rank first (.791), 0.057 above the second-best method, Uni-NTFM (.734).
+
+Table~\ref{tab_r2} covers TDBrain, ADFTD, and BCIC-IV-2a. On TDBrain we rank first (.850), 0.013 above the second-best method, Uni-NTFM (.837). On ADFTD we rank first (.810), 0.034 above the second-best method, BIOT (.776). On BCIC-IV-2a we rank second (.585); the best method is REVE (.640), with a gap of .055.
+
+Table~\ref{tab_r3} covers Workload, HMC, and TUSL. On Workload we rank first (.769), 0.094 above the second-best method, ContraWR (.676). On HMC we rank third (.733); the best method is REVE (.740), the gap is .007, and CSBrain (.734) also ranks above us. On TUSL we rank third (.763); the best method is CSBrain (.857), the gap is .095, and Uni-NTFM (.784) ranks second.
+
+
+Overall, we rank first on five of the nine tasks (TUAB, SEED, TDBrain, ADFTD, and Workload), in the top two on six, and in the top three on eight; our worst rank is fourth. We lead the second-best method by more than three percentage points on SEED, ADFTD, and Workload, and by about 1.3--1.5 percentage points on TUAB and TDBrain. The largest gaps are on TUSL ($-9.5$ pp) and BCIC-IV-2a ($-5.5$ pp); we trail by 2.5 pp on TUEV and by 0.7 pp on HMC. The method is therefore competitive overall without leading on every task.
+
+\input{tables/tab_r2}
+
+\input{tables/tab_r3}
+
+\subsubsection{Detailed Analysis of the Method}
+\label{sec:metrics-detail}
+
+Table~\ref{tab:metrics} summarises the classification metrics for the nine datasets. For TUAB, BA is .846, $\kappa$ is .694, macro-F1 is .846, per-class recall ranges from .778 to .914, and the majority-class fraction is .509. For TUEV, BA is .674, $\kappa$ is .592, macro-F1 is .562, recall ranges from .469 to .896, and the majority-class fraction is .654. For SEED, BA is .791, $\kappa$ is .687, macro-F1 is .792, recall ranges from .724 to .889, and the majority-class fraction is .333. For TDBrain, BA is .850, $\kappa$ is .705, macro-F1 is .853, recall ranges from .796 to .903, and the majority-class fraction is .633. For ADFTD, BA is .810, $\kappa$ is .624, macro-F1 is .812, recall ranges from .759 to .861, and the majority-class fraction is .554. For BCIC-IV-2a, BA is .585, $\kappa$ is .447, macro-F1 is .585, recall ranges from .469 to .681, and the majority-class fraction is .250. For Workload, BA is .769, $\kappa$ is .538, macro-F1 is .769, recall ranges from .759 to .779, and the majority-class fraction is .500. For HMC, BA is .733, $\kappa$ is .665, macro-F1 is .720, recall ranges from .417 to .884, and the majority-class fraction is .370. For TUSL, BA is .763, $\kappa$ is .644, macro-F1 is .759, recall ranges from .640 to .890, and the majority-class fraction is .334. Across the nine datasets, TUEV has the lowest macro-F1 (.562); HMC has the widest per-class recall range (.417--.884) and the lowest minimum recall (.417).
+
+Table~\ref{tab:metrics-prob} reports the probability-based metrics. For TUAB, AUC is .918 and ECE is .036; TUEV, .912 and .031; SEED, .925 and .128; TDBrain, .895 and .104; ADFTD, .884 and .143; BCIC-IV-2a, .818 and .184; Workload, .852 and .121; HMC, .928 and .036; and TUSL, .871 with ECE unavailable. AUC is highest on HMC (.928) and lowest on BCIC-IV-2a (.818); ECE is lowest on TUEV (.031) and highest on BCIC-IV-2a (.184).
+
+\input{tables/tab_metrics}
+
+\input{tables/tab_metrics_prob}
+
+Across the nine tasks, $\kappa$ ranges from .447 to .705 and macro-F1 from .562 to .853; the gap between BA and macro-F1 is largest on TUEV (.674 versus .562) and almost zero on TUAB and Workload. AUC ranges from .818 to .928 and ECE from .031 to .184. The width of the 95\% confidence interval of BA ranges from .027 on TUAB ([.832, .859]) to .188 on ADFTD ([.713, .902]); it is .151 on TUSL and .120 on TDBrain.
+
+\subsection{Cost and Scale}
+\label{sec:cost}
+
+We do not perform representation pretraining. The linear arm (LDA/logreg, six datasets: SEED, TDBrain, ADFTD, Workload, BCIC, and TUEV) uses 382--3,992 fitted parameters, and the tree-ensemble arm (HGB, TUAB; HMC uses an equal-weight HGB$\oplus$logreg ensemble) uses $2.2\times10^{4}$--$1.1\times10^{5}$ nodes (about $2.2\times10^{4}$ for TUAB and $1.1\times10^{5}$ for HMC); the remaining task (TUSL) uses an RBF-SVM ($C{=}3$) on eight longitudinal bipolar derivations of its 19 channels, whose size is determined by its support vectors and is therefore not included in the parameter range. The two arms have different units: the former counts parameters and the latter counts tree nodes, so neither can be compared directly with the parameter count of a neural network; the feature extractors themselves contain no learned parameters. For reference, pretrained foundation models have $10^{6}$--$10^{9}$ parameters and require thousands to tens of thousands of hours of pretraining data.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{05-results/fig12-model-params.png}
+  \caption{Parameter/node scale on a logarithmic axis: orange marks the linear/LDA arm (fitted parameters), light orange marks the tree-ensemble arm (node count), and the remaining entries are external models.}
+  \label{fig:params}
+\end{figure}
+
+Within the linear arm, our smallest model (ADFTD, 382 parameters) is about one eighth of the smallest external model, EEGNet (about $3\times10^{3}$ parameters), and our largest linear model (Workload, 3,992 parameters) is still on the $10^{3}$ scale. The tree-ensemble arm uses $2.2\times10^{4}$--$1.1\times10^{5}$ nodes, below task-specific models such as EEGConformer (0.55M) and one to four orders of magnitude below pretrained models ($3.2$M--$1.9$B). Node count is not parameter count, and the two units are distinguished by colour in the figure.
+
+In terms of training cost, for datasets with recorded end-to-end time a full training and evaluation run on a single CPU takes 10.5 s (Workload) to 279.7 s (TUEV); the timing is measured from cached features and excludes raw EDF decoding. The heaviest plan selection has a peak memory of 8.7 GB. For reference, the pretraining routes report hundreds of GPU hours (about 480 A5000 GPU-h for CBraMod, about 404 A100 GPU-h for CSBrain, and 260 A100 GPU-h for REVE).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{05-results/fig09-time.png}
+  \caption{Training versus pretraining scale. Left: wall-clock hours of the timed runs per dataset (log axis); TUSL and TDBrain have no recorded timing. Right: reported pretraining data hours (log axis). The two panels use different units and serve only as cost context.}
+  \label{fig:time}
+\end{figure}
+
+\subsection{Qualitative Analysis}
+\label{sec:qual}
+
+\subsubsection{Rules as Executable Hypotheses}
+\label{sec:rules}
+
+The method rules in the system are testable objects. All knowledge comes from academic papers and books in the relevant fields~\cite{pfurtscheller1999erd,ang2008fbcsp,blankertz2008optimizing,congedo2017riemannian}, and every behaviour can be traced to a concrete content entry. Rule auditing relies on theoretical comparison and empirical checks, and empirical checks can also overturn a rule. On ADFTD, ``band-pass filtering followed by band-power extraction'' is a standard practice from the literature~\cite{pfurtscheller1999erd,ang2008fbcsp}; however, after restricting the raw signal to 0.5--45 Hz, LOSO performance is only .5295 (per-subject z) / .5265 (baseline), and adding a 50 Hz notch filter gives .4983 / .5191. Both are clearly below the raw baseline without this band-pass, .6601, so the band-pass itself is harmful, opposite to the direction of the derivatives gain. This negative evidence was not hidden but written back into the rule library: the gain of the derivatives can only be attributed to ASR/ICA artefact removal and re-referencing~\cite{abdou2026eegai}, not to filtering.
+
+
+\subsubsection{Traceability of a Result}
+\label{sec:trace}
+
+How does a rule become a concrete number? Take ADFTD as an example; the corresponding run is \texttt{exp219-adftd-spatial-20261117} (EXP-178). The two key rules for ADFTD are R-ADFTD-1 (reduced relative alpha power, full-text evidence) and R-ADFTD-2 (increased delta/theta, exploratory). Table~\ref{tab:trace} decomposes the reported \texttt{.810} back into the run record: which run produced the number, which run configuration was used, which rule it corresponds to, what the split and preprocessing were, and which records were left behind.
+
+\input{tables/tab_trace}
+
+\subsection{Ablation Analysis}
+\label{sec:ablation}
+
+\subsubsection{Knowledge-Constrained Selection}
+\label{sec:ablation-knowledge}
+
+To separate ``knowledge-constrained per-task selection'' from ``picking an arbitrary plan,'' we ablate on SEED and TUSL. SEED uses five subject-grouped folds (675 clips), and TUSL uses LOSO over 38 patients (299 segments). Selection is done only on three inner folds of the training set; the outer test set is used only for scoring, and all arms share the same preprocessing and split.
+
+K is the knowledge space derived from task cards and rules (SEED: seven pre-declared normalisation/aggregation variants; TUSL: 18 plans covering all-band and five single bands times SVM, LDA and logreg). G is the generic space (SEED: 27; TUSL: 60, adding covariance/tangent, HGB, ExtraTrees and more hyperparameters). Fixed uses one generic plan (all-band + logreg); Random draws 20 plans from G per fold; Oracle takes the best plan on the fold's test set (upper bound).
+
+Table~\ref{tab:ablation} reports the OOF results for K/G/Fixed. A single fixed generic plan is clearly worse: on SEED it is 10.4 pp below K (.687 vs .791; paired 95\% CI [5.2, 15.6] pp), and on TUSL it is 6.6 pp lower in OOF (.697 vs .762); random plans are lower still (SEED .721, TUSL .553, fold mean). The gain therefore comes first from choosing a plan per task, not from the universality of one fixed plan.
+
+K and the larger G are not significantly different: on SEED K is 0.4 pp lower (.791 vs .796; CI [-3.1, +2.1] pp), and on TUSL the fold mean is 1.0 pp higher (.683 vs .673; CI [-1.1, +3.6] pp); K evaluates only 7/27 and 18/60 plans. The cost--accuracy curves in Figure~\ref{fig:ablation-cost} show that at the same budget K is above random subsets (by 1.1 pp at 7 plans on SEED and 3.6 pp at 18 plans on TUSL), and that the curve is essentially flat after K: the extra plans in G bring little marginal gain.
+
+On TUSL, K is 5.05 pp higher than G in OOF, but this gap comes almost entirely from one 46-segment fold (K .887 vs G .596; 46/265 $\times$ .292 $\approx$ .051). Removing that fold makes K $\approx$ G. On a few small folds G selected ExtraTrees/LDA, whose inner-CV score was high but whose test performance collapsed; this is the variance cost of a larger space, not evidence that K is more accurate. We therefore describe K's advantage as ``cheaper and more stable at the same budget,'' not as ``K $>$ G.''
+
+Selection reliability differs by dataset: the dev--test Spearman is .709 on SEED, where K's selected plan ranks 3.6/27 on test on average, but only .096 on TUSL, where it ranks 14.2/60. On TUSL the selected plan is stable (all-band bipolar + SVM in 28/29 folds), but dev cannot reliably distinguish plans; K acts as a stable prior rather than a precise selector. Calibration is another trade-off: on SEED K has ECE .141 versus .055 for G, because LDA is overconfident; post-hoc calibration can reduce this without changing the BA conclusion.
+
+\input{tables/tab_ablation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{05-results/fig-ablation-cost.png}
+  \caption{Knowledge-constrained cost--accuracy. The horizontal axis is the number of evaluated plans (log scale) and the vertical axis is fold-mean BA; stars mark K, squares G, diamonds Fixed, and the dashed line the Oracle upper bound. TUSL folds contain only 1--46 segments, so the error bars are large.}
+  \label{fig:ablation-cost}
+\end{figure}
+
+\subsubsection{Audit Findings}
+\label{sec:audit-findings}
+
+We analysed 63 decision records and found 21 error events (8 minor and 13 major). The role gate caught 5 root causes (3 major) and process audits caught 13 root causes (7 major); relying on the role gate alone would miss 13/18 root causes (72.2\%). Figure~\ref{fig:audit-errors} decomposes the errors by source, catcher, and root cause. All nine final results had at least one finding before the audit (six major), whereas the 29 negative results and 12 operational aborts recorded no scientific error. This statistic covers only errors with an explicit finding; the 63 objects are an audit-enriched sample and are not a base rate over the 549 runs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{05-results/fig-audit-errors.png}
+  \caption{Audit findings and interception. A: 21 error events by source and severity; B: by catcher and severity; C: 18 independent root causes by catcher (zero known escapes).}
+  \label{fig:audit-errors}
+\end{figure}

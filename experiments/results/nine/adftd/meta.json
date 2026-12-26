@@ -1,0 +1,22 @@
+{
+ "dataset": "adftd",
+ "n": 65,
+ "class_order": [
+  0,
+  1
+ ],
+ "class_names": [
+  "C",
+  "A"
+ ],
+ "generated_at": "2026-11-26T11:14:37+0800",
+ "probabilities_saved": true,
+ "decision_scores_saved": false,
+ "protocol": "65-subject 2-class A/C LOSO",
+ "report_value": 0.8099,
+ "pipeline": "1 s / 256 Hz; 5-band log bandpower; within-subject z(95) (+) raw mean(95); logreg(C=1, balanced); ref spatial mode",
+ "probability_note": "logreg predict_proba saved for AUC/ECE; predictions and BA are unchanged",
+ "n_subjects": 65,
+ "splitter": "leave-one-subject-out over 65 A/C subjects",
+ "source": "re-run of tools/adftd_spatial_dev.py two_class.ref.loso branch with prediction dump"
+}

@@ -1,0 +1,26 @@
+{
+ "dataset": "bcic",
+ "n": 1152,
+ "class_order": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "class_names": [
+  "feet",
+  "left_hand",
+  "right_hand",
+  "tongue"
+ ],
+ "generated_at": "2026-11-26T10:55:51+0800",
+ "probabilities_saved": true,
+ "protocol": "pre-registered transductive test; EA+CORAL(self-training)+LDA",
+ "report_value": 0.5851,
+ "frozen": true,
+ "frozen_at": "2026-11-14T14:00:09Z",
+ "source_run": "runs/exp193-bcic2a-test-transductive-v1fix-20261114",
+ "source_predictions": "runs/audit-replay-20261117/bcic_transductive/predictions/primary_coral_self_train",
+ "source_run_evidence": "runs/audit-replay-20261117/<ds>/aggregate_diff.json verdict=identical",
+ "grouping_key": "subject"
+}

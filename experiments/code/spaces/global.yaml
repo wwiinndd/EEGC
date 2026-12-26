@@ -1,0 +1,11 @@
+schema: candidate_space/v1
+space_id: global
+purpose: "跨任务可比口径：T1/T2 现用的 18 plan（2026-11-04 冻结）。任务专属空间另立文件，禁止混算。"
+frozen_at: "2026-11-04"
+enumerate: cartesian
+bands:
+  mu: [7.0, 12.0]
+  beta: [13.0, 30.0]
+  broad: [7.0, 30.0]
+feature_families: [bandpower, covariance, csp]
+classifiers: [lda, logreg]

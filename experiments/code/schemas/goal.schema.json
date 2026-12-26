@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "goal.schema.json",
+  "title": "ANALGoal",
+  "type": "object",
+  "required": [
+    "goal_id",
+    "task_type",
+    "n_classes",
+    "task",
+    "deliverable",
+    "acceptance",
+    "budget",
+    "vote",
+    "data_scope"
+  ],
+  "properties": {
+    "goal_id": {
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "eeg_decode",
+        "ieeg_decode",
+        "smoke"
+      ],
+      "description": "任务族，决定 GT 口径（INV-001）；取值表的决定权在 00-scope.md §3.3.1，本文的 enum 必须与它逐字一致"
+    },
+    "n_classes": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "类别数 K（必填）；决定 chance_level = 1/K（00-scope.md §3.3.2）；必须等于所用记录集的 registry.n_classes（05 L23）"
+    },
+    "task": {
+      "type": "string",
+      "description": "自然语言，给人看"
+    },
+    "deliverable": {
+      "const": "report.v2",
+      "description": "必须产出的 schema"
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "每条必须机器可判（INV-002）"
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "max_revision_rounds",
+        "max_tool_calls",
+        "max_wall_clock_min"
+      ],
+      "properties": {
+        "max_revision_rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "整个 run 的唯一权威值"
+        },
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_wall_clock_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_llm_tokens_total": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "整个 run 的 LLM token 总预算（A2.3）；comparison_scope≠smoke 时必填（make verify）"
+        },
+        "max_prompt_tokens_per_call": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "单次调用 prompt token 上限（A2.2）；comparison_scope≠smoke 时必填（make verify）"
+        }
+      },
+      "additionalProperties": false
+    },
+    "vote": {
+      "type": "object",
+      "required": [
+        "rule",
+        "min_severity_to_block",
+        "on_disagreement",
+        "on_exhausted",
+        "invoke_all_reviewers"
+      ],
+      "properties": {
+        "rule": {
+          "enum": [
+            "quorum",
+            "all",
+            "any",
+            "score_threshold"
+          ]
+        },
+        "quorum": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "rule=quorum 时必填；2 人时 quorum=2 等价 AND"
+        },
+        "min_severity_to_block": {
+          "enum": [
+            "blocker",
+            "high",
+            "medium",
+            "low"
+          ],
+          "description": "medium 及以上一律阻断"
+        },
+        "on_disagreement": {
+          "enum": [
+            "escalate_to_captain"
+          ]
+        },
+        "on_exhausted": {
+          "enum": [
+            "captain_arbitrate",
+            "fail_with_dissent_log"
+          ]
+        },
+        "invoke_all_reviewers": {
+          "const": true,
+          "description": "非可选（INV-007）"
+        }
+      },
+      "additionalProperties": false
+    },
+    "data_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "OldData",
+          "NewData"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

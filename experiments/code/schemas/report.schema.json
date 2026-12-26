@@ -1,0 +1,1217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report.schema.json",
+  "title": "Report v2（提案，见 §1）",
+  "type": "object",
+  "required": [
+    "schema",
+    "goal_id",
+    "task_type",
+    "n_classes",
+    "summary",
+    "sections",
+    "claims",
+    "dataset_ref",
+    "evaluation",
+    "predictions",
+    "metrics",
+    "chance_test",
+    "artifacts",
+    "limitations",
+    "open_questions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "report.v2"
+    },
+    "goal_id": {
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "eeg_decode",
+        "ieeg_decode",
+        "smoke"
+      ],
+      "description": "任务族，必须与 goal.task_type 一致；取值表的决定权在 00-scope.md §3.3.1"
+    },
+    "n_classes": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "类别数 K，必须与 goal.n_classes 一致（§3.2）；决定 chance_level = 1/K"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "evidence",
+          "confidence",
+          "correctness"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/evidence"
+            },
+            "description": "非空（INV-005）"
+          },
+          "confidence": {
+            "enum": [
+              "very_low",
+              "low",
+              "medium",
+              "high",
+              "very_high"
+            ],
+            "description": "序数（TODO-02-2 定稿）；与 predictions[].confidence 同名不同域"
+          },
+          "confidence_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "可选；仅当 elicitation 直接产出数值时填写"
+          },
+          "correctness": {
+            "enum": [
+              "correct",
+              "wrong",
+              "unverifiable",
+              "not_yet_judged"
+            ],
+            "description": "评测阶段回填；生成阶段只能写 not_yet_judged"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dataset_ref": {
+      "type": "object",
+      "required": [
+        "registry_version",
+        "split",
+        "data_ids",
+        "files"
+      ],
+      "properties": {
+        "registry_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split": {
+          "enum": [
+            "OldData",
+            "NewData"
+          ]
+        },
+        "data_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[^#]+#[^/]+/[^/]+$"
+          },
+          "description": "记录级引用 dataset_id#subject_id/recording_id（05 §4.1）；禁 dataset 级"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "data_id",
+              "algo",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "data_id": {
+                "type": "string",
+                "pattern": "^[^#]+#[^/]+/[^/]+$"
+              },
+              "algo": {
+                "enum": [
+                  "sha256"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "split_unit",
+        "scheme",
+        "n_folds",
+        "cv_scheme",
+        "inner_folds",
+        "n_permutations",
+        "permutation_method",
+        "chance_level",
+        "seed",
+        "score_kind",
+        "split_manifest_hash",
+        "split_ref",
+        "calibration",
+        "contamination_probe"
+      ],
+      "properties": {
+        "split_unit": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "subject_id",
+              "recording_id",
+              "seizure_id"
+            ]
+          },
+          "description": "有序；禁止 trial_id（INV-030）"
+        },
+        "scheme": {
+          "enum": [
+            "group_kfold",
+            "leave_one_group_out",
+            "holdout"
+          ]
+        },
+        "n_folds": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "cv_scheme": {
+          "enum": [
+            "stratified_group_kfold",
+            "group_kfold",
+            "none"
+          ]
+        },
+        "inner_folds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_permutations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "permutation_method": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "conditional_label_permutation",
+                "refit_label_permutation"
+              ]
+            }
+          ]
+        },
+        "chance_level": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "score_kind": {
+          "enum": [
+            "probability",
+            "decision_function",
+            "rank",
+            "self_reported_confidence"
+          ]
+        },
+        "split_manifest_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "split_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calibration": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "protocol_version",
+                "elicitation",
+                "n_bins",
+                "binning",
+                "decision_threshold",
+                "parse_failures"
+              ],
+              "properties": {
+                "protocol_version": {
+                  "type": "string"
+                },
+                "elicitation": {
+                  "type": "string"
+                },
+                "n_bins": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "binning": {
+                  "enum": [
+                    "equal_width",
+                    "equal_count"
+                  ]
+                },
+                "decision_threshold": {
+                  "oneOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "parse_failures": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "contamination_probe": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "protocol_version",
+                "n_items",
+                "identifiable_count",
+                "risk",
+                "ref"
+              ],
+              "properties": {
+                "protocol_version": {
+                  "type": "string"
+                },
+                "n_items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "identifiable_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "risk": {
+                  "enum": [
+                    "low",
+                    "high"
+                  ]
+                },
+                "ref": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "predictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "trial_id",
+          "subject_id",
+          "recording_id",
+          "seizure_id",
+          "fold",
+          "y_true",
+          "y_pred",
+          "score",
+          "confidence",
+          "decided"
+        ],
+        "properties": {
+          "trial_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recording_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "seizure_id": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fold": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "y_true": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "y_pred": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "decided": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "ci95",
+          "ci_method",
+          "scope",
+          "n",
+          "n_subjects"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "取值域见 08-eval.md §9.2"
+          },
+          "value": {
+            "type": "number"
+          },
+          "ci95": {
+            "oneOf": [
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ci_method": {
+            "enum": [
+              "subject_bootstrap",
+              "group_kfold_se",
+              "analytic_normal",
+              "not_computed"
+            ]
+          },
+          "scope": {
+            "enum": [
+              "subject",
+              "trial",
+              "run"
+            ]
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "n_subjects": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "chance_level": {
+            "type": "number"
+          },
+          "test": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "n_permutations",
+                  "p_value"
+                ],
+                "properties": {
+                  "n_permutations": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "p_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "p_adjusted": {
+                    "oneOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "correction": {
+                    "enum": [
+                      "none",
+                      "holm_bonferroni",
+                      "fdr_bh"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "chance_test": {
+      "type": "object",
+      "required": [
+        "metric_name",
+        "method",
+        "n_permutations",
+        "p_value",
+        "null_mean",
+        "null_p95",
+        "null_ref"
+      ],
+      "properties": {
+        "metric_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "enum": [
+            "conditional_label_permutation",
+            "refit_label_permutation",
+            "not_run"
+          ]
+        },
+        "n_permutations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p_value": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "null_mean": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "null_p95": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "null_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "path"
+          ],
+          "properties": {
+            "type": {
+              "const": "artifact"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "cmd"
+          ],
+          "properties": {
+            "type": {
+              "const": "command"
+            },
+            "cmd": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "name",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "metric"
+            },
+            "name": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "enum": [
+              "eeg_decode",
+              "ieeg_decode"
+            ]
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "predictions": {
+            "minItems": 1
+          },
+          "metrics": {
+            "minItems": 1
+          },
+          "chance_test": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "conditional_label_permutation",
+                  "refit_label_permutation"
+                ]
+              }
+            }
+          },
+          "evaluation": {
+            "properties": {
+              "calibration": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "n_classes": {
+            "minimum": 3
+          }
+        },
+        "required": [
+          "n_classes"
+        ]
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "const": "macro_f1"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "ieeg_decode"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evaluation": {
+            "properties": {
+              "split_unit": {
+                "contains": {
+                  "enum": [
+                    "seizure_id",
+                    "recording_id"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "eeg_decode"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "predictions": {
+            "items": {
+              "properties": {
+                "seizure_id": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "predictions": {
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "predictions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "chance_test": {
+            "properties": {
+              "method": {
+                "const": "not_run"
+              },
+              "n_permutations": {
+                "const": 0
+              },
+              "p_value": {
+                "type": "null"
+              },
+              "null_mean": {
+                "type": "null"
+              },
+              "null_p95": {
+                "type": "null"
+              },
+              "null_ref": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "chance_test": {
+            "properties": {
+              "method": {
+                "const": "not_run"
+              }
+            },
+            "required": [
+              "method"
+            ]
+          }
+        },
+        "required": [
+          "chance_test"
+        ]
+      },
+      "then": {
+        "properties": {
+          "task_type": {
+            "const": "smoke"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "chance_test": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "conditional_label_permutation",
+                  "refit_label_permutation"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          }
+        },
+        "required": [
+          "chance_test"
+        ]
+      },
+      "then": {
+        "properties": {
+          "chance_test": {
+            "properties": {
+              "n_permutations": {
+                "minimum": 1
+              },
+              "p_value": {
+                "type": "number"
+              },
+              "null_mean": {
+                "type": "number"
+              },
+              "null_p95": {
+                "type": "number"
+              },
+              "null_ref": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "predictions": {
+          "items": {
+            "oneOf": [
+              {
+                "properties": {
+                  "decided": {
+                    "const": false
+                  },
+                  "y_pred": {
+                    "type": "null"
+                  },
+                  "score": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "decided",
+                  "y_pred",
+                  "score"
+                ]
+              },
+              {
+                "properties": {
+                  "decided": {
+                    "const": true
+                  },
+                  "y_true": {
+                    "type": "string"
+                  },
+                  "y_pred": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "decided",
+                  "y_true",
+                  "y_pred",
+                  "score"
+                ]
+              },
+              {
+                "properties": {
+                  "decided": {
+                    "const": true
+                  },
+                  "y_true": {
+                    "type": "integer"
+                  },
+                  "y_pred": {
+                    "type": "integer"
+                  },
+                  "score": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "decided",
+                  "y_true",
+                  "y_pred",
+                  "score"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "metrics": {
+          "items": {
+            "oneOf": [
+              {
+                "properties": {
+                  "ci95": {
+                    "type": "null"
+                  },
+                  "ci_method": {
+                    "const": "not_computed"
+                  }
+                },
+                "required": [
+                  "ci95",
+                  "ci_method"
+                ]
+              },
+              {
+                "properties": {
+                  "ci95": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "ci_method": {
+                    "enum": [
+                      "subject_bootstrap",
+                      "group_kfold_se",
+                      "analytic_normal"
+                    ]
+                  }
+                },
+                "required": [
+                  "ci95",
+                  "ci_method"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "evaluation": {
+          "oneOf": [
+            {
+              "properties": {
+                "cv_scheme": {
+                  "const": "none"
+                },
+                "inner_folds": {
+                  "const": 0
+                }
+              },
+              "required": [
+                "cv_scheme",
+                "inner_folds"
+              ]
+            },
+            {
+              "properties": {
+                "cv_scheme": {
+                  "enum": [
+                    "stratified_group_kfold",
+                    "group_kfold"
+                  ]
+                },
+                "inner_folds": {
+                  "minimum": 2
+                }
+              },
+              "required": [
+                "cv_scheme",
+                "inner_folds"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "evaluation": {
+          "oneOf": [
+            {
+              "properties": {
+                "n_permutations": {
+                  "const": 0
+                },
+                "permutation_method": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "n_permutations",
+                "permutation_method"
+              ]
+            },
+            {
+              "properties": {
+                "n_permutations": {
+                  "minimum": 1
+                },
+                "permutation_method": {
+                  "enum": [
+                    "conditional_label_permutation",
+                    "refit_label_permutation"
+                  ]
+                }
+              },
+              "required": [
+                "n_permutations",
+                "permutation_method"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "chance_test": {
+            "properties": {
+              "method": {
+                "const": "conditional_label_permutation"
+              }
+            },
+            "required": [
+              "method"
+            ]
+          }
+        },
+        "required": [
+          "chance_test"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evaluation": {
+            "properties": {
+              "permutation_method": {
+                "const": "conditional_label_permutation"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "chance_test": {
+            "properties": {
+              "method": {
+                "const": "refit_label_permutation"
+              }
+            },
+            "required": [
+              "method"
+            ]
+          }
+        },
+        "required": [
+          "chance_test"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evaluation": {
+            "properties": {
+              "permutation_method": {
+                "const": "refit_label_permutation"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

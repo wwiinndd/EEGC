@@ -1,0 +1,131 @@
+{
+ "dataset": "tuev",
+ "report_value": 0.6737,
+ "report_protocol": "全量 5 折 OOF，窗级",
+ "pipeline": "morph224⊕morph2 等权 + StandardScaler+logreg(C=.5, balanced)",
+ "n": 112237,
+ "n_groups": 370,
+ "grouping_key": "patient prefix (train/val) / recording index (official test; no patient key)",
+ "evaluation_unit": "window",
+ "class_order": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "class_names": [
+  "spsw",
+  "gped",
+  "pled",
+  "eyem",
+  "artf",
+  "bckg"
+ ],
+ "balanced_accuracy": 0.6737279263990652,
+ "balanced_accuracy_mode": "fold_mean",
+ "balanced_accuracy_pooled": 0.6752206854477737,
+ "balanced_accuracy_fold_mean": 0.6737279263990652,
+ "per_fold_ba": {
+  "0": 0.7141557381662816,
+  "1": 0.6164439139947451,
+  "2": 0.6695466927726743,
+  "3": 0.7194728010039775,
+  "4": 0.6490204860576472
+ },
+ "balanced_accuracy_ci95": [
+  0.6225985981729799,
+  0.7138864887574231
+ ],
+ "balanced_accuracy_ci95_method": "group-clustered percentile bootstrap, 2000 reps, seed 20261126, 370 clusters (2000 valid)",
+ "cohen_kappa": 0.5920294715568499,
+ "macro_f1": 0.5618084734178037,
+ "weighted_f1": 0.7839767010782788,
+ "per_class_recall": {
+  "spsw": 0.46947194719471946,
+  "gped": 0.6128248396895039,
+  "pled": 0.578464923001711,
+  "eyem": 0.8963545389563974,
+  "artf": 0.6598023685600061,
+  "bckg": 0.8344054952843046
+ },
+ "per_class_precision": {
+  "spsw": 0.1050203026947213,
+  "gped": 0.7910603816328309,
+  "pled": 0.471085896287449,
+  "eyem": 0.367203513909224,
+  "artf": 0.5252191665665906,
+  "bckg": 0.9386134363597338
+ },
+ "per_class_f1": {
+  "spsw": 0.17164404223227753,
+  "gped": 0.6906283280085197,
+  "pled": 0.5192824620110812,
+  "eyem": 0.5209804736186123,
+  "artf": 0.5848684430477082,
+  "bckg": 0.8834470915886232
+ },
+ "confusion_matrix": [
+  [
+   569,
+   134,
+   290,
+   11,
+   47,
+   161
+  ],
+  [
+   1006,
+   9079,
+   1822,
+   81,
+   1910,
+   917
+  ],
+  [
+   1059,
+   836,
+   4733,
+   47,
+   658,
+   849
+  ],
+  [
+   13,
+   9,
+   23,
+   1254,
+   74,
+   26
+  ],
+  [
+   465,
+   638,
+   679,
+   677,
+   8747,
+   2051
+  ],
+  [
+   2306,
+   781,
+   2500,
+   1345,
+   5218,
+   61222
+  ]
+ ],
+ "majority_prediction_fraction": 0.6537238165667293,
+ "majority_class": "bckg",
+ "auc": 0.9114613162053374,
+ "auc_kind": "roc_auc_ovr_macro",
+ "ece": 0.030720679842288316,
+ "ece_kind": "top_label_expected_calibration_error_15_bins",
+ "score_kind": "probability_predicted_class",
+ "probabilities_saved": true,
+ "decision_scores_saved": false,
+ "ba_delta_vs_report": 2.792639906523675e-05,
+ "ba_within_0.001": true,
+ "notes": "Reported .6737 is the mean of the five fold-level window BAs; pooled OOF is stored as balanced_accuracy_pooled. This is the full-data CV of the reported pipeline; it is not the one-shot test .5546."
+}

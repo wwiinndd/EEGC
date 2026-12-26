@@ -1,0 +1,130 @@
+schema: analagent/task_suite/v1
+seed: 20261104
+license_policy: internal-only
+tasks:
+- id: dev-bnci004
+  role: G-dev
+  dataset_id: ds-bnci2014-004
+  subset: data/subsets/dev-bnci2014-004-s6.json
+  task_family: eeg_decode
+  n_classes: 2
+  label_space:
+  - left_hand
+  - right_hand
+  subjects:
+  - sub-01
+  - sub-02
+  - sub-03
+  - sub-04
+  - sub-05
+  - sub-06
+  sessions:
+  - 0train
+  - 1train
+  - 2train
+  split: loso_subject
+  note: G-dev only; 6 subjects x 3 sessions = 2,440 trials; no final claim.
+- id: eval-bnci004
+  role: E-test
+  dataset_id: ds-bnci2014-004
+  subset: data/subsets/eval-bnci2014-004-s3.json
+  task_family: eeg_decode
+  n_classes: 2
+  label_space:
+  - left_hand
+  - right_hand
+  subjects:
+  - sub-07
+  - sub-08
+  - sub-09
+  sessions:
+  - 0train
+  - 1train
+  - 2train
+  split: loso_subject
+  note: Held-out subjects 07-09 from BNCI004; same labels as G-dev; 1,240 trials.
+- id: dev-bnci002
+  role: G-dev
+  dataset_id: ds-bnci2014-002
+  subset: data/subsets/dev-bnci2014-002-s10.json
+  task_family: eeg_decode
+  n_classes: 2
+  label_space:
+  - feet
+  - right_hand
+  subjects:
+  - sub-01
+  - sub-02
+  - sub-03
+  - sub-04
+  - sub-05
+  - sub-06
+  - sub-07
+  - sub-08
+  - sub-09
+  - sub-10
+  sessions:
+  - '0'
+  split: loso_subject
+  note: 'T2 from 0: own G-dev; 10 subjects x 160 trials = 1,600. AB-R-T2 frozen (EXP-016); G-dev used by EXP-020/021/022.'
+- id: eval-bnci002
+  role: E-test
+  dataset_id: ds-bnci2014-002
+  subset: data/subsets/eval-bnci2014-002-s4.json
+  task_family: eeg_decode
+  n_classes: 2
+  label_space:
+  - feet
+  - right_hand
+  subjects:
+  - sub-11
+  - sub-12
+  - sub-13
+  - sub-14
+  sessions:
+  - '0'
+  split: loso_subject
+  note: T2 held-out E-test; 4 subjects x 160 = 640. AB-R-T2 frozen; used by EXP-021 (R) and EXP-024 (F cross-manifest); channel mapping still assumed (T-097).
+- id: dev-seed
+  role: G-dev
+  dataset_id: ds-seed
+  subset: data/subsets/dev-seed-180-s11.json
+  task_family: eeg_decode
+  n_classes: 3
+  label_space:
+  - negative
+  - neutral
+  - positive
+  subjects:
+  - sub-01
+  - sub-02
+  - sub-03
+  - sub-04
+  - sub-05
+  - sub-06
+  - sub-07
+  - sub-08
+  - sub-09
+  - sub-10
+  - sub-11
+  sessions: []
+  split: loso_subject
+  note: 'SEED G-dev: 11 subjects x 180 segments (60/class) = 1,980; 1 s segments; 每被试 3 个 session 名称不同，见 subset records；adapter tools/build_seed_seg_subsets.py。'
+- id: eval-seed
+  role: E-test
+  dataset_id: ds-seed
+  subset: data/subsets/eval-seed-180-s4.json
+  task_family: eeg_decode
+  n_classes: 3
+  label_space:
+  - negative
+  - neutral
+  - positive
+  subjects:
+  - sub-12
+  - sub-13
+  - sub-14
+  - sub-15
+  sessions: []
+  split: loso_subject
+  note: 'SEED E-test: 4 held-out subjects x 180 = 720; AB-R-SEED 未冻结前 R 不跑。'

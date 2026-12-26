@@ -1,0 +1,65 @@
+{
+ "schema": "predictions_evidence/v1",
+ "created_at": "2026-11-17T16:25:04+0800",
+ "script": {
+  "path": "/home/argonaut/WeeklyRepo/tools/tuab_test_oneshot.py",
+  "sha256": "b028ecb2eeb497f272fe8697d19ee1dca59f0c4e4b1d738da12f05d98053bc2c"
+ },
+ "inputs": [
+  {
+   "path": "runs/exp154-tuab-rewindow-20261114/features_tuab.npz",
+   "sha256": "5e472037a6a29a1641f5e3f573eea78bede458a7f320fb331d5a250ed4b273b9"
+  }
+ ],
+ "classes": [
+  0,
+  1
+ ],
+ "n_classes": 2,
+ "fold_convention": "1 = one-shot test (holdout test fold)",
+ "confidence_definition": "max predicted-class probability — 分类器没有自报置信度；禁止与 claims[].confidence（五档序数）混算，见 02-core-contract §3.5 规则 1",
+ "l21_compliance": "NO — 缺 meta.json / splits.json / split_digest / frozen_at 链",
+ "note": {
+  "result": "tuab_test.json",
+  "arms": [
+   "recording (primary, 276)",
+   "window (36,945, derived)"
+  ]
+ },
+ "arms": [
+  {
+   "name": "recording",
+   "n": 276,
+   "n_subjects": 253,
+   "score_kind": "probability_pos",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/tuab/predictions/recording/predictions.jsonl",
+     "sha256": "4de18ae00c8401bec91339db3f90f24e87e2ec2473628f1cdda16f97035c7bb9"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/tuab/predictions/recording/probabilities.npz",
+     "sha256": "0da96bbc55afdec90bb95c56905b6ba741b5a69e05bab9a7bb2079be9f3dcdc6"
+    }
+   }
+  },
+  {
+   "name": "window",
+   "n": 36945,
+   "n_subjects": 253,
+   "score_kind": "probability_pos",
+   "confidence_kind": "max_prob",
+   "files": {
+    "predictions": {
+     "path": "runs/audit-replay-20261117/tuab/predictions/window/predictions.jsonl",
+     "sha256": "9130acb2acf6e1fd7f1d960f7c43fedaf73212eb8e587b6baceac0fba81090ea"
+    },
+    "probabilities": {
+     "path": "runs/audit-replay-20261117/tuab/predictions/window/probabilities.npz",
+     "sha256": "6d3648f0b445ec29533c33fad9e22a6961467161dbb883baafacac988875c3bd"
+    }
+   }
+  }
+ ]
+}

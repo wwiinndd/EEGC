@@ -1,0 +1,31 @@
+{
+  "schema": "demo_pack/v1",
+  "n_shot": 3,
+  "rule": "demo_pack/v1",
+  "seed": 12345,
+  "excluded_folds": [
+    4
+  ],
+  "visible_to_arms": [
+    "F"
+  ],
+  "source_trial_ids": [
+    "ds-x#sub-01/rec01/t0001",
+    "ds-x#sub-01/rec01/t0002"
+  ],
+  "per_subject_per_class": "3",
+  "groups": [
+    {
+      "subject_id": "sub-01",
+      "class": 0,
+      "candidates": [
+        "ds-x#sub-01/rec01/t0001",
+        "ds-x#sub-01/rec01/t0002"
+      ],
+      "picked": [
+        "ds-x#sub-01/rec01/t0001",
+        "ds-x#sub-01/rec01/t0002"
+      ]
+    }
+  ]
+}

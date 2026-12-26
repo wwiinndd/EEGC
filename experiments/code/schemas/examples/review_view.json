@@ -1,0 +1,76 @@
+{
+  "schema": "review_view/v1",
+  "run_id": "run-001",
+  "reviewer": "Sailor1",
+  "rubric_version": "rubric-v3",
+  "report_digest": "845e91831319e89c4d656bdb80c278ac09a7230d61e5dfd2e1b1fbb436ac8917",
+  "attachments": [
+    {
+      "path": "runs/run-001/report.json",
+      "kind": "report",
+      "tokens": 3800,
+      "included": true
+    },
+    {
+      "path": "runs/run-001/artifacts/predictions_summary.json",
+      "kind": "summary",
+      "tokens": 980,
+      "included": true
+    },
+    {
+      "path": "runs/run-001/artifacts/sample.jsonl",
+      "kind": "sample",
+      "tokens": 410,
+      "included": true
+    },
+    {
+      "path": "runs/run-001/review_view/pointer_table.json",
+      "kind": "pointer_table",
+      "tokens": 220,
+      "included": true
+    }
+  ],
+  "report_excerpt": {
+    "schema": "report.v2",
+    "summary": "三臂比较的首轮候选报告",
+    "claims": [
+      {
+        "id": "c1",
+        "text": "规则库在该数据集上接近随机"
+      }
+    ],
+    "metrics": [
+      {
+        "name": "balanced_accuracy",
+        "value": 0.51
+      }
+    ],
+    "evaluation": {
+      "split_unit": [
+        "subject_id"
+      ],
+      "n_folds": 5
+    }
+  },
+  "predictions_summary_path": "runs/run-001/artifacts/predictions_summary.json",
+  "sample_path": "runs/run-001/artifacts/sample.jsonl",
+  "pointer_table": [
+    {
+      "ptr_id": "e-1",
+      "path": "runs/run-001/artifacts/metrics_table.md",
+      "line_start": 12,
+      "line_end": 16,
+      "kind": "artifact",
+      "tokens": 84
+    }
+  ],
+  "peer_marker": {
+    "value": null,
+    "condition": "none"
+  },
+  "budget": {
+    "cap_tokens": 8000,
+    "attachments_tokens": 5410,
+    "system_and_rubric_tokens": 1900
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "plan_summary/v1",
+  "goal_id": "G-001",
+  "round": 1,
+  "role": "Sailor0",
+  "data_scope": [
+    "ds-x"
+  ],
+  "steps": [
+    {
+      "step_id": "s1",
+      "owner": "Sailor0",
+      "action": "decode",
+      "produces": [
+        "runs/run-001/predictions.jsonl"
+      ],
+      "uses": [
+        "splits.json"
+      ],
+      "acceptance": [
+        "逐 trial 落盘",
+        "覆盖全部测试 trial"
+      ],
+      "reuse_check": "复用 primitives/csp.py"
+    }
+  ],
+  "acceptance_checklist": [
+    "指标可由 predictions.jsonl 重算"
+  ],
+  "budget_excerpt": {
+    "max_revision_rounds": 2,
+    "max_llm_tokens_total": 40000
+  },
+  "token_estimate": 320
+}

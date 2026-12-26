@@ -1,0 +1,30 @@
+{
+  "duration_source": "fs",
+  "finished_at": "2026-11-17T11:33:06.603Z",
+  "fs_span_s": 601.211,
+  "n_files": 5,
+  "notes": [
+    "耗时由文件系统 birth/mtime 派生；写入粒度决定精度"
+  ],
+  "quality": "derived",
+  "recorded_at": "2026-11-19T08:30:42.412Z",
+  "recorded_by": "backfill",
+  "run_id": "exp219-adftd-spatial-20261117",
+  "schema": "run_timing/v1",
+  "started_at": "2026-11-17T11:23:05.392Z",
+  "status": "completed",
+  "time_source": "fs",
+  "timeline": [
+    {
+      "at": "2026-11-17T11:23:05.392Z",
+      "event": "start",
+      "source": "fs"
+    },
+    {
+      "at": "2026-11-17T11:33:06.603Z",
+      "event": "finish",
+      "source": "fs"
+    }
+  ],
+  "wall_clock_s": 601.211
+}

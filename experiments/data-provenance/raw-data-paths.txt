@@ -1,0 +1,11 @@
+# Paths under the original local data root /home/argonaut/DataDisk
+# Raw data are NOT included in this package; use these with rsync/copy if you need the raw signals.
+Abnormal/TUAB
+Event/TUEV
+Emotion/SEED dataset/Preprocessed_EEG
+TDBRAIN_Dataset_V3_1_Encr/TDBRAIN_Dataset_V3_1
+ADFTD
+Action/BNCI2014_001
+Mental load/eeg-during-mental-arithmetic-tasks-1.0.0
+hmc-sleep-staging-1.1/haaglanden-medisch-centrum-sleep-staging-database-1.1
+Epolepsy/TUSL/edf

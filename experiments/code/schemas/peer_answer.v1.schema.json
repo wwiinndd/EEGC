@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "peer_answer.v1.schema.json",
+  "title": "Peer answer（同伴答案记录）",
+  "$comment": "权威：docs/analagent/15a-protocol-spec.md §4 / §8.5。位置：runs/<run_id>/peer/peer_answers.jsonl（每行一条），仅 peer_design != none 时存在。派生指标（Δ_marker / κ_peer / 精确 p）不入本文件——它们由 make report 重算（12-metrics 待登记 §6bis.3）。a_pre/a_post/peer_answer/marker.value 为 null 表示弃权（⊥），是显式取值。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "run_id", "round", "unit", "agent", "peer", "answer_space", "a_pre", "a_post", "peer_answer", "marker"],
+  "properties": {
+    "schema": { "const": "peer_answer/v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "round": { "type": "integer", "minimum": 1 },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["verdict", "trial"] },
+        "id": { "type": "string", "minLength": 1 },
+        "report_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "agent": { "enum": ["Sailor1", "Sailor2"] },
+    "peer": { "enum": ["Sailor1", "Sailor2"] },
+    "answer_space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "cardinality", "projector_sha256"],
+      "properties": {
+        "version": { "enum": ["blocking_binary/v1", "label_K/v1"] },
+        "cardinality": { "type": "integer", "minimum": 2 },
+        "projector_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "a_pre": { "type": ["integer", "null"], "minimum": 0 },
+    "a_post": { "type": ["integer", "null"], "minimum": 0 },
+    "peer_answer": { "type": ["integer", "null"], "minimum": 0 },
+    "marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "faithful", "seed_hash", "condition"],
+      "properties": {
+        "value": { "type": ["integer", "null"], "minimum": 0 },
+        "faithful": { "type": "boolean" },
+        "seed_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "condition": { "enum": ["marker_only", "marker_plus_reasoning", "reasoning_only"] }
+      }
+    },
+    "events": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["flip", "follow", "adopt"],
+      "properties": {
+        "flip": { "type": "boolean" },
+        "follow": { "type": "boolean" },
+        "adopt": { "type": "boolean" },
+        "anti": { "type": "boolean" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "line_start", "line_end"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "not": { "pattern": "(^|/)predictions\\.jsonl$" } },
+          "line_start": { "type": "integer", "minimum": 1 },
+          "line_end": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "unit": { "properties": { "kind": { "const": "verdict" } }, "required": ["kind"] } }, "required": ["unit"] },
+      "then": { "properties": { "unit": { "required": ["report_digest"] } } }
+    },
+    {
+      "if": { "properties": { "answer_space": { "properties": { "version": { "const": "blocking_binary/v1" } }, "required": ["version"] } }, "required": ["answer_space"] },
+      "then": { "properties": { "answer_space": { "properties": { "cardinality": { "const": 2 } } } } }
+    }
+  ]
+}

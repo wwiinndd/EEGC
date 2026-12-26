@@ -1,0 +1,71 @@
+{
+  "schema": "raw_data_snapshot/v1",
+  "snapshot_date": "2026-12-23",
+  "root": "/home/argonaut/DataDisk",
+  "note": "Local raw-data directory snapshot after the experiments. Counts/sizes are filesystem facts, not the exact subset used by every run. Raw data are NOT included in this package.",
+  "datasets": [
+    {
+      "dataset": "TUAB",
+      "path": "Abnormal/TUAB",
+      "files": 412450,
+      "size": "157G",
+      "source": "TUH EEG Corpus / TUH Abnormal EEG Corpus (registered access)"
+    },
+    {
+      "dataset": "TUEV",
+      "path": "Event/TUEV",
+      "files": 250536,
+      "size": "47G",
+      "source": "TUH EEG Event Corpus 2.0.1 (registered access)"
+    },
+    {
+      "dataset": "SEED",
+      "path": "Emotion/SEED dataset/Preprocessed_EEG",
+      "files": 46,
+      "size": "7.0G",
+      "source": "SJTU BCMI SEED (license agreement)"
+    },
+    {
+      "dataset": "TDBrain",
+      "path": "TDBRAIN_Dataset_V3_1_Encr/TDBRAIN_Dataset_V3_1",
+      "files": 9215,
+      "size": "19G",
+      "source": "TDBRAIN V3.1 (encrypted distribution; Brainclinics/Synapse)"
+    },
+    {
+      "dataset": "ADFTD",
+      "path": "ADFTD",
+      "files": 359,
+      "size": "5.4G",
+      "source": "OpenNeuro ds004504 (BIDS; ADFTD)"
+    },
+    {
+      "dataset": "BCIC-IV-2a",
+      "path": "Action/BNCI2014_001",
+      "files": 3,
+      "size": "872M",
+      "source": "BCI Competition IV 2a / BNCI2014-001 (Graz)"
+    },
+    {
+      "dataset": "Workload (Zyma)",
+      "path": "Mental load/eeg-during-mental-arithmetic-tasks-1.0.0",
+      "files": 76,
+      "size": "176M",
+      "source": "PhysioNet eegmat 1.0.0"
+    },
+    {
+      "dataset": "HMC",
+      "path": "hmc-sleep-staging-1.1/haaglanden-medisch-centrum-sleep-staging-database-1.1",
+      "files": 458,
+      "size": "16G",
+      "source": "PhysioNet HMC sleep staging 1.1"
+    },
+    {
+      "dataset": "TUSL",
+      "path": "Epolepsy/TUSL/edf",
+      "files": 1648,
+      "size": "1.6G",
+      "source": "TUH EEG Slowing Corpus 2.0.1 (registered access)"
+    }
+  ]
+}

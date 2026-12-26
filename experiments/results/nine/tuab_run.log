@@ -1,0 +1,17 @@
+windows 409083 patients 2328 recordings 2990
+fold0 recBA 0.8520 27s
+fold1 recBA 0.8157 49s
+fold2 recBA 0.8430 71s
+fold3 recBA 0.8642 93s
+fold4 recBA 0.8554 115s
+{
+ "fold_ba": [
+  0.8519955654101996,
+  0.8157469173236305,
+  0.8430204780053112,
+  0.8641644081133065,
+  0.8553913201793314
+ ],
+ "pooled_recording_ba": 0.845976389543442,
+ "elapsed_s": 115.3
+}
