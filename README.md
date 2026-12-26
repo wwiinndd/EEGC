@@ -7,9 +7,9 @@
 > **Note.** EEGC is a user-facing, limited edition implemented on top of the
 > methods described in our paper. It deliberately exposes a reduced set of
 > features and is **not** the original experimental environment used to produce
-> the paper's results. The paper-reported experiment archive — configurations,
-> result records, audit and protocol notes, and reproduction scripts, without
-> raw EEG or pretrained weights — is provided in [`experiments/`](experiments/README.md).
+> the paper's results. The paper-reported experiment archive — configurations, result records and
+> reproduction scripts, without raw EEG or pretrained weights — is provided in
+> [`experiments/`](experiments/README.md).
 
 > **Platform.** This release is built for **Windows 10/11 (x64)**. The packaged
 > desktop shell (WebView2 + pywebview), the Inno Setup installer and the
@@ -71,9 +71,7 @@ It is a strict, paper-reported subset and contains:
   `experiments/results/source-runs/`, with the reported values in
   `experiments/results/paper-values.json`;
 - the SEED/TUSL candidate-space ablation (`experiments/results/ablation/`) and
-  the audit records (`experiments/docs/audit/`);
-- protocol, environment and data-provenance notes (`experiments/docs/`,
-  `experiments/data-provenance/`);
+  dataset provenance notes (`experiments/data-provenance/`);
 - the DSH/analagent role prompts and run environment, rules, candidate spaces,
   task cards and the numerical toolchain (`experiments/code/`);
 - the paper and figure-regeneration snapshot used at packaging time
@@ -89,7 +87,7 @@ heatmap) are outside this archive.
 Quick self-check from `experiments/`:
 
 ```bash
-python3 scripts/verify_manifest.py           # 952 files against MANIFEST.sha256
+python3 scripts/verify_manifest.py           # 921 files against MANIFEST.sha256
 python3 scripts/verify_reported_numbers.py   # recompute the nine reported BA values
 ```
 
