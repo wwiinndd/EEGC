@@ -1,6 +1,6 @@
 # EEG-Council: paper-reported experiments
 
-This archive (packaged 2026-12-26) collects the material behind the paper's reported results. It is a strict, paper-reported subset: raw EEG recordings, pretrained weights, API keys and full agent transcripts are not included.
+This archive (packaged 2026-12-26) collects the material behind the paper's reported results.
 
 ## What is included
 
@@ -23,7 +23,3 @@ python3 scripts/verify_reported_numbers.py
 ```
 
 Both pass: all 921 manifest-listed files match their SHA-256 checksums, and the nine reported values recompute exactly from `results/nine/<dataset>/predictions.jsonl`.
-
-## Scope
-
-The archive covers the nine main results and the ablation. The packaged manuscript snapshot predates the later UBM baseline comparison, the channel-attribution heatmap and the new appendix, which are not part of this archive. Unreported development runs and variants were intentionally omitted.

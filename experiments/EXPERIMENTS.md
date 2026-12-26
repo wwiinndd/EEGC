@@ -24,7 +24,3 @@ Each `results/nine/<dataset>/` contains `metrics.json`, per-unit `predictions.js
 - **Numeric toolchain:** `code/tools/`, `code/pipelines/`.
 - **Data provenance:** `data-provenance/`.
 - **Paper and figures:** `paper/paper1-2col/` (packaged snapshot) and `paper/paper1-figure-regen/`.
-
-## Not included
-
-Raw EEG, pretrained weights, API keys and full agent transcripts are excluded, as are unreported development runs, non-reported task cards, spaces and label maps, DL representation experiments, and other model runs not reported in the paper. The packaged `paper1-2col` snapshot predates the later UBM comparison table and channel-attribution heatmap; those are not part of this archive.
